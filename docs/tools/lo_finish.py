@@ -41,6 +41,20 @@ def widen_label(src, dst):
             zout.writestr(item, data)
 
 
+def fix_colors(path):
+    """LibreOffice can write a theme colour without the required w:val (for example in the "Light List" table style);
+    add w:val="auto" so the file validates. Word uses the theme colour either way."""
+    tmp = path + ".tmp"
+    bare = re.compile(r"<w:color (?![^>]*\bw:val=)")
+    with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if re.fullmatch(r"word/[^/]+\.xml", item.filename):
+                data = bare.sub('<w:color w:val="auto" ', data.decode("utf-8")).encode("utf-8")
+            zout.writestr(item, data)
+    os.replace(tmp, path)
+
+
 def prop(name, value):
     p = PropertyValue()
     p.Name, p.Value = name, value
@@ -88,6 +102,8 @@ def main(src, out_docx, out_pdf):
         doc.storeToURL(url(out_pdf), (prop("FilterName", "writer_pdf_Export"),))
         print("pages:", doc.getCurrentController().getPropertyValue("PageCount"))
         doc.close(True)
+        if out_docx != "-":
+            fix_colors(out_docx)
     finally:
         if desktop is not None:
             try:
