@@ -20,7 +20,6 @@ September 25 – November 1, 2026 (project start to the M3 demonstration)
 | **Team Members** | **Student ID** | **Signature** | **Date** |
 |:---|:--:|:--:|:--:|
 | Salam Alsaour (Team Leader) | 2250009168 | | |
-| Khalid Alajmi | 2250004309 | | |
 | Ali Alghafly | 2250002460 | | |
 | Ahmed Kanaan | 2250009170 | | |
 | Abdullah Abalhareth | 2250005266 | | |
@@ -59,7 +58,7 @@ The tasks of the schedule (SPMP Section 4) with their owners; the details and th
 | **Task** | **Assigned To** | **Date Completed** | **Status** |
 |:---|:---|:--:|:---|
 | T1: Plan and requirements | Salam, Abdullah | Oct 10, 2026 | ✅ Done |
-| T2: System design | Khalid, Ahmed, Salam | Oct 23, 2026 | ✅ Done |
+| T2: System design | Ahmed, Salam | Oct 23, 2026 | ✅ Done |
 | T3: UI/UX design | Rakan, Ali | Oct 23, 2026 | ✅ Done |
 | T4: Increment 1 (registration, verification, login, profiles, vacancies, reports) | All developers | Oct 24, 2026 | ✅ Done; demonstration Nov 1 (M3) |
 | T5: Increment 2 (matching, attendance, evaluations, grades, dashboards) | All developers | Oct 26, 2026 | ✅ Done; demonstration Nov 15 (M4) |
@@ -106,7 +105,7 @@ The tasks of the schedule (SPMP Section 4) with their owners; the details and th
 | **Task** | **Assigned To** | **Expected Completion** | **Status** |
 |:---|:---|:--:|:---|
 | M3 demonstration of Increment 1 | Salam, with all members | Nov 1, 2026 | On Nov 1; the dry run passed twice with real emails (10 of 10 steps) |
-| Software Design Description (Project 6) | Salam, Khalid, Abdullah | Week 13 | Written on the course SDD template (IEEE 1016), with a new class diagram; due in Week 13 |
+| Software Design Description (Project 6) | Salam, Abdullah | Week 13 | Written on the course SDD template (IEEE 1016), with a new class diagram; due in Week 13 |
 | Software Test Specification (Project 7) | Abdullah, with all members | Week 15 | Written on the course STS template (IEEE 829): 43 functional and 13 non-functional test cases, every member with assigned test cases; due in Week 15 |
 | Switching on the hosted system | Ahmed, Salam | Before Dec 10, 2026 | The deployment is prepared and documented. The team bought the domain `internsync.tech`, and its steps are added to the deployment guide. Waiting for the owner's Hugging Face and Gmail accounts |
 | Scheduling user acceptance testing | Abdullah, Rakan | Before Dec 10, 2026 | Plan, consent text, scenario cards for the five roles, and the result sheet are ready; participants and dates are being found |
@@ -158,16 +157,15 @@ Issues are risks that have occurred; the risks still open follow in Table 5.
 <!-- widths: 17 18 40 25 -->
 | **Team Member** | **Role** | **Responsibilities** | **Next tasks** |
 |:---|:---|:---|:---|
-| Salam Alsaour (Team Leader) | Team leader; backend and AI services developer | Plans and tracks the schedule, runs the weekly meeting, reports to the supervisor, integrates the components; matching engine and similarity detection; weekly reports, evaluations, scheduled notifications, exports | Run the M3 – M5 demonstrations; submit the SDD; final regression |
-| Khalid Alajmi | Frontend and backend developer | Database schema, authentication and role-based access control, approval workflow, profile and vacancy API; report, evaluation, and certificate screens | SDD sections on data and security; permission and organization tests of the STS |
-| Ali Alghafly | Frontend developer | React PWA: role dashboards, forms, Arabic and English with right-to-left layout, notifications in the browser | Browser tests on all engines; offline and language checks for the demonstrations |
+| Salam Alsaour (Team Leader) | Team leader; backend and AI services developer | Plans and tracks the schedule, runs the weekly meeting, reports to the supervisor, integrates the components; matching engine and similarity detection; database schema, authentication and role-based access control, approval workflow, profile and vacancy API; weekly reports, evaluations, scheduled notifications, exports | Run the M3 – M5 demonstrations; submit the SDD, with its sections on data and security; final regression |
+| Ali Alghafly | Frontend developer | React PWA: role dashboards, forms, report, evaluation, and certificate screens, Arabic and English with right-to-left layout, notifications in the browser | Browser tests on all engines; offline and language checks for the demonstrations |
 | Ahmed Kanaan | AI services developer; deployment lead | Skill extraction, match explanation, development plan; deployment with Docker and the hosting services | Switch on the hosted system on `internsync.tech`; load test and AI evaluation |
 | Abdullah Abalhareth | QA and documentation lead | Test plan and test cases, user acceptance testing, SRS and design documents, task board and risk register | Book and run the UAT; submit the STS; keep the risk register |
 | Rakan Alzahrani | UI/UX designer | Wireframes and design system, usability of key screens | UAT scenario sessions and the device check on phones; accessibility check |
 
 ## Notes / Comments
 
-- **Team:** all six members have named tasks to Dec 15. The remaining work is testing, demonstrations, and documents, not new features, so the exam period is the main pressure on the schedule (Table 5).
+- **Team:** all five members have named tasks to Dec 15. The remaining work is testing, demonstrations, and documents, not new features, so the exam period is the main pressure on the schedule (Table 5).
 - **Support needed:** help in reaching students, faculty members, and company representatives for the user acceptance testing sessions (at least 8 participants before Dec 10).
 - **Hosted system:** the owner's Hugging Face and Gmail accounts are needed to switch it on at `internsync.tech`; until then the demonstrations run on the local Docker stack.
 

@@ -20,7 +20,6 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | **Team Member** | **Student ID** | **Project Role** |
 |:---|:--:|:---|
 | Salam Alsaour (Team Leader) | 2250009168 | Team leader; backend and AI services developer |
-| Khalid Alajmi | 2250004309 | Frontend and backend developer |
 | Ali Alghafly | 2250002460 | Frontend developer |
 | Ahmed Kanaan | 2250009170 | AI services developer; deployment lead |
 | Abdullah Abalhareth | 2250005266 | QA and documentation lead |
@@ -305,8 +304,7 @@ NF-12 is the one recorded failure: the similarity check finds text copied word f
 
 | **Team Member** | **Testing responsibilities** | **Test cases** |
 |:---|:---|:---|
-| Salam Alsaour (Team Leader) | Test strategy and integration; CI; tests of reports, the report workflow, grades, and similarity; reviews every test pull request | TC-23 – TC-28, TC-31 – TC-35, NF-04, NF-12, NF-13 |
-| Khalid Alajmi | Tests of authentication, access control, the permission matrix, organizations and verification, vacancies, applications, and placements | TC-01 – TC-10, TC-16 – TC-18, NF-06 |
+| Salam Alsaour (Team Leader) | Test strategy and integration; CI; tests of authentication, access control, the permission matrix, organizations and verification, vacancies, applications, and placements; tests of reports, the report workflow, grades, and similarity; reviews every test pull request | TC-01 – TC-10, TC-16 – TC-18, TC-23 – TC-28, TC-31 – TC-35, NF-04, NF-06, NF-12, NF-13 |
 | Ali Alghafly | Frontend tests: translation keys, both languages and directions, offline mode, browser tests on all engines and sizes | TC-40, TC-41, NF-08 |
 | Ahmed Kanaan | AI tests and evaluation (skill extraction, matching, held-out sets); load test; the checks on the hosted system | TC-14, TC-15, TC-19 – TC-22, NF-01 – NF-03, NF-11 |
 | Abdullah Abalhareth | QA lead: this STS, the acceptance tests of each increment, cycles, CV checks, attendance, evaluations, notifications, exports, certificates, audit, and privacy; the security scan; the defect log; organizes the UAT | TC-11 – TC-13, TC-29, TC-30, TC-36 – TC-39, TC-42, TC-43, NF-07 |

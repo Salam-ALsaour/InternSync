@@ -13,7 +13,6 @@ Version 1.7 · October 2026
 | **Team Member** | **ID** | **Date** |
 |:---|:--:|:--:|
 | Salam Alsaour (Team Leader) | 2250009168 | Oct 3, 2026 |
-| Khalid Alajmi | 2250004309 | Oct 3, 2026 |
 | Ali Alghafly | 2250002460 | Oct 3, 2026 |
 | Ahmed Kanaan | 2250009170 | Oct 3, 2026 |
 | Abdullah Abalhareth | 2250005266 | Oct 3, 2026 |
@@ -45,7 +44,7 @@ Version 1.7 · October 2026
 ### 1.2 Organizational Structure
 
 - **Team Leader (Salam Alsaour)** coordinates all work, maintains the schedule, and reports to the course supervisor.
-- **Five sub-teams:** Frontend/PWA (Ali, Khalid); Backend and Database (Salam, Khalid); AI services (Salam, Ahmed), with Ahmed also responsible for deployment; UI/UX design (Rakan); QA and Documentation (Abdullah). Members may support other sub-teams when needed.
+- **Five sub-teams:** Frontend/PWA (Ali); Backend and Database (Salam); AI services (Salam, Ahmed), with Ahmed also responsible for deployment; UI/UX design (Rakan); QA and Documentation (Abdullah). Members may support other sub-teams when needed.
 - **Reporting lines:** sub-team members report to the Team Leader; the Team Leader reports to the course supervisor at each milestone.
 - **Decisions** are made by team vote at the weekly meeting, and the Team Leader breaks ties. Technical decisions inside a sub-team are made by that sub-team and shared with the whole team.
 
@@ -53,9 +52,8 @@ Version 1.7 · October 2026
 
 | **Team Member** | **Role** | **Responsibilities** |
 |:---|:---|:---|
-| Salam Alsaour | Team Leader; backend and AI services developer | Plans and tracks the schedule, runs the weekly meeting, reports to the course supervisor, integrates the components; develops the matching engine and similarity detection; in the backend: weekly reports, evaluations, scheduled notifications, PDF/Excel export. |
-| Khalid Alajmi | Frontend and backend developer | Backend: database schema, authentication and role-based access control, approval workflow, API for profiles and vacancies. Frontend: screens for reports, evaluations, and the public certificate page. |
-| Ali Alghafly | Frontend developer | React PWA: role dashboards, forms, Arabic/English interface with RTL support, notifications on the client. |
+| Salam Alsaour | Team Leader; backend and AI services developer | Plans and tracks the schedule, runs the weekly meeting, reports to the course supervisor, integrates the components; develops the matching engine and similarity detection; in the backend: database schema, authentication and role-based access control, approval workflow, API for profiles and vacancies, weekly reports, evaluations, scheduled notifications, PDF/Excel export. |
+| Ali Alghafly | Frontend developer | React PWA: role dashboards, forms, screens for reports, evaluations, and the public certificate page, Arabic/English interface with RTL support, notifications on the client. |
 | Ahmed Kanaan | AI services developer; deployment lead | Skill extraction from CVs, match explanation and development plan (working with Salam on the AI services); deployment of the system (Docker and the hosting services). |
 | Abdullah Abalhareth | QA and documentation lead | Test plan and test cases, user acceptance testing, SRS and design documents, keeps the task board and the risk register up to date. |
 | Rakan Alzahrani | UI/UX designer | Wireframes and design system in Claude Design + Figma Make, usability of key screens. |
@@ -80,7 +78,7 @@ All dates are in 2026. The Gantt chart is [Figure 10 of the diagram pack](../Int
 | **ID** | **Activity** | **Start** | **End** | **Duration** | **Depends on** | **Owner** |
 |:--:|:---|:--:|:--:|:--:|:--:|:---|
 | T1 | Plan project and collect requirements (SRS) | Sep 25 | Oct 3 | 9 days | – | Salam, Abdullah |
-| T2 | System design (architecture, ERD, API specification) | Oct 4 | Oct 15 | 12 days | T1 | Khalid, Ahmed, Salam |
+| T2 | System design (architecture, ERD, API specification) | Oct 4 | Oct 15 | 12 days | T1 | Ahmed, Salam |
 | T3 | UI/UX design (Claude Design + Figma Make wireframes) | Oct 4 | Oct 15 | 12 days | T1 | Rakan, Ali |
 | T4 | Increment 1: registration and verification (universities, colleges, companies, Platform Admin), authentication, profiles and CV upload, vacancies, weekly reports, bilingual interface foundation | Oct 16 | Nov 1 | 17 days | T2, T3 | All developers |
 | T5 | Increment 2: matching, attendance, evaluations, approval workflow, dashboards (all Must functions) | Nov 2 | Nov 15 | 14 days | T4 | All developers |
@@ -130,7 +128,7 @@ All dates are in 2026. The Gantt chart is [Figure 10 of the diagram pack](../Int
 - **Development:** team laptops running the whole system with Docker Compose.
 - **Hosting (zero cost, CR-01):** Vercel Hobby for the PWA; Hugging Face Spaces free CPU Basic (2 vCPU, 16 GB RAM) for the API container with the embedding model and scheduler; Supabase Free for PostgreSQL with pgvector and private file storage; Gmail SMTP for email. No paid plan or credit card is needed. Details are in the design document (Section 3).
 - **Data:** sample and synthetic data: two universities with two colleges each and several companies (so that permission tests cross organizations), CVs, vacancies, and reports, including a labelled test set of at least 20 student profiles for matching and 10 seeded copied reports for similarity detection.
-- **Effort:** about 8 hours per member per week over 10 weeks (6 × 8 × 10 ≈ 480 person-hours).
+- **Effort:** about 8 hours per member per week over 10 weeks (5 × 8 × 10 ≈ 400 person-hours).
 
 ## 7. Risk Identification and Management
 

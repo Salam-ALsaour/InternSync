@@ -20,7 +20,6 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | **Team Member** | **Student ID** | **Project Role** |
 |:---|:--:|:---|
 | Salam Alsaour (Team Leader) | 2250009168 | Team leader; backend and AI services developer |
-| Khalid Alajmi | 2250004309 | Frontend and backend developer |
 | Ali Alghafly | 2250002460 | Frontend developer |
 | Ahmed Kanaan | 2250009170 | AI services developer; deployment lead |
 | Abdullah Abalhareth | 2250005266 | QA and documentation lead |
@@ -37,7 +36,7 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | 1.4 | Oct 23, 2026 | CR-06: the vacancy's training type must equal the type of the student's cycle (FR-VAC-04, FR-MAT-03). Version 1.3 is the submitted version. | Salam Alsaour |
 | 1.5 | Oct 26, 2026 | CR-08: the file storage interface (4.3) streams downloads through the API after the permission check instead of issuing signed links. No requirement changed. | Salam Alsaour |
 | 1.6 | Oct 28, 2026 | CR-10: offline mode (FR-PWA-03): pages opened earlier stay readable offline, and drafts typed offline are saved when the connection returns. | Salam Alsaour |
-| 1.7 | Dec 7, 2026 | CR-15: a public landing page shows a summary of the open vacancies that have no target universities (FR-VAC-02); anonymization also removes profile photos (NFR-PRV-04); pictures of people and organizations in the interface (4.1); Tables 2.3 and 4.1 updated. No requirement added or removed. | Salam Alsaour |
+| 1.7 | Dec 7, 2026 | CR-15: a public landing page shows a summary of the open vacancies that have no target universities (FR-VAC-02); anonymization also removes profile photos (NFR-PRV-04); pictures of people and organizations in the interface (4.1); Tables 2.3 and 4.1 updated. No requirement added or removed. CR-16: team of five members (team table, Tables 2.1, 2.4, and 6.5). | Salam Alsaour |
 
 ## Table of Contents
 
@@ -274,7 +273,7 @@ Table 2.1 lists the people and groups affected by InternSync, what they need, an
 | University and college administration | Indirect | Accurate program statistics and placement outcomes. | Receive term summaries exported by the coordinator; no account in this release. | FR-EXP-02, FR-DSH-03. |
 | Partner companies and employers | Indirect | A reliable channel to students; verify that a student completed training. | Through company supervisor accounts; public certificate verification. | FR-CER-01 – 03. |
 | CSC 305 course supervisor | Project stakeholder | A complete, testable SRS and delivery on schedule. | Reviews deliverables at each milestone. | Constraints (2.5) and prioritization (6.3). |
-| Development team (Group 3) | Project stakeholder | A scope that fits about 480 person-hours. | Designs, builds, and tests the system. | Constraints (2.5) and descoping order (6.3.4). |
+| Development team (Group 3) | Project stakeholder | A scope that fits about 400 person-hours. | Designs, builds, and tests the system. | Constraints (2.5) and descoping order (6.3.4). |
 
 #### 2.3.2 User Classes
 
@@ -349,7 +348,7 @@ Constraints limit the design and implementation choices. They come from the cour
 | **ID** | **Constraint** | **Source** |
 |:--:|:---|:---|
 | C-01 | Fixed schedule: three increments delivered by Nov 1, Nov 15, and Nov 25, testing until Dec 10, and final delivery on Dec 15, 2026. Time is fixed; scope is the flexible variable. | SPMP schedule and milestones |
-| C-02 | Effort is limited to about 480 person-hours (6 members × 8 hours × 10 weeks). | SPMP resource plan |
+| C-02 | Effort is limited to about 400 person-hours (5 members × 8 hours × 10 weeks). | SPMP resource plan |
 | C-03 | Technology: Python/FastAPI for the backend and AI services, React (Vite) PWA, PostgreSQL with pgvector, Docker, and GitHub. | Proposal 5.3; SPMP |
 | C-04 | Zero cost: open-source tools and free hosting tiers only; no licence, paid plan, or paid service. | Proposal 9 (economic feasibility); CR-01 |
 | C-05 | AI models run on the project server; CV and report text may not be sent to external AI services. | Proposal 5.3; PDPL |
@@ -1245,7 +1244,7 @@ Must requirements are never dropped. If a Must requirement is at risk, the Team 
 | Stakeholder walkthrough | The use cases of Table 3.1 are walked through with representatives: students, an academic who supervises co-op students, and, if available, a co-op unit staff member. A faculty member with industry experience acts as the company-supervisor proxy. | Design phase (T2–T3) | Salam, Abdullah |
 | Prototyping | Clickable wireframes of the screens in Table 4.1 confirm the flows, especially the RTL layout, dashboards, and evaluation form. | T3 (Oct 4–15) | Rakan, Ali |
 | Test-case derivation | At least one acceptance test is written for every Must and Should requirement before its increment starts; a requirement that cannot be turned into a test is rewritten. | Before each increment | Abdullah |
-| Model validation | The state machines of Figures 3.1 and 3.2 are checked with scenario tables covering every transition, including returns and reopenings. | T2 | Khalid, Salam |
+| Model validation | The state machines of Figures 3.1 and 3.2 are checked with scenario tables covering every transition, including returns and reopenings. | T2 | Salam |
 | AI evaluation sets | 20 CVs and profiles (10 Arabic, 10 English) are labelled by two members independently and disagreements are resolved together; 10 copied and 10 original reports are prepared for similarity. | T2 to Increment 2 | Ahmed, Salam |
 
 #### 6.4.3 Requirement Quality Checklist

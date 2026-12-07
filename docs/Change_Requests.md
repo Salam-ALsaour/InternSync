@@ -19,6 +19,7 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 | CR-13 | Dec 7, 2026 | Quick demo sign-in on the login page: one button per demo account, also on the hosted site, whose demo accounts are public | Approved |
 | CR-14 | Dec 7, 2026 | The hosted system runs on one self-hosted server (AWS Lightsail) at `internsync.tech`; the zero-cost reference deployment stays prepared | Approved |
 | CR-15 | Dec 7, 2026 | Interface refresh: a public landing page, pictures of people, companies, and universities, a company profile page, and layouts that grow with the screen | Approved |
+| CR-16 | Dec 7, 2026 | Team of five: Khalid Alajmi left the team; his tasks and test cases moved to Salam Alsaour and Ali Alghafly | Approved |
 
 ## CR-01 – Zero-cost reference deployment
 
@@ -307,3 +308,23 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 - **Hosted site:** the change reaches https://internsync.tech after the server's next update (`git pull` and a rebuild) and one run of `python -m app.seed --showcase` ([deploy/README.md](../deploy/README.md), Updates).
 - **Effect on schedule:** none.
 - **Decision:** approved. SRS 1.7, design 1.10, API specification 1.7.
+
+## CR-16 – Team of five members
+
+- **Requested by:** Salam Alsaour, Dec 7, 2026, after removing Khalid Alajmi from the team table of the SDD (version 1.1, edited in Word).
+- **Change:** no requirement changes. Khalid Alajmi is no longer a member of Group 3; the team has five members. His tasks move as follows:
+  - Backend (database schema, authentication and role-based access control, approval workflow, the profile and vacancy API) and the SDD sections on data and security: Salam Alsaour.
+  - Frontend screens for reports, evaluations, and the public certificate page: Ali Alghafly.
+  - System design (T2): Ahmed Kanaan and Salam Alsaour. Validation of the state machines (SRS Table 6.5): Salam Alsaour.
+  - STS test cases TC-01 – TC-10, TC-16 – TC-18, and NF-06 (authentication, access control, the permission matrix, organizations and verification, vacancies, applications, and placements): Salam Alsaour.
+  - The effort estimate becomes about 400 person-hours (5 members × 8 hours × 10 weeks), constraint C-02.
+- **Reason:** the owner's decision. The system was built in practice by one developer (SDD 2.2), so no delivered work changes hands.
+- **Affected:**
+  - [SPMP](Project_3_SPMP/InternSync_SPMP.md): team table, sub-teams, roles, T2, and the effort estimate (version 1.7 kept).
+  - [SRS](Project_4_SRS/InternSync_SRS.md): team table, Tables 2.1 and 2.4 (C-02), and Table 6.5 (version 1.7). Word and PDF rebuilt in `Final_Submission/`.
+  - [Mid Status Report](Project_5_Status_Report/InternSync_Mid_Status_Report.md): team table, T2, the SDD owner, the responsibilities, and the team note (version 1.1 kept). Word and PDF rebuilt.
+  - [SDD](Project_6_SDD/InternSync_SDD.md): the effort figure of Table 3.2 in the Markdown and in the Word file (version 1.1 kept; the team table was already changed in Word). PDF rebuilt.
+  - [STS](Project_7_STS/InternSync_STS.md): team table and the responsibilities of 9.1 (version 1.1 kept). Word and PDF rebuilt.
+  - Not changed: the documents as submitted earlier (Proposal, SPMP 1.0, SRS 1.3, and the `old/` folders), which keep the team of their date.
+- **Effect on schedule:** none.
+- **Decision:** approved.
