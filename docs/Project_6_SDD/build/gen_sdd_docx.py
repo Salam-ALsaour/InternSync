@@ -290,13 +290,33 @@ tp.runs[0].bold = True
 team_tbl = next(el for el in children if el.tag == qn("w:tbl") and "Team Members" in el.xpath("string(.)"))
 from docx.table import Table  # noqa: E402
 tt = Table(team_tbl, doc)
-for row, member in zip(tt.rows[1:], team_rows):
-    cell = row.cells[0]
+
+
+def _set_text(cell, text: str, bold: bool = False) -> None:
     p = cell.paragraphs[0]
     for r in list(p.runs):
         r._r.getparent().remove(r._r)
-    run = p.add_run(f"{member[0]} – {member[1]}")
+    run = p.add_run(text)
     run.font.size = Pt(11)
+    run.bold = bold
+
+
+# Two columns, as submitted: the member's name and student ID (the template's Signature and Date columns removed)
+for tr in team_tbl.findall(qn("w:tr")):
+    cells = tr.findall(qn("w:tc"))
+    for tc in cells[2:]:
+        tr.remove(tc)
+grid = team_tbl.find(qn("w:tblGrid"))
+if grid is not None:
+    cols = grid.findall(qn("w:gridCol"))
+    for col in cols[2:]:
+        grid.remove(col)
+_set_text(tt.rows[0].cells[1], "Student ID", bold=True)
+for row, member in zip(tt.rows[1:], team_rows):
+    _set_text(row.cells[0], member[0])
+    _set_text(row.cells[1], member[1])
+for tr in team_tbl.findall(qn("w:tr"))[1 + len(team_rows):]:
+    team_tbl.remove(tr)
 
 # advisor, course, version, and date under the team table, in place of the first blank lines
 after_team = team_tbl.getnext()

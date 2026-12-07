@@ -49,9 +49,32 @@ The demo command adds one account per role, all with the password `Demo-2026-pas
 
 The summer 2025 cycle (closed 13 months ago) holds eight former students with Final grades, one certificate, answers to the evaluation of the company and the survey, and five generous final evaluations at one company. Its statistics page shows the leniency alert and the job-offer rate, and its retention period has ended, so the coordinator can show the anonymization. The certificate can be checked at http://localhost:5173/verify.
 
-The login page also has a **Quick demo sign-in** card with one button per account above: one click signs in as that role (CR-13). It shows in development; a production build shows it only when built with `VITE_DEMO_LOGIN=1` ([deploy/README.md](deploy/README.md)).
+The login page also has a **Quick demo sign-in** card with one button per account above: one click signs in as that role (CR-13). Locally it uses the password above; on the hosted site it uses the hosted passwords below.
 
-The hosted site, https://internsync.tech, has the same demo accounts with their own passwords. The team keeps that list outside the repository, because the repository is public.
+The hosted site, https://internsync.tech, has the same demo accounts with their own passwords. They are public on purpose: this is a course project with synthetic data and no real users (CR-13). The quick demo sign-in on the hosted login page uses them.
+
+| **Role** | **Email** | **Password on internsync.tech** |
+|:---|:---|:---|
+| Coordinator | `coordinator@iau.edu.sa` | `O3geI2lpH7xrAX` |
+| Academic supervisor (Dr. Faisal Al-Harbi) | `f.alharbi@iau.edu.sa` | `otpXqpi6kHeiQX` |
+| Academic supervisor (Dr. Noura Al-Dossary) | `n.aldossary@iau.edu.sa` | `p7JIjnPZQwE8rk` |
+| Company Admin (Sara Al-Zahrani, Nakheel) | `sara@nakheel.example` | `S9WXgiTiBd0axw` |
+| Company supervisor (Omar Al-Otaibi, Nakheel) | `omar@nakheel.example` | `NBJ7CMBF0n3FQu` |
+| Company Admin (Majed Al-Rashid, Gulf Logistics) | `majed@gulf-logistics.example` | `FulI2Y2iTC4iOU` |
+| Student, placed (Abdullah Al-Shehri) | `s1@iau.edu.sa` | `Y12lynZxCihsaW` |
+| Student, accepted, waiting (Reem Al-Mutairi) | `s2@iau.edu.sa` | `yvYAct6G2aUSfx` |
+| Student, not applied (Khalid Al-Ghamdi) | `s3@iau.edu.sa` | `EkVffZC7p8wWyw` |
+| Former student, earlier cycle (Yousef Al-Qahtani) | `s0@iau.edu.sa` | `fvE3tlNhwjGNtM` |
+| Former student, summer 2025 (Fahad Al-Dosari) | `s10@iau.edu.sa` | `jnmtrXZSTcH69I` |
+| Former student, summer 2025 (Lama Al-Harbi) | `s11@iau.edu.sa` | `7MDjWELaJyC3Qf` |
+| Former student, summer 2025 (Majed Al-Shammari) | `s12@iau.edu.sa` | `dcfojY18uSpSg2` |
+| Former student, summer 2025 (Nouf Al-Qahtani) | `s13@iau.edu.sa` | `x81HEcGwRyeL8s` |
+| Former student, summer 2025 (Turki Al-Anazi) | `s14@iau.edu.sa` | `BjllQie3kRPK0x` |
+| Former student, summer 2025 (Hessa Al-Mutairi) | `s15@iau.edu.sa` | `zHHL1QTKDvLjS8` |
+| Former student, summer 2025 (Saud Al-Zahrani) | `s16@iau.edu.sa` | `fmGjEI9dJnkcE5` |
+| Former student, summer 2025 (Amal Al-Ghamdi) | `s17@iau.edu.sa` | `fCZPDojIQGJ8LQ` |
+
+The hosted Platform Admin's password is not listed; it stays with the team.
 
 In development the sidebar shows a demo clock that moves the server's time forward by a day or a week, to show late and missing reports.
 

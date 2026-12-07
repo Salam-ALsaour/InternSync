@@ -52,7 +52,7 @@ services:
       context: ../frontend
       dockerfile: ../deploy/web.Dockerfile
       args:
-        DEMO_LOGIN: ${DEMO_LOGIN:-0}
+        DEMO_LOGIN: ${DEMO_LOGIN:-1}
         DEMO_PASSWORDS: ${DEMO_PASSWORDS:-}
     restart: unless-stopped
     environment:

@@ -21,7 +21,7 @@ A 15-minute demonstration that shows one function of each increment, on the loca
    - private windows for the academic supervisor and the coordinator;
    - a second browser for the company.
 
-   Set each to the language of the audience. If a window signs out, the **Quick demo sign-in** card on the login page signs in again with one click (CR-13), without typing a password.
+   Set each to the language of the audience. If a window signs out, the **Quick demo sign-in** card on the login page signs in again with one click (CR-13), without typing a password. The same card is on https://internsync.tech, with the hosted accounts of the README, if the demonstration runs on the hosted site.
 4. **A phone** on the same Wi-Fi network, to scan the certificate's QR code. Find the laptop's address with `ipconfig`; the phone opens `http://<address>:5173`.
 5. **Copy to the clipboard** the former student's paragraph (README, "To show a similarity flag").
 6. **Open beside the demo:**
