@@ -63,7 +63,7 @@ Design took longer than planned because CR-05 widened the scope from one college
 | CR-10 | Offline mode: a saved copy of the session and drafts kept on the device |
 | CR-11 | Implementation adjustments of Increment 4 (retention and anonymization, certificate details, the idle limit on the device) |
 | CR-12 | The SDD on the official 2026 template; the design documents aligned with the build |
-| CR-13 | Quick demo sign-in on the login page, for the demonstrations only |
+| CR-13 | Quick demo sign-in on the login page, also on the hosted site with its public demo accounts |
 | CR-14 | The hosted system on one self-hosted server at `internsync.tech` |
 
 Details and the documents each change affected are in [Change_Requests.md](Change_Requests.md).

@@ -44,19 +44,13 @@ git pull
 docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build
 ```
 
-## Quick Demo Sign-In (for a demonstration)
+## Quick Demo Sign-In
 
-The login page can show one button per demo account, so each role signs in with one click (CR-13). It is off by default. While it is on, **anyone who opens the login page can use these accounts**, so turn it on only for the demonstration.
+The login page shows one button per demo account, so each role signs in with one click (CR-13). It is on by default: the hosted passwords are in `frontend/src/lib/demo.ts` (`HOSTED_PASSWORDS`) and in the README, public by the owner's decision (a course project with synthetic data). An account without a known password, such as the Platform Admin, gets no button.
 
-1. In `deploy/.env`, set `DEMO_LOGIN=1` and put each demo account's password in `DEMO_PASSWORDS`, as JSON on one line in single quotes:
-
-   ```
-   DEMO_LOGIN=1
-   DEMO_PASSWORDS='{"admin@internsync.example":"...","coordinator@iau.edu.sa":"...","f.alharbi@iau.edu.sa":"...","sara@nakheel.example":"...","omar@nakheel.example":"...","s1@iau.edu.sa":"...","s2@iau.edu.sa":"...","s3@iau.edu.sa":"...","s0@iau.edu.sa":"...","s10@iau.edu.sa":"..."}'
-   ```
-
-2. Rebuild the web container: `docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build web`.
-3. After the demonstration, set `DEMO_LOGIN=0`, rebuild the same way, and change the demo passwords if they were shown to others.
+- **To hide it:** set `DEMO_LOGIN=0` in `deploy/.env`.
+- **If a demo password changes, or to add the Platform Admin:** set `DEMO_PASSWORDS` in `deploy/.env`, as JSON on one line in single quotes, for example `DEMO_PASSWORDS='{"admin@internsync.example":"..."}'`, or change `HOSTED_PASSWORDS` and the README together.
+- After either change, rebuild the web container: `docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build web`.
 
 ## Restore
 

@@ -5,8 +5,9 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 # Same origin as the API (Caddy proxies /api), so VITE_API_URL stays empty.
-# Quick demo sign-in on the login page (CR-13): off unless DEMO_LOGIN=1 in deploy/.env.
-ARG DEMO_LOGIN=0
+# Quick demo sign-in on the login page (CR-13): on, with the hosted passwords in frontend/src/lib/demo.ts;
+# DEMO_LOGIN=0 in deploy/.env turns it off, DEMO_PASSWORDS overrides the passwords.
+ARG DEMO_LOGIN=1
 ARG DEMO_PASSWORDS=
 RUN VITE_DEMO_LOGIN="$DEMO_LOGIN" VITE_DEMO_PASSWORDS="$DEMO_PASSWORDS" npm run build
 
