@@ -1,6 +1,6 @@
 # InternSync – Software Test Specification (STS)
 
-Based on IEEE 829 – adapted for student projects (CSC 305 STS template)
+Based on IEEE Std 829-1998 (Standard for Software Test Documentation) – CSC 305 STS template
 
 **IMAM ABDULRAHMAN BIN FAISAL UNIVERSITY** · College of Computer Science & Information Technology
 CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| Group 3
@@ -10,10 +10,10 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | Project title | InternSync – Cooperative Training Coordination and Tracking System |
 | Team name | Group 3 (Section 5MA1) |
 | Advisor | Dr. Sultan Al-Enezi |
-| Version | 1.0 |
-| Date | 01-11-2026 |
+| Version | 1.1 |
+| Date | 05-12-2026 |
 
-> This Markdown file is the maintained version of the STS (Project 7). `InternSync_STS_v1.0.docx` and `.pdf` in this folder are generated from it on the course STS template ([build](build/README.md)). The table of Appendix 11.2 is generated from the increment documents by `build/acceptance_table.py`.
+> This Markdown file is the maintained version of the STS, submitted for Project 7 (Implementation, Testing & Evolution Evidence). `InternSync_STS_v1.1.docx` and `.pdf` in this folder are generated from it on the official 2026 course STS template ([build](build/README.md)); version 1.0, made on the earlier template, is kept in [`old`](old/). The tables of Appendices 11.2, 11.4, and 11.5 are generated from the increment documents and the change log by `build/appendix_tables.py`.
 
 ### Team Information
 
@@ -31,26 +31,15 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | **Version** | **Date** | **Description** | **Author** |
 |:--:|:--:|:---|:--:|
 | 1.0 | Nov 1, 2026 | First version for Project 7 (STS) on the course template (IEEE 829 adapted), from the acceptance tests and test reports of Increments 1 to 5, the UAT plan, and the key results. | Group 3 |
-
-## Table of Contents
-
-- [1. Introduction](#1-introduction)
-- [2. Test Items](#2-test-items)
-- [3. Features to Be Tested](#3-features-to-be-tested)
-- [4. Features Not to Be Tested](#4-features-not-to-be-tested)
-- [5. Test Approach](#5-test-approach)
-- [6. Test Cases](#6-test-cases)
-- [7. Test Data](#7-test-data)
-- [8. Test Environment](#8-test-environment)
-- [9. Responsibilities and Schedule](#9-responsibilities-and-schedule)
-- [10. Deliverables](#10-deliverables)
-- [11. Appendices](#11-appendices)
+| 1.1 | Dec 5, 2026 | Moved to the official 2026 STS template (university cover with the team table) and completed as the Project 7 evidence of implementation, testing, and evolution: where each Project 7 item is answered (1.4), the implementation status and main features (Appendix 11.3), the defect log with the corrective actions (11.4), the requirement and design changes (11.5), and the version evolution (11.6). Brought up to date: SDD 1.1 and its section numbers (Section 3), CR-12, the self-hosted deployment of Nov 3 (Sections 4, 8, 9.2), and the latest CI results (6.3). No test case changed. | Group 3 |
 
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This Software Test Specification (STS) defines how InternSync is tested: what is tested and what is not, at which levels and with which tools, the test cases with their inputs, expected and actual results, the test data and environment, who is responsible for each part, and when it runs. It follows IEEE Std 829 as adapted in the CSC 305 template, and it records the results of the test runs of Increments 1 to 5.
+This Software Test Specification (STS) defines how InternSync is tested: what is tested and what is not, at which levels and with which tools, the test cases with their inputs, expected and actual results, the test data and environment, who is responsible for each part, and when it runs. It follows IEEE Std 829 as adapted in the CSC 305 template, and it records the results of the test runs of Increments 1 to 5 and of the regression runs since.
+
+For Project 7 it is also the evidence of implementation, testing, and evolution: the status of the implementation, the defects found and how each was corrected, the changes to the requirements and the design, and how the system and its documents evolved. Section 1.4 shows where each item is answered.
 
 ### 1.2 Scope of Testing
 
@@ -61,24 +50,42 @@ This Software Test Specification (STS) defines how InternSync is tested: what is
 | System | The whole stack in a browser: role tasks, both languages, offline mode, phones and desktops; plus load, security, and AI accuracy runs | Playwright, Locust, OWASP ZAP, the AI evaluation script |
 | Acceptance | One acceptance test per requirement (Appendix 11.2), and user acceptance testing with at least 8 participants | Automated where possible; UAT sessions with scenario cards |
 
-Every requirement of the SRS has an acceptance test or a recorded check. The tests run against the system as merged on `main` at the end of Increment 5.
+Every requirement of the SRS has an acceptance test or a recorded check. Each increment's acceptance tests ran against `main` at the end of that increment; since then CI repeats the automated suites on every change, most recently on Dec 5, 2026 (Section 6.3).
 
 ### 1.3 Reference Documents
 
 | **Document** | **Use in this STS** |
 |:---|:---|
 | [SRS 1.6](../Project_4_SRS/InternSync_SRS.md) | Requirements and their acceptance criteria |
-| [SDD 1.0](../Project_6_SDD/InternSync_SDD.md) and the [System Design Document 1.7](../Design/InternSync_Design.md) | State machines, algorithms, thresholds, and the test design |
+| [SDD 1.1](../Project_6_SDD/InternSync_SDD.md), the [System Design Document 1.8](../Design/InternSync_Design.md), and the [API Specification 1.6](../Design/InternSync_API_Spec.md) | State machines, algorithms, thresholds, error codes, and the test design |
 | [SPMP 1.7](../Project_3_SPMP/InternSync_SPMP.md) | Roles, schedule, and milestones M3 – M7 |
 | Increment documents ([1](../Increments/Increment_1/01_Requirements.md), [2](../Increments/Increment_2/01_Requirements.md), [3](../Increments/Increment_3/01_Requirements.md), [4](../Increments/Increment_4/01_Requirements.md)) | Acceptance tests of each increment (Section 6 of each) |
 | Test reports ([1](../Increments/Increment_1/04_Test_Report.md), [2](../Increments/Increment_2/04_Test_Report.md), [3](../Increments/Increment_3/04_Test_Report.md), [4](../Increments/Increment_4/04_Test_Report.md), [5](../Increments/Increment_5/04_Test_Report.md)) | Execution results and defect logs |
 | [UAT plan](../Increments/Increment_4/05_UAT_Plan.md) | Participants, scenario cards, and the result sheet |
 | [Key results](../Key_Results.md) and [Requirements status](../Requirements_Status.md) | Measured results and requirement-to-test tracing |
+| [Change requests](../Change_Requests.md) | Requirement and design changes CR-01 – CR-12 (Appendix 11.5) |
+| [Deployment](../Deployment.md) and the [self-hosted deployment](../../deploy/README.md) | The hosted test environment (Section 8) |
 | IEEE Std 829-1998 | IEEE Standard for Software Test Documentation |
+
+### 1.4 Project 7 Evidence: Where Each Item Is Answered
+
+**Table 1.1 – The items of Project 7 and where this document answers them**
+
+| **Project 7 item** | **Where** | **In short** |
+|:---|:---|:---|
+| Current implementation status | Appendix 11.3 (Table 11.2) | All 19 product functions and 125 requirements built; 122 tested or checked, 3 open (user acceptance testing, uptime and HTTPS of the hosted server) |
+| Main implemented features | Appendix 11.3 (Table 11.3); Sections 2 and 3 | The features of each increment, with the test items and the features tested |
+| Testing approach | Section 5 | Automated first, black-box at the API, white-box for the algorithms, permissions tested exhaustively, regression on every change |
+| Test cases | Section 6 (Tables 6.1, 6.2); Appendix 11.2 | 43 functional and 13 non-functional test cases with inputs, expected and actual results; 102 acceptance tests |
+| Test results | Section 6.3; Appendix 11.2 | 101 of 102 acceptance tests met, one in part; 202 backend tests with 95% coverage, 19 frontend tests, browser tests on five browser projects |
+| Identified defects or issues | Appendix 11.4 (Tables 11.4 and 11.5); Section 6.2 (NF-12) | 35 defects found in testing; known issues still open |
+| Corrective actions | Appendix 11.4 | The fix of every defect; the action taken or planned for each open issue |
+| Significant requirement or design changes | Appendix 11.5 (Tables 11.6 and 11.7) | 12 approved change requests, their effect on the tests |
+| Evidence of version evolution | Appendix 11.6 (Tables 11.8 and 11.9) | Releases by pull request, growth of the test suite, and the versions of every document |
 
 ## 2. Test Items
 
-The item under test is InternSync as merged on `main` at the end of Increment 5 (commit `0662647`): the backend image, the web app build, and the database migrations.
+The item under test is InternSync on `main`: the backend image, the web app build, and the database migrations. Each increment's acceptance tests ran on `main` at the end of that increment (Section 6.3). The latest regression run is on commit `50501cc` (Dec 5, 2026); since Increment 5 the code has changed only by a dependency update (pypdf 6.21.4), the self-hosted deployment files (`deploy/`), and the crawler rules of the web app (`robots.txt`).
 
 | **Item** | **Parts** | **Main tests** |
 |:---|:---|:---|
@@ -102,33 +109,33 @@ The item under test is InternSync as merged on `main` at the end of Increment 5 
 
 Every feature below is traced from its SRS requirements to the design and to its acceptance tests (Appendix 11.2). The [requirements status](../Requirements_Status.md) lists all 125 requirements with their tests.
 
-| **Feature** | **SRS requirements** | **SDD section** | **Acceptance tests** |
+| **Feature** | **SRS requirements** | **SDD 1.1 sections** | **Acceptance tests** |
 |:---|:---|:---|:---|
-| Login, sessions, and roles | FR-AUT-01 – 06, NFR-SEC-02/03 | 5.8 | AT-AUT-01 – 06 |
-| Registration and verification of organizations and students | FR-ORG-01 – 09 | 5.1, 5.3 | AT-ORG-01 – 09 |
-| Training cycles and configuration | FR-CYC-01 – 05 | 5.6.5 | AT-CYC-01 – 05 |
-| Student profile and CV skill extraction | FR-PRF-02 – 05 | 5.6.1 | AT-PRF-02 – 05 |
-| Vacancies, applications, and placements | FR-VAC-01 – 08 | 5.3 | AT-VAC-01 – 08 |
-| Matching, explanation, and development plan | FR-MAT-01 – 07, NFR-AI-02/03 | 5.6.2 | AT-MAT-01 – 07, AT-AI-02/03 |
-| Weekly and final reports, and their workflow | FR-REP-01 – 07, FR-WFL-01 | 5.2, 5.3 | AT-REP-01 – 07, AT-WFL-01 |
-| Attendance | FR-ATT-01 – 04 | 5.1 | AT-ATT-01 – 04 |
-| Evaluations | FR-EVL-01 – 05 | 5.1 | AT-EVL-01 – 05 |
-| Grades and approval | FR-WFL-02 – 07 | 5.3, 5.6.4 | AT-WFL-02 – 07 |
-| Similarity detection | FR-SIM-01 – 03 | 5.6.3 | AT-SIM-01 – 03 |
-| Notifications and reminders | FR-NOT-01 – 06, NFR-REL-03 | 5.7 | AT-NOT-01 – 06, AT-REL-03 |
-| Dashboards and statistics | FR-DSH-01 – 05 | 5.1 | AT-DSH-01 – 05 |
-| Exports and completion certificates | FR-EXP-01 – 03, FR-CER-01 – 03, NFR-L10N-03 | 5.1 | AT-EXP-01 – 03, AT-CER-01 – 03, AT-L10N-03 |
-| Language and installable app | FR-LOC-01/02, FR-PWA-01 – 03 | 5.9 | AT-LOC-01 – 03, AT-PWA-01 – 03 |
-| Audit trail and privacy | FR-AUD-01 – 03, NFR-PRV-01 – 04 | 5.8, 6.4 | AT-AUD-01 – 03, AT-PRV-04 |
-| Performance | NFR-PER-01 – 05 | 4.4 | AT-PER-01 – 05 |
-| Security, portability, and usability | NFR-SEC-04/05, NFR-PRT-01, NFR-USA-03/04 | 5.8 | AT-SEC-05, AT-PRT-01, AT-USA-04 |
+| Login, sessions, and roles | FR-AUT-01 – 06, NFR-SEC-02/03 | 4.7, 5.3.1 | AT-AUT-01 – 06 |
+| Registration and verification of organizations and students | FR-ORG-01 – 09 | 5.3.2 | AT-ORG-01 – 09 |
+| Training cycles and configuration | FR-CYC-01 – 05 | 5.3.3 | AT-CYC-01 – 05 |
+| Student profile and CV skill extraction | FR-PRF-02 – 05 | 5.3.4 | AT-PRF-02 – 05 |
+| Vacancies, applications, and placements | FR-VAC-01 – 08 | 5.3.5, 5.4.2 | AT-VAC-01 – 08 |
+| Matching, explanation, and development plan | FR-MAT-01 – 07, NFR-AI-02/03 | 5.3.6, 5.4.3 | AT-MAT-01 – 07, AT-AI-02/03 |
+| Weekly and final reports, and their workflow | FR-REP-01 – 07, FR-WFL-01 | 5.3.7, 5.4.2 | AT-REP-01 – 07, AT-WFL-01 |
+| Attendance | FR-ATT-01 – 04 | 5.3.9 | AT-ATT-01 – 04 |
+| Evaluations | FR-EVL-01 – 05 | 5.3.10 | AT-EVL-01 – 05 |
+| Grades and approval | FR-WFL-02 – 07 | 5.3.11, 5.4.2 | AT-WFL-02 – 07 |
+| Similarity detection | FR-SIM-01 – 03 | 5.3.8, 5.4.3 | AT-SIM-01 – 03 |
+| Notifications and reminders | FR-NOT-01 – 06, NFR-REL-03 | 5.3.14, 7.5 | AT-NOT-01 – 06, AT-REL-03 |
+| Dashboards and statistics | FR-DSH-01 – 05 | 5.3.12 | AT-DSH-01 – 05 |
+| Exports and completion certificates | FR-EXP-01 – 03, FR-CER-01 – 03, NFR-L10N-03 | 5.3.13, 7.7 | AT-EXP-01 – 03, AT-CER-01 – 03, AT-L10N-03 |
+| Language and installable app | FR-LOC-01/02, FR-PWA-01 – 03 | 4.5, 7.1 | AT-LOC-01 – 03, AT-PWA-01 – 03 |
+| Audit trail and privacy | FR-AUD-01 – 03, NFR-PRV-01 – 04 | 5.3.16, 6.7 | AT-AUD-01 – 03, AT-PRV-04 |
+| Performance | NFR-PER-01 – 05 | 3.3, 4.4, 6.5 | AT-PER-01 – 05 |
+| Security, portability, and usability | NFR-SEC-04/05, NFR-PRT-01, NFR-USA-03/04 | 4.6, 4.7, 7.1 | AT-SEC-05, AT-PRT-01, AT-USA-04 |
 
 ## 4. Features Not to Be Tested
 
 | **Item** | **Reason** |
 |:---|:---|
-| Services of other providers: Gmail delivery, the browser vendors' push services, Vercel, Hugging Face, Supabase | Outside the project; only the system's calls to them are tested (emails caught by Mailpit, push sent through a stand-in sender) |
-| Uptime of the hosted system (NFR-REL-01) and HTTPS on it (NFR-SEC-01) | The reference deployment is prepared but switched on only by the owner; checked after the switch-on (Section 9.2) |
+| Services of other providers: email delivery, the browser vendors' push services, the hosting providers (AWS Lightsail; Vercel, Hugging Face, and Supabase for the reference deployment), and the certificate authority | Outside the project; only the system's calls to them are tested (emails caught by Mailpit, push sent through a stand-in sender) |
+| Uptime of the hosted system (NFR-REL-01) and HTTPS on it (NFR-SEC-01), in the automated runs | They need the hosted server over time, not a test run. The self-hosted deployment for `internsync.tech` (Caddy with automatic HTTPS certificates and the redirect from HTTP, Section 8) is checked by hand before the final demonstration (Section 9.2); no result is recorded yet |
 | Load above 50 concurrent users | The SRS asks for 50 users (NFR-PER-01); about 400 students in the demonstration |
 | Real (non-synthetic) personal data | Only synthetic data is used (SRS C-09); no real CV, report, or grade enters the system |
 | Old browsers and Internet Explorer | Outside the supported environment (SRS 2.4); current Chromium, WebKit, and Firefox are tested |
@@ -146,7 +153,8 @@ Every feature below is traced from its SRS requirements to the design and to its
 - **Permissions exhaustively.** A matrix lists every endpoint with the callers allowed past the role gates; one test calls each endpoint as every other caller and expects `401` or `403`, and another fails if an endpoint is missing from the matrix. Scope across organizations is tested with two universities, three colleges, and two companies.
 - **Controlled time.** The application reads time from one clock that tests can move, so deadlines, the 30-minute idle limit, the 15-minute lockout, purges after 30 days, and escalations after 3 days are tested without waiting.
 - **Honest AI numbers.** The AI is tuned on labelled tuning sets, then measured once on held-out sets written after the settings were frozen.
-- **Regression on every change.** CI runs lint, the backend tests with a 70% coverage gate, the API contract check, the frontend tests and build, the dependency audits, and the browser tests on every pull request.
+- **Regression on every change.** CI runs lint, the backend tests with a 70% coverage gate, the API contract check, the frontend tests and build, the dependency audits, and the browser tests on every pull request. An OWASP ZAP scan runs every week and fails on any high-risk alert.
+- **Defects lead to tests.** Every defect found is logged with how it was found and its fix (Appendix 11.4), and the fix gets a regression test where the check can be automated, so the same defect cannot return unnoticed.
 
 ### 5.2 Tools
 
@@ -161,7 +169,7 @@ Every feature below is traced from its SRS requirements to the design and to its
 | pip-audit, npm audit | Known vulnerabilities in dependencies |
 | `ai-eval/evaluate.py` | Skill extraction recall, matching top-5 rate, similarity detection rates |
 | Mailpit | Catches every email the system sends |
-| GitHub Actions | Runs the suites on every pull request |
+| GitHub Actions | Runs the suites on every pull request and the ZAP scan every week (`ci.yml`, `security-scan.yml`) |
 
 ### 5.3 Entry and Exit Criteria
 
@@ -258,9 +266,12 @@ NF-12 is the one recorded failure: the similarity check finds text copied word f
 | Increment 3 | Oct 27, 2026 | 21 of 21 passed in their automated part | 187 backend tests; device parts of AT-PWA-01 – 03 moved to M6 |
 | Increment 4 | Oct 28, 2026 | 12 of 13 met (AT-AI-03 not met for similarity) | 201 backend tests; 34 browser tests; ZAP, load test, held-out AI sets |
 | Increment 5 | Oct 29, 2026 | Regression | 202 backend tests, 19 frontend tests, 34 browser tests, all passing |
-| User acceptance testing | Planned for M6 | Scenario cards for the five roles | Postponed on Oct 29; open (Section 9.2) |
+| Browser tests in CI | Nov 18, 2026 | AT-PRT-01, AT-PWA-03, AT-USA-04 | 41 passed and 24 skipped by design on five browser projects (Chromium, Firefox, WebKit, Pixel 7, iPhone 14): the six layout, keyboard, and contrast checks run once, on Chromium, because they do not depend on the engine |
+| Weekly security scan | Nov 27 and Dec 4, 2026 | AT-SEC-05 | No high-risk alert in the web and API scans |
+| CI regression on `main` (`50501cc`) | Dec 5, 2026 | All automated acceptance tests | 202 backend tests passed with 95.36% coverage; 19 frontend tests passed; pip-audit found no known vulnerability |
+| User acceptance testing | Planned for M6 | Scenario cards for the five roles | Postponed on Oct 29 and not run by Dec 5; open (Section 9.2) |
 
-102 distinct acceptance tests were run 104 times (AT-AI-03 in Increments 2 and 4, AT-PWA-03 in Increments 3 and 4); 101 are met and one is met in part. 35 defects were found and fixed (Section 10).
+102 distinct acceptance tests were run 104 times (AT-AI-03 in Increments 2 and 4, AT-PWA-03 in Increments 3 and 4); 101 are met and one is met in part. 35 defects were found and fixed (Appendix 11.4).
 
 ## 7. Test Data
 
@@ -282,13 +293,13 @@ NF-12 is the one recorded failure: the similarity check finds text copied word f
 | Backend | Python 3.11, FastAPI; PostgreSQL 16 with pgvector (`pgvector/pgvector:pg16`) and `pg_trgm`; a separate test database `internsync_test` |
 | Frontend | Node 22, React 18, Vite, TypeScript strict |
 | Browsers | Chromium and WebKit (Playwright), Firefox in CI; phone sizes Pixel 7 and iPhone 14; widths 360, 768, 1366, and 1920 px |
-| CI | GitHub Actions on Ubuntu: lint, backend tests with a PostgreSQL service container, OpenAPI and client checks, frontend tests and build, dependency audits, and browser tests against the Docker stack on its own database (`docker-compose.check.yml`) |
+| CI | GitHub Actions on Ubuntu: lint, backend tests with a PostgreSQL service container, OpenAPI and client checks, frontend tests and build, dependency audits, and browser tests against the Docker stack on its own database (`docker-compose.check.yml`); the weekly ZAP scan |
 | Email | Mailpit catches every email (inbox on port 8025) |
 | AI model | `intfloat/multilingual-e5-small` on CPU; a small stand-in model in the unit tests |
 | Release checks | Locust, OWASP ZAP (Docker), pip-audit, npm audit |
-| Hosted system (after switch-on) | Vercel, a Hugging Face Space, Supabase, Gmail SMTP, for the checks of Section 4 |
+| Hosted system | One AWS Lightsail server running Docker Compose for `https://internsync.tech` (`deploy/`, added on Nov 3, 2026): Caddy serves the web app, forwards `/api` to the API, and gets and renews the HTTPS certificates; the API image; PostgreSQL 16 with pgvector, with no port open to the internet; nightly backups. The zero-cost reference deployment (Vercel, a Hugging Face Space, Supabase, Gmail SMTP) stays prepared as the alternative. Used for the checks of Section 4 |
 
-## 9. Responsibilities and Schedule
+## 9. Responsibilities & Schedule
 
 ### 9.1 Responsibilities
 
@@ -297,7 +308,7 @@ NF-12 is the one recorded failure: the similarity check finds text copied word f
 | Salam Alsaour (Team Leader) | Test strategy and integration; CI; tests of reports, the report workflow, grades, and similarity; reviews every test pull request | TC-23 – TC-28, TC-31 – TC-35, NF-04, NF-12, NF-13 |
 | Khalid Alajmi | Tests of authentication, access control, the permission matrix, organizations and verification, vacancies, applications, and placements | TC-01 – TC-10, TC-16 – TC-18, NF-06 |
 | Ali Alghafly | Frontend tests: translation keys, both languages and directions, offline mode, browser tests on all engines and sizes | TC-40, TC-41, NF-08 |
-| Ahmed Kanaan | AI tests and evaluation (skill extraction, matching, held-out sets); load test; checks on the hosted system after the switch-on | TC-14, TC-15, TC-19 – TC-22, NF-01 – NF-03, NF-11 |
+| Ahmed Kanaan | AI tests and evaluation (skill extraction, matching, held-out sets); load test; the checks on the hosted system | TC-14, TC-15, TC-19 – TC-22, NF-01 – NF-03, NF-11 |
 | Abdullah Abalhareth | QA lead: this STS, the acceptance tests of each increment, cycles, CV checks, attendance, evaluations, notifications, exports, certificates, audit, and privacy; the security scan; the defect log; organizes the UAT | TC-11 – TC-13, TC-29, TC-30, TC-36 – TC-39, TC-42, TC-43, NF-07 |
 | Rakan Alzahrani | Usability and accessibility: the accessibility check, the Arabic PDF layout, the UAT scenario cards and sessions, the device check on phones | NF-09, NF-10, the UAT scenarios |
 
@@ -311,10 +322,12 @@ NF-12 is the one recorded failure: the similarity check finds text copied word f
 | Increment 3 test run, similarity evaluation | Oct 27, 2026 | Done (21 of 21) |
 | Increment 4 release checks: browser tests, ZAP, load test, held-out AI sets | Oct 28, 2026 | Done (12 of 13) |
 | Increment 5 regression | Oct 29, 2026 | Done |
-| Regression on every pull request | Continuous | Running in CI |
-| Milestone demos M3, M4, M5 | Nov 1, Nov 15, Nov 25, 2026 | Planned |
-| User acceptance testing with at least 8 participants, and the device check on phones | By Dec 10, 2026 (M6) | Postponed on Oct 29; to be scheduled |
-| Checks on the hosted system: uptime, HTTPS, load test repeated | After the switch-on, before Dec 10, 2026 | Waiting for the owner's accounts |
+| Regression on every pull request | Continuous | Running in CI; latest run Dec 5, 2026 (all passing) |
+| Milestone demo scripts M3, M4, M5 | Nov 1, Nov 15, Nov 25, 2026 | Each script also runs end to end as an automated test (`test_demo_scenario.py`, `test_demo_m4.py`, `test_demo_m5.py`) |
+| Self-hosted deployment files for one server | Nov 3, 2026 | Done (`deploy/`) |
+| Weekly ZAP security scan | Every Friday | Passing (latest Dec 4, 2026) |
+| User acceptance testing with at least 8 participants, and the device check on phones | By Dec 10, 2026 (M6) | Postponed on Oct 29; not run by Dec 5; materials ready |
+| Checks on the hosted system: uptime, HTTPS, load test repeated | Before Dec 10, 2026 | Deployment ready; no result recorded yet |
 | Final regression before the demonstration | Dec 14 – 15, 2026 (M7) | Planned |
 
 ## 10. Deliverables
@@ -324,7 +337,10 @@ NF-12 is the one recorded failure: the similarity check finds text copied word f
 | Test cases document | This STS; the acceptance tests in Section 6 of each increment's requirements document |
 | Automated test suites | `backend/tests` (202 tests and the permission matrix), `frontend/src/**/*.test.ts` (19 tests), `frontend/e2e` (browser tests), `backend/loadtest`, `ai-eval` |
 | Test execution reports | The test report of each increment (`docs/Increments/Increment_N/04_Test_Report.md`) and the key results |
-| Defect log | Section "Defects Found and Fixed" of each test report: 8, 9, 8, 7, and 3 defects in Increments 1 to 5, each with how it was found and its fix |
+| Defect log | Appendix 11.4: the 35 defects of Increments 1 to 5 (8, 9, 8, 7, and 3), each with how it was found and its corrective action, from the section "Defects Found and Fixed" of each test report; the open issues with their actions |
+| Implementation status | Appendix 11.3: what is built and tested, by increment |
+| Change log | Appendix 11.5 and [Change_Requests.md](../Change_Requests.md): the 12 approved change requests and their effect on the tests |
+| Version evolution | Appendix 11.6: releases by pull request and the versions of every document; the full history is in the repository |
 | UAT materials | The UAT plan with the consent text, scenario cards for the five roles, the result sheet, and the device check |
 | Security and load evidence | ZAP reports (kept 30 days as workflow artifacts), the Locust run, the dependency audits in CI |
 | Traceability | The requirements status: 125 requirements, 90 with an automated test named after them, 32 with a recorded result, 3 open |
@@ -347,6 +363,12 @@ NF-12 is the one recorded failure: the similarity check finds text copied word f
 | Load test | A test with many simulated users at once to measure response times |
 | Idempotent | Running it twice has the same effect as running it once |
 | UAT | User acceptance testing: real users try the main tasks with scenario cards |
+| Defect | A difference between what the system does and what the requirement, the design, or the user expects |
+| Corrective action | The change made to remove a defect, with the test that shows it is gone |
+| Change request (CR) | An approved change to the requirements, the design, or the plan, logged with its reason and the document versions it raised |
+| Increment | One delivery of working, tested functions; InternSync was built in five |
+| Continuous integration (CI) | Running the checks and test suites automatically on every change before it is merged |
+| Pull request | A proposed change to `main`, reviewed and checked by CI before it is merged; each release of InternSync is one |
 
 ### 11.2 Acceptance Tests and Results
 
@@ -463,11 +485,172 @@ The table lists every acceptance test with its requirement, its scenario and exp
 
 <!-- /acceptance-table -->
 
-### 11.3 References
+### 11.3 Implementation Status and Main Features
+
+The status on Dec 5, 2026, from the [requirements status](../Requirements_Status.md), the [final report](../Final_Report.md), and the CI results.
+
+**Table 11.2 – Implementation status**
+
+| **Aspect** | **Status** |
+|:---|:---|
+| Product functions | All 19 of the Proposal (F1 – F19) built and tested: the 10 Must, 5 Should, and 4 Could functions |
+| Requirements | 125 in SRS 1.6 (82 Must, 36 Should, 7 Could): 90 tested by an automated test named after their acceptance test, 32 checked with a recorded result, 3 open, none untraced |
+| Open requirements | NFR-USA-01 (user acceptance testing), NFR-REL-01 (uptime of the hosted server), NFR-SEC-01 (HTTPS on the hosted system): they need people or the hosted server over time (Appendix 11.4, Table 11.5) |
+| Size | 163 API endpoints, 49 database tables, 45 screens, 839 texts in each language |
+| Automated tests | 202 backend tests (95% coverage), 19 frontend tests, 13 browser tests on five browser projects, the permission matrix of every endpoint, the load test, the security scans, and the AI evaluation |
+| Deployment | Local Docker Compose for development and demonstrations; one self-hosted server (AWS Lightsail) for `internsync.tech` since Nov 3, 2026; the zero-cost reference deployment prepared |
+| Known limitation | The similarity check finds text copied word for word, not reports reworded sentence by sentence (NF-12); it stays advisory |
+
+**Table 11.3 – Main implemented features by increment**
+
+| **Increment** | **Functions** | **Main features implemented** | **Acceptance tests** | **Tested** | **Merged** |
+|:---|:---|:---|:--:|:--:|:---|
+| 1 | F1, F2, F3, F5, F10 | Accounts for five roles with registration and verification across universities, colleges, and companies; sessions, lockout, and the permission matrix; training cycles with weekly deadlines and grade weights; student profile and CV upload with skill extraction; vacancies, applications, and placement; weekly and final reports with deadlines and revisions; Arabic and English | 43 of 43 | Oct 24 | PR #2, Oct 27 |
+| 2 | F4, F6, F7, F8, F9 | Matching engine (multilingual model plus rules) with a basic mode; weekly attendance; evaluations on one rubric; approval workflow and grade computation; role dashboards with pending actions | 27 of 27 | Oct 26 | PR #3, Oct 27 |
+| 3 | F11 – F15 | Match explanation, skill gaps, and development plan; similarity detection between reports; notifications with reminders, late flags, and escalations; grade sheet and summary exports to PDF and Excel with Arabic; installable app with web push | 21 of 21 | Oct 27 | PR #4, Oct 28 |
+| 4 | F16 – F19, NFR-PRV-04 | Completion certificates with a QR code and public verification; the student's evaluation of the company; end-of-term survey and job-offer statistics; leniency alert; anonymization after the retention period; offline mode (CR-10); release checks (browser tests, load test, ZAP, held-out AI sets) | 12 of 13 | Oct 28 | PR #5, Oct 29 |
+| 5 | – | Final report, requirements status, user guide, demonstration script, and presentation; the phone menu fixed; every requirement traced to a test | Regression | Oct 29 | PR #6, Oct 30 |
+
+### 11.4 Defect Log and Corrective Actions
+
+Testing found 35 defects: 8 in Increment 1, 9 in Increment 2, 8 in Increment 3, 7 in Increment 4, and 3 in Increment 5. Each was corrected in the increment that found it, before the increment was merged into `main`. No defect is open. The table below is generated from the section "Defects Found and Fixed" of each [test report](../Increments/Increment_5/04_Test_Report.md).
+
+<!-- defect-log -->
+
+**Table 11.4 – Defect log: the 35 defects found in testing and their corrective actions**
+
+| **ID** | **Inc.** | **Defect or issue** | **Found by** | **Corrective action** |
+|:---|:--:|:---|:---|:---|
+| D-01 | 1 | Sessions ended at once when the server's clock and the application clock differed (token issue time checked by the JWT library) | `test_at_aut_01…` | Expiry checked against the application clock only |
+| D-02 | 1 | Error messages ignored the user's saved language | `test_language_is_saved_and_used_for_errors` | Language kept on the request and applied when the error is written |
+| D-03 | 1 | Publishing a vacancy in the request that created it failed | Demo seed | Database session flushes pending rows before queries |
+| D-04 | 1 | A failed job could leave its lock held on a pooled connection, so the job never ran again | `test_job_failure_is_recorded_and_releases_the_lock` | Transaction-level advisory lock |
+| D-05 | 1 | The API container stopped at start with a plain `CORS_ORIGINS` value | `docker compose up` | Comma-separated values accepted; `test_config.py` |
+| D-06 | 1 | The Missing flag waited 15 minutes after every restart | Dry run on Docker | First run 30 seconds after start |
+| D-07 | 1 | Fractions such as `3.10 / 5.00` were reversed on Arabic pages | Browser check | Shown left to right |
+| D-08 | 1 | Single-word synonyms such as "rest", "spring", and "العربية" matched ordinary CV text | Review of the skill vocabulary | Removed; "Go" and "R" renamed |
+| D-09 | 2 | A week past its edit window but never recorded was treated as locked and left out of the company's overdue count | `test_at_att_04…` | State and lock reported separately |
+| D-10 | 2 | Arabic skill extraction recall 67.7% | Evaluation script | Attached particles (و، ف، ب، ل، ك، لل) handled; six synonyms added, and brought to existing databases by migration `0004` |
+| D-11 | 2 | The model version showed `@local` | Evaluation script | Read from the cached snapshot |
+| D-12 | 2 | The web app showed the bare status text ("Conflict") instead of the server's message on every typed call, since Increment 1 | Browser check (grade submission) | Message taken from the body the client already read; `client.test.ts` |
+| D-13 | 2 | The first ranking after a restart waited about 90 s for the model, which also contacted the Hugging Face Hub | Browser check | Model loaded at start in the background, from the local copy |
+| D-14 | 2 | Reading a 5 MB PDF packed with text took 89 s, and a compressed file could unpack to megabytes | New timed test of NFR-PER-03 | Text read from at most 20 pages, 512 KB of instructions per page, 2 MB per file; DOCX above 50 MB unzipped refused for reading |
+| D-15 | 2 | The API image stopped at start outside Docker Compose: its default file folder was not writable | Container started as on the Space | Image default `LOCAL_STORAGE_DIR=/data/storage` |
+| D-16 | 2 | The API could start in production with the development signing key | Deployment review | Refused at start |
+| D-17 | 2 | Wording and display (outdated texts on two pages, "Grade: Draft" shown to the student, a submitted evaluation shown as "awaiting review", twelve precondition lines, "3 طالب", no Cancel in the attendance dialog, dashboard grade links to the wrong page) | Browser check | Fixed; listed in [02_Design.md](../Increments/Increment_2/02_Design.md) Section 12 |
+| D-18 | 3 | Half-copied reports were missed (4 of 10 found) | Evaluation script, once the set followed the 40% criterion | Sentence-sized passages and the joined-neighbour rule (CR-09) |
+| D-19 | 3 | A copied passage that spans two source passages was missed | Evaluation script (report C07) | Compared with the source's nearby passages taken together |
+| D-20 | 3 | The side-by-side view listed unrelated source passages | Browser check | Only passages that share words with the copied one |
+| D-21 | 3 | Grade weights printed as "30.00"; Arabic footer in the wrong order; a gap left by the total page count; percent sign placement; cycle name and dates reordering each other | Rendering the exported PDFs | Weight without decimals; footer in separate cells with the page number only; Arabic percent sign; dates on their own line |
+| D-22 | 3 | The history arrow pointed backwards in English | Browser check | Arrow by direction |
+| D-23 | 3 | "11 أيام" in Arabic | Browser check | Days overdue shown as a number under its header |
+| D-24 | 3 | The escalation filter was named `kind` instead of the specification's `type` | Review against the API specification | Renamed |
+| D-25 | 3 | The first similarity speed test loaded its 20,000 passages row by row and ran for minutes | Running the test | The data is made inside the database |
+| D-26 | 4 | The server's 30-minute idle limit never ended a session while a window stayed open: the notification count asks the API every minute | Design review of the offline idle limit | The app counts idle time from the last key, click, or touch and ends the session itself, online and offline (CR-11) |
+| D-27 | 4 | The saved copy was written at most once a second, so a page opened just before a reload was missing offline | Browser test `offline.spec.ts` | The copy is also written when the page is left or reloaded |
+| D-28 | 4 | `vercel.json` sent no Content-Security-Policy, although Design 7.1 relies on one | ZAP baseline | Strict policy added. A browser run then showed that the build inlines small fonts as `data:` URLs, so `font-src` allows `data:` |
+| D-29 | 4 | API answers without `nosniff` and a resource policy | ZAP API scan | Middleware adds both |
+| D-30 | 4 | The demo clock buttons (development only) had a contrast of 3.86:1 | axe check | White text |
+| D-31 | 4 | The registration audit entry stored the email address, which an anonymization could not remove from the append-only log | Design of NFR-PRV-04 | The entry keeps the kind only; older entries are masked when read |
+| D-32 | 4 | Certificates listed in a changing order when two had the same time | Test with the frozen clock | The valid certificate first, then the newest |
+| D-33 | 5 | On phones the side menu filled the whole first screen of every page, so each page opened on the menu | Reviewing the phone screenshots of the user guide | The menu folds behind a "Main menu" button below 768 px and closes after a link is followed (Design 1.7, Section 8.2); the browser tests open it where they need it |
+| D-34 | 5 | FR-MAT-06 had a test that did not carry its acceptance-test ID, so the requirement looked untraced | `trace.py` | Test renamed `test_at_mat_06_…` |
+| D-35 | 5 | NFR-USA-05 (error messages next to the field, in the user's language, saying how to fix) had no test | `trace.py` | `test_at_usa_05_field_errors_name_the_field_and_the_fix_in_the_users_language`, in Arabic and English |
+
+<!-- /defect-log -->
+
+The issues that are still open are not defects in the built code: they are checks not yet done, or a limit of the method that was measured and accepted.
+
+**Table 11.5 – Open issues and their actions**
+
+| **Issue** | **Effect** | **Action** |
+|:---|:---|:---|
+| Similarity misses reports reworded sentence by sentence (NF-12, AT-AI-03 met in part) | 7 of 10 copied reports flagged on the held-out set; the 3 reworded ones missed; no original flagged | Kept advisory: a supervisor decides every flag; the limit is stated in the final report; detecting reworded copies with an embedding-only rule is future work (final report, Section 11) |
+| User acceptance testing not run (NFR-USA-01, objective O8) | Usability with real users and the device check on real phones not measured | Plan, consent text, scenario cards, and result sheet ready ([UAT plan](../Increments/Increment_4/05_UAT_Plan.md)); to be run with at least 8 participants before the final demonstration |
+| Uptime and HTTPS of the hosted system not recorded (NFR-REL-01, NFR-SEC-01) | The two Must requirements stay open | The self-hosted deployment is ready (Section 8); the uptime, HTTPS, and repeated load test are checked on it before the final demonstration |
+| Framework messages for wrongly typed values are in English | Rare: the forms prevent most of these inputs | Accepted (Section 4); every business rule already answers in the user's language |
+
+### 11.5 Requirement and Design Changes
+
+Every change to an approved document went through a change request with its reason, the documents it affected, and the new versions ([Change_Requests.md](../Change_Requests.md)). The table is generated from that log.
+
+<!-- change-log -->
+
+**Table 11.6 – The 12 approved change requests and the document versions they raised**
+
+| **CR** | **Date** | **Change** | **New document versions** |
+|:---|:--:|:---|:---|
+| CR-01 | Oct 13, 2026 | Zero-cost reference deployment | SRS 1.1, SPMP 1.1, diagram pack 1.1 |
+| CR-02 | Oct 13, 2026 | UC-15 added to SRS Table 3.1 | SRS 1.1 |
+| CR-03 | Oct 13, 2026 | Weekly working days added to FR-CYC-01 | SRS 1.1 |
+| CR-04 | Oct 13, 2026 | Change requests logged in the repository | SRS 1.1, SPMP 1.1 |
+| CR-05 | Oct 20, 2026 | One platform for many universities and companies: open registration with verification, Platform Admin, direct vacancy publishing, no CSV import | SRS 1.2, design document 1.2, API specification 1.1, SPMP 1.2, diagram pack 1.2, wireframes 1.1 |
+| CR-06 | Oct 23, 2026 | Training type part of eligibility | SRS 1.4 |
+| CR-07 | Oct 24, 2026 | Increment 1 implementation adjustments to the design and the API | Design 1.3, API specification 1.2 |
+| CR-08 | Oct 26, 2026 | Increment 2 implementation adjustments to the design, the API, and the deployment | Design 1.4, API specification 1.3, SRS 1.5, SPMP 1.4 |
+| CR-09 | Oct 27, 2026 | Increment 3 implementation adjustments: PDF library, similarity passages, API details | Design 1.5, API specification 1.4 |
+| CR-10 | Oct 28, 2026 | Offline mode: a saved copy of the pages opened in the session, and drafts kept on the device until saved | SRS 1.6 |
+| CR-11 | Oct 28, 2026 | Increment 4 implementation adjustments: retention and anonymization endpoints, certificate details, idle limit on the device | Design 1.6, API specification 1.5 |
+| CR-12 | Nov 14, 2026 | Software Design Description on the official 2026 template; design documents aligned with the built system | SDD 1.1, design 1.8, API specification 1.6, diagram pack 1.3 |
+
+<!-- /change-log -->
+
+**Table 11.7 – The significant changes and their effect on testing**
+
+| **Change** | **What changed** | **Effect on testing** |
+|:---|:---|:---|
+| CR-05 – one platform for many universities and companies (Oct 20) | The largest change, made during design: open registration with verification, a fifth role (Platform Admin), companies publishing vacancies directly, CSV import removed, similarity limited to one university | New acceptance tests AT-ORG-01 – 09; the fixtures got two universities and two companies, and every endpoint is tested against callers of other organizations (TC-05, TC-06, TC-34) |
+| CR-06 – training type part of eligibility (Oct 23) | A student may apply only to vacancies of the cycle's training type | Wrong training type added to the application rules (TC-17) and to the ranking filter |
+| CR-09 – similarity passages of about one sentence (Oct 27) | Passages of 8 to 25 words with the joined-neighbour rule, instead of 40 to 80 words; fpdf2 with text shaping for PDFs | Came from defect D-18 (4 of 10 half-copied reports found); after the change 10 of 10 on the tuning set; a held-out set added (NF-12); Arabic PDFs checked (NF-10) |
+| CR-10 – offline mode (Oct 28) | FR-PWA-03 extended: saved copies of opened pages and drafts kept on the device | AT-PWA-03 rewritten and run again in Increment 4 (TC-40); defects D-26 and D-27 found and fixed |
+| CR-11 – Increment 4 adjustments (Oct 28) | Retention and anonymization endpoints, certificate details, idle limit applied on the device | AT-PRV-04 (TC-43) and the certificate tests (TC-39); the idle limit on the device came from defect D-26 |
+| CR-12 – SDD on the 2026 template, design aligned with the build (Nov 14) | No requirement change; the SDD, design, API specification, and diagrams corrected to the system as built | No test change; the SDD section numbers of Section 3 updated in this version |
+
+The self-hosted deployment of Nov 3 uses the Docker Compose option that the design already had for self-hosting (NFR-PRT-02), so it needed no change request.
+
+### 11.6 Version Evolution
+
+The system was released only through pull requests to `main`, each checked by CI. The repository history keeps every commit, and the documents keep a revision history.
+
+**Table 11.8 – Releases of the system**
+
+| **Pull request** | **Merged** | **Content** | **Backend tests** |
+|:---|:--:|:---|:--:|
+| #1 | Oct 23, 2026 | Milestone M2: SRS, SPMP, design document, API specification, diagrams, and wireframes | – |
+| #2 | Oct 27, 2026 | Increment 1: foundation (F1, F2, F3, F5, F10) | 108 |
+| #3 | Oct 27, 2026 | Increment 2: all Must functions (F4, F6 – F9) | 158 |
+| #4 | Oct 28, 2026 | Increment 3: Should functions (F11 – F15) | 187 |
+| #5 | Oct 29, 2026 | Increment 4: Could functions, offline mode, release checks | 201 |
+| #6 | Oct 30, 2026 | Increment 5: final delivery documents and the phone menu | 202 |
+| #7, #8 | Nov 1, 2026 | Interactive code diagrams in Arabic and English, a security update of pypdf, and the steps for the `internsync.tech` domain | 202 |
+| #9 | Nov 3, 2026 | Self-hosted deployment on one server (`deploy/`) | 202 |
+| #10 | Nov 4, 2026 | Course submissions of Projects 5 – 7 (status report, SDD 1.0, STS 1.0) | 202 |
+| #11 | Nov 14, 2026 | SDD 1.1 on the 2026 template (CR-12) | 202 |
+| #12 | Dec 5, 2026 | Crawler rules for the hosted site | 202 |
+
+**Table 11.9 – Versions of the documents**
+
+| **Document** | **Versions** | **Latest** |
+|:---|:---|:---|
+| SPMP | 1.0 (Oct 3), 1.1 (Oct 13), 1.2 (Oct 20), 1.3 (Oct 24), 1.4 (Oct 26), 1.5 (Oct 27), 1.6 (Oct 28), 1.7 (Oct 29) | 1.7, Oct 29, 2026 |
+| SRS | 1.0 (Oct 10), 1.1 (Oct 13), 1.2 (Oct 20), 1.3 and 1.4 (Oct 23), 1.5 (Oct 26), 1.6 (Oct 28) | 1.6, Oct 28, 2026 |
+| System Design Document | 1.0 and 1.1 (Oct 13), 1.2 (Oct 20), 1.3 (Oct 24), 1.4 (Oct 26), 1.5 (Oct 27), 1.6 (Oct 28), 1.7 (Oct 29), 1.8 (Nov 14) | 1.8, Nov 14, 2026 |
+| API Specification | 1.0 (Oct 13), 1.1 (Oct 20), 1.2 (Oct 24), 1.3 (Oct 26), 1.4 (Oct 27), 1.5 (Oct 28), 1.6 (Nov 14) | 1.6, Nov 14, 2026 |
+| Diagram pack | 1.0, 1.1 (CR-01, Oct 13), 1.2 (CR-05, Oct 20), 1.3 (CR-12, Nov 14) | 1.3, Nov 14, 2026 |
+| Deployment | 1.0 (Oct 26), 1.1 (Oct 27), 1.2 (Oct 28), 1.3 (Nov 1) | 1.3, Nov 1, 2026 |
+| Mid status report | 1.0 (Nov 1), 1.1 (Nov 2) | 1.1, Nov 2, 2026 |
+| SDD | 1.0 (Nov 1), 1.1 (Nov 14) | 1.1, Nov 14, 2026 |
+| STS | 1.0 (Nov 1), 1.1 (Dec 5) | 1.1, Dec 5, 2026 |
+
+Most versions follow a change request (Table 11.6) or the end of an increment; each document's revision history says what changed.
+
+### 11.7 References
 
 1. IEEE Std 829-1998, *IEEE Standard for Software Test Documentation*, IEEE Computer Society, 1998.
 2. IEEE Std 1016-1998, *IEEE Recommended Practice for Software Design Descriptions*, IEEE Computer Society, 1998.
 3. I. Sommerville, *Software Engineering*, 10th ed., Pearson, 2016.
 4. Group 3, *InternSync – Software Requirements Specification*, version 1.6, Oct 28, 2026.
-5. Group 3, *InternSync – Software Design Description*, version 1.0, Nov 1, 2026.
+5. Group 3, *InternSync – Software Design Description*, version 1.1, Nov 14, 2026.
 6. Group 3, *InternSync – Test Reports of Increments 1 to 5* and *Key Results*, Oct 24 – 29, 2026.
+7. Group 3, *InternSync – Change Requests*, CR-01 – CR-12, Oct 13 – Nov 14, 2026.
+8. Group 3, *InternSync – Final Report*, version 1.0, Oct 29, 2026.

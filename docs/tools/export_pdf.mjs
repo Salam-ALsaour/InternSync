@@ -4,8 +4,8 @@
 //   node docs/tools/export_pdf.mjs Design Change   (only the files whose name contains one of the words)
 //
 // Each Markdown document is rendered to HTML with `marked`, its images resolved from the document's own folder, and
-// printed to A4 by the Chromium of the browser tests. The SRS and the SDD are built separately on the course
-// templates (docs/Project_4_SRS/build, docs/Project_6_SDD/build).
+// printed to A4 by the Chromium of the browser tests. The SRS, the SDD, and the STS are built separately on the
+// course templates (docs/Project_4_SRS/build, docs/Project_6_SDD/build, docs/Project_7_STS/build).
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
