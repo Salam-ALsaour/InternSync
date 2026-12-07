@@ -44,6 +44,14 @@ git pull
 docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build
 ```
 
+The API applies new database migrations when its container starts.
+
+**Showcase data (CR-15), once after the update that brings it:** the companies, vacancies, and pictures that the landing page shows, and photos for the demo accounts. The command adds only what is missing, so it can run again safely. Its Company Admins get no password, so nobody can sign in with them. The pictures are stored with the other uploaded files, so the nightly backup keeps them.
+
+```bash
+docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env exec api python -m app.seed --showcase
+```
+
 ## Quick Demo Sign-In
 
 The login page shows one button per demo account, so each role signs in with one click (CR-13). It is on by default: the hosted passwords are in `frontend/src/lib/demo.ts` (`HOSTED_PASSWORDS`) and in the README, public by the owner's decision (a course project with synthetic data). An account without a known password, such as the Platform Admin, gets no button.

@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from app.ai import skills as extractor
 from app.ai.text import detect_language, extract_text
 from app.auth.service import _gpa, _student_number_taken
-from app.core import audit, clock, files, settings
+from app.core import audit, clock, files, images, settings
 from app.core.db import get_db
 from app.core.deps import Actor, auth
 from app.core.errors import conflict, field_error, forbidden, not_found
@@ -60,6 +60,8 @@ class ProfileOut(BaseModel):
     name_en: str
     name_ar: str
     email: str
+    photo_url: str | None = None  # CR-15
+    university_logo_url: str | None = None
     verification_status: str
     university_en: str
     university_ar: str
@@ -135,6 +137,7 @@ def profile_out(db: Session, user: User) -> dict:
     cv = current_cv(db, user.id)
     cycle = student_open_enrollment(db, user.id)
     return {"user_id": user.id, "name_en": user.name_en, "name_ar": user.name_ar, "email": user.email,
+            "photo_url": images.url(user.photo_file_id), "university_logo_url": images.url(uni.logo_file_id),
             "verification_status": user.verification_status, "university_en": uni.name_en,
             "university_ar": uni.name_ar, "college_en": college.name_en, "college_ar": college.name_ar,
             "student_number": p.student_number, "major": {"id": major.id, "name_en": major.name_en,

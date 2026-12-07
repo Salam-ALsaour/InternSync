@@ -1,7 +1,7 @@
 # InternSync – System Design Document
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Section 5MA1 · Group 3  
-Tasks T2 (System design) and T3 (UI design) · Milestone M2 · Version 1.9 · December 7, 2026
+Tasks T2 (System design) and T3 (UI design) · Milestone M2 · Version 1.10 · December 7, 2026
 
 | **Version** | **Date** | **Description** | **Author** |
 |:--:|:--:|:---|:--:|
@@ -15,6 +15,7 @@ Tasks T2 (System design) and T3 (UI design) · Milestone M2 · Version 1.9 · De
 | 1.7 | Oct 29, 2026 | Increment 5: on phones the menu folds behind a button (Section 8.2), found while taking the user guide's screenshots. | Salam Alsaour |
 | 1.8 | Nov 14, 2026 | CR-12: aligned with the build while writing the SDD: Python 3.11 and the hand-written service worker (1.3), the module layout (2.2), the `embed_missing` job (5.3), and the skill extraction scan (6.1). SDD 1.1 ([Project 6](../Project_6_SDD/InternSync_SDD.md)) presents this design on the official 2026 course template. | Salam Alsaour |
 | 1.9 | Dec 7, 2026 | CR-14: the hosted system at `internsync.tech` runs on the self-hosted option on one AWS Lightsail server since Nov 3, 2026 (Section 3.3); the reference deployment stays prepared. | Salam Alsaour |
+| 1.10 | Dec 7, 2026 | CR-15: pictures and the company profile (modules `media` and `showcase` in 2.2, the new columns in 4.2 and 4.3.1, profile photos in the anonymization of 4.5, pictures in 5.5 and 7.3); the landing page and the company profile page, the refreshed design system, and the routes (8.1 – 8.3); traceability (9). | Salam Alsaour |
 
 **Related documents**
 
@@ -118,6 +119,8 @@ Each module is a Python package under `backend/app/` with the same files: `route
 | `certificates` | Issue, revoke, public verification | `certificates` | FR-CER-01 – 03 |
 | `notifications` | In-app list, email and push delivery, push subscriptions | `notifications`, `push_subscriptions` | FR-NOT-01 – 06, FR-PWA-02 |
 | `files` | Upload checks, storage adapter (Supabase or local), permission-checked download | `files` | NFR-SEC-04 |
+| `media` | Profile photos and the logos and covers of companies and universities: upload, re-encoding to WebP (`core/images.py`), and serving by address (CR-15) | `files`, `users`, `companies`, `universities` | FR-PRF-02, FR-ORG-01, FR-ORG-04, NFR-SEC-04 |
+| `showcase` | Public figures, companies, universities, and open vacancies for the landing page (CR-15) | (read-only queries) | FR-VAC-02 |
 | `jobs` | Scheduler set-up and job functions | `job_runs` | NFR-REL-03, FR-NOT-02 – 04 |
 | `ai` | Embedding model wrapper, text normalization, skill extractor, passage splitter | — | FR-PRF-04, FR-MAT, FR-SIM |
 
@@ -233,6 +236,8 @@ The data model has 49 tables in four diagrams. Crow's-foot notation; orange colu
 
 ![Figure 6d – ERD: verification and platform services (tokens, sessions, files, notifications, audit, settings, jobs)](../InternSync_Diagrams/png/06d_erd_platform.png)
 
+**Changes in version 1.10 (CR-15):** `users` gained `photo_file_id`; `companies` gained `industry`, `about`, `logo_file_id`, and `cover_file_id`; `universities` gained `logo_file_id` and `cover_file_id`; `files.purpose` gained `photo`, `logo`, and `cover` (migration 0007). Figures 6a and 6d do not show these optional columns.
+
 **Changes in version 1.2 (CR-05):** new tables `universities`, `colleges`, `vacancy_universities`, `verification_requests`, and `verification_documents`; `import_batches` removed. `users` gained `college_id`, `is_company_admin`, `email_confirmed_at`, and `verification_status` (and lost `staff_id`, `department`, and `activated_at`); `companies` gained the commercial registration number and a status; `training_cycles` gained `college_id`; `vacancies` lost `cycle_id`, the `pending_review` status, and `return_comment`, and gained the training type and dates; `student_profiles.university_id` became `student_number`; `report_passages` gained `university_id`.
 
 **Changes from the ERD in diagram pack v1.0:** the embedding moved from `CV` to `student_profiles` (the profile text includes confirmed skills and interests). New tables: `account_tokens`, `user_sessions`, `push_subscriptions`, `system_settings`, `cycle_weeks`, `majors`, `vacancy_majors`, `skill_resources`, `cv_extracted_skills`, `match_scores`, `files`, `report_reviews`, `report_passages`, `similarity_checks` (replaces the decision column of `SIMILARITY_FLAG`, renamed `similarity_matches`), `import_batches`, and `job_runs`. `vacancies` gained `company_supervisor_id` and `return_comment`; `training_cycles` gained `working_days` and `rubric_locked_at`.
@@ -252,6 +257,7 @@ Abbreviations: **PK** primary key, **FK** foreign key, **UQ** unique, **NN** not
 | email_domains | text[] | NN, default `{}` | e.g., `{example.edu.sa}`. A student email in one of these domains is shown to the Coordinator as a hint, not as proof |
 | gpa_scale | numeric(3,2) | NN, default 5.00, CHECK in (4.00, 5.00) | Used to check student GPAs |
 | is_active | boolean | NN, default true | |
+| logo_file_id, cover_file_id | uuid | FK `files` | Optional logo and cover picture, set by the Platform Admin (CR-15) |
 | created_at | timestamptz | NN | |
 
 **`colleges`** (FR-ORG-01, FR-ORG-03). The college's single Coordinator is found in `users` (partial UQ below).
@@ -274,6 +280,9 @@ Abbreviations: **PK** primary key, **FK** foreign key, **UQ** unique, **NN** not
 | commercial_reg_no | text | NN, UQ | Commercial registration number |
 | city | text | NN | |
 | website | text | | Optional |
+| industry | text | CHECK null or in (`technology`, `data_ai`, `cybersecurity`, `telecom`, `energy`, `manufacturing`, `logistics`, `healthcare`, `finance`, `consulting`, `retail`, `government`, `education`, `construction`) | Optional (CR-15) |
+| about | text | CHECK null or at most 1,500 characters | Optional description, shown to students with each vacancy (CR-15) |
+| logo_file_id, cover_file_id | uuid | FK `files` | Optional logo and cover picture, set by the Company Admin or the Platform Admin (CR-15) |
 | status | text | NN, default `pending`, CHECK in (`pending`, `verified`, `rejected`, `suspended`) | Only a verified company can create vacancies or invite supervisors |
 | verified_at | timestamptz | | |
 | created_at, updated_at | timestamptz | NN | |
@@ -299,6 +308,7 @@ Abbreviations: **PK** primary key, **FK** foreign key, **UQ** unique, **NN** not
 | consent_at | timestamptz | | NFR-PRV-01 |
 | last_login_at | timestamptz | | |
 | anonymized_at | timestamptz | | Set by an anonymization; the account is inactive and its audit entries are masked (NFR-PRV-04, CR-11) |
+| photo_file_id | uuid | FK `files` | Optional profile photo, set by the user; deleted by an anonymization (CR-15) |
 | created_at, updated_at | timestamptz | NN | |
 
 Partial UQ (college_id) where role = `coordinator`, verification_status = `verified`, and is_active: one Coordinator per college (FR-ORG-03).
@@ -852,7 +862,7 @@ Partial UQ (college_id) where role = `coordinator`, verification_status = `verif
 | mime_type | text | NN | Detected from the content, not the extension |
 | size_bytes | integer | NN | |
 | sha256 | char(64) | NN | |
-| purpose | text | NN, CHECK in (`cv`, `report_document`, `report_attachment`, `verification_document`, `export`, `certificate`) | Verification documents are kept under their own storage prefix |
+| purpose | text | NN, CHECK in (`cv`, `report_document`, `report_attachment`, `verification_document`, `export`, `certificate`, `photo`, `logo`, `cover`) | Verification documents are kept under their own storage prefix; pictures (CR-15) are served by `GET /media/{id}` (Section 5.5) |
 | uploaded_by | uuid | FK `users` | |
 | created_at | timestamptz | NN | |
 | purged_at | timestamptz | | Removed from storage by an anonymization; the file answers `410 FILE_PURGED` (CR-11) |
@@ -917,7 +927,7 @@ A trigger raises an error on `UPDATE` and `DELETE`, and the application's databa
 Records stay for the life of the system. NFR-PRV-04 (Could) is one Coordinator action on a closed cycle, built in Increment 4 ([design, Section 7](../Increments/Increment_4/02_Design.md)):
 
 - **When:** once `closed_at` plus the college's `retention_months` has passed; the coordinator sees the counts and confirms.
-- **Removed:** names and contact details of that cycle's students (replaced by placeholders), their CV files, `extracted_text`, skills, embeddings, report text and attachments, comments, and certificate files.
+- **Removed:** names and contact details of that cycle's students (replaced by placeholders), their profile photos (CR-15), their CV files, `extracted_text`, skills, embeddings, report text and attachments, comments, and certificate files.
 - **Kept:** statistics-bearing columns (statuses, scores, dates, majors, companies, survey answers), so the cycle's figures do not change.
 - **Skipped:** a student who is still in another cycle that is open or within its period.
 - **Audit log:** append-only and unchanged; when read, the entries of an anonymized student are shown without their values.
@@ -1058,6 +1068,7 @@ All jobs run inside the API process under APScheduler. Each job runs in one tran
 3. **Store:** the file is written to storage under a random key, then the `files` row is inserted.
 4. **Report submission:** attachments are uploaded to the draft one by one. `submit` checks the limits and changes the state in one transaction, so a failed upload never leaves a half-submitted report.
 5. **Download:** `GET /files/{id}` finds the record that owns the file, applies that record's permission rule, and streams the file from either storage (Supabase or local) with `Cache-Control: private, no-store` and `X-Content-Type-Options: nosniff`. No link to the bucket reaches a browser. Without permission it returns `403`.
+6. **Pictures (CR-15):** photos, logos, and covers are PNG, JPEG, or WebP of up to 5 MB and 40 million pixels. Pillow decodes the upload, turns it upright, and saves it again as WebP: photos cropped to 512 × 512, logos centred on a 512 × 512 tile with their transparency, covers fitted inside 1600 × 900 (`core/images.py`). This removes the metadata, such as the place a photo was taken, and anything else hidden in the file. `GET /media/{id}` serves a picture without a token, because an `<img>` element cannot send one. Two alternatives were rejected: loading each picture with the token into a blob costs a request per picture on every page and loses the browser cache, and a session cookie does not suit the reference deployment, whose web app and API have different addresses. The address holds the file's random ID and appears only in the answers about records the caller may see; it answers `404` for any file that is not a picture, so documents keep the permission check of item 5. Answers carry `nosniff`, a sandboxing `Content-Security-Policy`, and a one-year cache, `private` for photos and `public` for logos and covers; a new picture gets a new ID, and the file it replaces is deleted. The logos of the demo data are SVG files drawn for the project and are stored as they are.
 
 ### 5.6 Exports and Certificates (FR-EXP, FR-CER)
 
@@ -1160,6 +1171,7 @@ Each route declares its allowed roles. Record access then follows these scope ru
 - **Secrets:** stored as Space secrets, Vercel environment variables, and GitHub secrets.
 - **Backups:** encrypted before upload (Section 3.5).
 - **Consent:** a notice in the user's language at first login; `consent_at` is stored (NFR-PRV-01).
+- **Pictures (CR-15):** a profile photo is optional personal data. It is saved again without its metadata (Section 5.5); its address is given only inside the answers about records the caller may see (SRS Table 2.3); browsers keep it only in the user's own cache (`private`); replacing or removing it deletes the file, and an anonymization deletes it (Section 4.5). The privacy notice names it (NFR-PRV-01). The public showcase of the landing page holds no personal data (API 3.22).
 - **Offline copy on the device (CR-10):**
   - The saved copy of the pages shown is kept in the window's `sessionStorage` and deleted at sign-out, at the idle limit, and when the window closes.
   - Drafts typed offline are kept in `localStorage` under the user's ID until saved, for 7 days at most, and deleted at sign-out.
@@ -1198,30 +1210,36 @@ The wireframes are a clickable prototype made in Claude Design: [InternSync Wire
 
 Not yet drawn: the student's evaluation of the company and the outcome survey (FR-EVL-05, FR-DSH-03, both Could), the notification list, and the Platform Admin's audit view (the same layout as `CO_Audit`, limited to accounts, organizations, and verification).
 
+The landing page and the company profile page (CR-15) have no wireframe; they were designed in code on the design system of Section 8.2.
+
 ### 8.2 Design System
 
 | **Token** | **Value** | **Use** |
 |:---|:---|:---|
 | Typeface | IBM Plex Sans Arabic (400, 500, 600, 700), one family for Arabic and Latin | All text |
-| Primary | `#1F3864` (navy, as in the diagram pack); active item `#2E4D84` | Sidebar, primary buttons, headings of key figures |
+| Primary | `#1F3864` (navy, as in the diagram pack); active item `#2E4D84`; shades from `#F0F4FA` to `#0F1C33` (CR-15) | Sidebar, primary buttons, headings of key figures, the landing page |
+| Accent (CR-15) | `#0E7C70` (teal) on `#E3F4F1`; strong `#0A5F56` | Training type chips, highlights, figures on the landing page |
 | Ground / surface / border | `#F4F6F9` / `#FFFFFF` / `#DCE2EA` | Page, cards, dividers |
 | Text / muted text | `#1A2233` / `#566173` | Body, secondary text (6:1 contrast on white) |
 | Advisory (AI) | text `#9A4410` on `#FFF4E8` | Every AI result, labelled "استرشادي" (Advisory) |
 | Status chips | Draft `#4A5363`/`#EEF1F5`; Submitted `#1F4E9A`/`#E6EEFB`; Accepted, Final `#1E6B34`/`#E3F3E7`; Late `#8A4B00`/`#FFF1D6`; Missing, error `#A61B1B`/`#FCE8E8`; Revision requested `#6B3FA0`/`#F1EAFB` | Status text always shown with its colour |
-| Shape | Cards 12 px radius; inputs and buttons 8 px; chips fully rounded | – |
+| Shape | Cards 16 px radius; inputs and buttons 10 px; chips fully rounded; soft shadows, raised on hover (CR-15) | – |
 | Touch targets | 44 px minimum (48 px for main actions) | NFR-USA-04 |
-| Layout | Sidebar plus content in one wrapping row; on phones the menu folds behind a "Main menu" button above the content, so each page opens on its content | NFR-USA-03 |
+| Layout | Sidebar plus content in one wrapping row, the content at most 92rem wide; on phones the menu folds behind a "Main menu" button above the content, so each page opens on its content, and tables turn into one card per row (CR-15) | NFR-USA-03 |
+| Scale (CR-15) | Sizes in `rem`; the root font size grows with the window width (`clamp(100%, 0.8rem + 0.25vw, 125%)`): 100% on a laptop, 110% at 1920 px, 120% on a 2K screen (2560 px), at most 125%. Text, icons, and spacing grow together | NFR-USA-03 |
+| Icons (CR-15) | One set of line icons, 24 × 24, in the text colour (`components/icons.tsx`), sized in `rem` | Decorative; the text next to an icon carries its meaning |
+| Pictures (CR-15) | Photos round, logos in rounded tiles, covers as banners (`components/media.tsx`). Without a picture: initials on a colour taken from the name, a tile with a letter or an icon, or a gradient banner | People, companies, universities |
 | Dates | `DD/MM/YYYY HH:mm`, Western digits | NFR-L10N-02 |
 
 ### 8.3 Rules for the Frontend
 
 - **Routes by role**, after login:
   - ST: `/student` (dashboard), `/student/profile`, `/student/vacancies`, `/student/applications`, `/student/reports`.
-  - CS: `/company` (dashboard), `/company/vacancies`, `/company/students/:placementId`, `/company/team` (Company Admin only).
+  - CS: `/company` (dashboard), `/company/vacancies`, `/company/students/:placementId`, `/company/profile` (the Company Admin edits it, CR-15), `/company/team` (Company Admin only).
   - AS: `/academic` (dashboard), `/academic/students/:placementId`, `/academic/grades`.
   - CO: `/coordinator` (dashboard), `/coordinator/students` (verification), `/coordinator/supervisors`, `/coordinator/cycles`, `/coordinator/placements`, `/coordinator/grades`, `/coordinator/exports`, `/coordinator/audit`.
   - PA: `/platform` (dashboard), `/platform/verifications`, `/platform/organizations`, `/platform/settings`, `/platform/audit`.
-  - Public: `/register`, `/verify/:code`.
+  - Public: `/` (the landing page, CR-15; a signed-in user goes to their dashboard), `/register`, `/verify/:code`.
   - Shared: `/login`, `/confirm/:token`, `/invite/:token`, `/reset/:token`, `/verification` (own request status), `/notifications`.
 - **Layout:** `dir` and `lang` on `<html>` follow the selected language. Spacing uses logical properties (`ms-`, `me-`, `ps-`, `pe-`), and directional icons are mirrored in Arabic.
 - **Status chips:** text plus colour, never colour alone. AI results sit in a panel labelled "Advisory" (4.1 of the SRS).
@@ -1249,6 +1267,8 @@ Not yet drawn: the student's evaluation of the company and the outcome survey (F
 | FR-NOT, FR-PWA-02 | `notifications`, `jobs` | notifications, push_subscriptions, job_runs | 3.17 |
 | FR-AUD | `core` | audit_log | 3.18 |
 | NFR-SEC-04 | `files` | files | 3.19 |
+| Pictures (CR-15): FR-PRF-02, FR-ORG-01, FR-ORG-04 | `media` | users, companies, universities, files | 3.21 |
+| Landing page (CR-15): FR-VAC-02 | `showcase` | (queries) | 3.22 |
 
 ## 10. Open Issues
 

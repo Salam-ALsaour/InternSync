@@ -170,7 +170,7 @@ export default function Catalog() {
   const [tab, setTab] = useState<"skills" | "majors" | "settings">("skills");
   return (
     <>
-      <PageHeader title={t("menu.catalog")} />
+      <PageHeader icon="book" title={t("menu.catalog")} />
       <Tabs value={tab} onChange={setTab} items={[{ value: "skills", label: t("catalog.skills") }, { value: "majors", label: t("catalog.majors") },
         { value: "settings", label: t("catalog.settings") }]} />
       {tab === "skills" && <Skills />}

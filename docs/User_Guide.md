@@ -1,6 +1,6 @@
 # InternSync – User Guide
 
-**Version 1.0 · Oct 29, 2026 · for the system as delivered in Increment 4**
+**Version 1.1 · Dec 7, 2026 · for the system as delivered in Increment 4, with the interface of CR-15**
 
 This guide shows how each of the five roles uses InternSync. The screenshots come from the demo data in English. They are taken again by `npx playwright test -c playwright.guide.config.ts` in `frontend/` after any change. Every screen also exists in Arabic, right to left.
 
@@ -9,7 +9,8 @@ This guide shows how each of the five roles uses InternSync. The screenshots com
 ![Sign-in page](User_Guide/01-sign-in.png)
 
 1. **Open the app.**
-   - In the local demo it is at http://localhost:5173.
+   - The hosted system is at https://internsync.tech; in the local demo it is at http://localhost:5173.
+   - The first page presents InternSync: the training companies with their open opportunities, and the universities. "Sign in" and "Join now" are at the top.
    - On a phone, open the address and choose "Add to Home Screen" to install InternSync as an app.
 2. **Choose your language** with the button at the top: العربية or English. The choice is saved with your account.
 3. **Sign in** with your email and password. A new account first shows the privacy notice, which you accept once.
@@ -21,6 +22,7 @@ This guide shows how each of the five roles uses InternSync. The screenshots com
 5. **Home** lists what needs your attention, with a count and a link for each item. The bell at the top shows your notifications; they also arrive by email and, if you allow it, as phone notifications.
 6. **Session:** you are signed out after 30 minutes without activity, and when you choose "Log out".
 7. **On a phone,** the menu is folded behind the "Main menu" button at the top.
+8. **Your photo:** select your picture, or your initials, at the top of the menu to add, change, or remove your photo (PNG, JPEG, or WebP, up to 5 MB). It is shown next to your name to the people who work with you. The picture is resized and its hidden details, such as where it was taken, are removed.
 
 **Without a connection** the app still opens:
 
@@ -35,7 +37,7 @@ This guide shows how each of the five roles uses InternSync. The screenshots com
 
 **Before the training**
 
-1. **Profile and CV:** enter your academic data and upload your CV (PDF or Word). The system suggests the skills it finds; confirm or correct them.
+1. **Profile and CV:** add your photo at the top of the page, enter your academic data, and upload your CV (PDF or Word). The system suggests the skills it finds; confirm or correct them.
 2. **Training opportunities, "Recommended" tab:**
    - the vacancies open to you, ranked by fit;
    - the skills you match and the ones you miss;
@@ -69,9 +71,10 @@ This guide shows how each of the five roles uses InternSync. The screenshots com
 
 ## 3. Company Supervisor and Company Admin
 
-1. **Vacancies:** create a vacancy with its skills, majors, seats, and deadline, and publish it. The Company Admin also manages the company's supervisors (Team).
-2. **Applicants:** review applicants with their fit and skills, and accept or decline.
-3. **Trainees:**
+1. **Company profile:** the Company Admin adds the company's logo and a cover picture (such as the office or the building), chooses the industry, and writes a short description; the city and the website are here too. Students see the logo and the description with every vacancy. Other supervisors see the page without editing it.
+2. **Vacancies:** create a vacancy with its skills, majors, seats, and deadline, and publish it. The Company Admin also manages the company's supervisors (Team).
+3. **Applicants:** review applicants with their photo, fit, and skills, and accept or decline.
+4. **Trainees:**
    - Open a trainee to see their reports (read only).
    - Record each week's attendance ("Full attendance" is one click).
    - Fill in the periodic and final evaluations on the cycle's rubric (1 to 5 per criterion, with a comment).
@@ -131,7 +134,7 @@ This guide shows how each of the five roles uses InternSync. The screenshots com
 
 1. **Verification requests:** approve or reject coordinators and companies, with a reason for a rejection.
 2. **Universities and companies:**
-   - Add universities and colleges.
+   - Add universities and colleges, and give each university its logo and a cover picture, such as a photo of the campus.
    - Suspend a company.
    - Transfer a college's coordinator role or a company's admin right to another person, with a reason.
 3. **Skills, majors, settings:** the skill dictionary, the majors, and the system settings (limits, deadlines, thresholds).

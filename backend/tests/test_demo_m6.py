@@ -1,8 +1,8 @@
 """The M6 demo scenario on the demo data (Increment 4 requirements, Section 8). Step 6 (offline) is checked in the
 browser tests and step 7 is the results file; both are in the test report."""
-from sqlalchemy import select
+from sqlalchemy import func, select
 
-from app.models import TrainingCycle, User
+from app.models import Application, TrainingCycle, User
 from app.seed import seed_demo, seed_reference
 from tests.increment4 import API, ok
 
@@ -20,6 +20,11 @@ def test_m6_demo_scenario(client, f, db):
     db.commit()
     seed_demo(db)  # idempotent
     db.commit()
+    # the showcase (CR-15): every demo account has a photo, and the five more students have applied
+    assert db.scalar(select(func.count()).select_from(User).where(User.photo_file_id.is_not(None))) == 31
+    for n in range(4, 9):
+        student = _user(db, f"s{n}@iau.edu.sa")
+        assert db.scalar(select(func.count()).select_from(Application).where(Application.student_id == student.id))
     summer = db.scalar(select(TrainingCycle).where(TrainingCycle.name == "Summer 2025 (demo)"))
     assert len(db.scalars(select(TrainingCycle).where(TrainingCycle.name == "Summer 2025 (demo)")).all()) == 1
     co = f.headers(_user(db, "coordinator@iau.edu.sa"))
@@ -65,5 +70,6 @@ def test_m6_demo_scenario(client, f, db):
     assert after == before
     db.expire_all()
     assert db.get(User, s10.id).anonymized_at is not None
+    assert db.get(User, s10.id).photo_file_id is None  # the photo goes with the name (CR-15)
     assert _user(db, "s0@iau.edu.sa").anonymized_at is None  # the spring cycle is still within its period
     assert ok(client.get(f"{API}/public/certificates/{issued[0]['code']}")).json()["name_removed"] is True

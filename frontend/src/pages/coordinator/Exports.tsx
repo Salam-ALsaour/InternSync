@@ -29,7 +29,7 @@ export default function Exports() {
   const base = `/api/v1/cycles/${chosen}/exports`;
   return (
     <>
-      <PageHeader title={t("menu.exports")} subtitle={t("exports.subtitle")} />
+      <PageHeader icon="download" title={t("menu.exports")} subtitle={t("exports.subtitle")} />
       <ErrorBox error={cycles.error ?? error} />
       {items.length === 0 ? <Notice>{t("exports.no_cycles")}</Notice> : (
         <div className="flex flex-col gap-4">

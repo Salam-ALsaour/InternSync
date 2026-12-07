@@ -126,7 +126,10 @@ def patch_company(company_id: uuid.UUID, body: s.CompanyPatch, actor: Actor = De
                   db: Session = Depends(get_db)):
     service.ensure_company_access(actor, company_id)
     company = get_or_404(db, Company, company_id)
-    old, new = audit.changes(company, body.model_dump(exclude_unset=True))
+    data = body.model_dump(exclude_unset=True)
+    if "about" in data:  # an empty text clears the description (CR-15)
+        data["about"] = (data["about"] or "").strip() or None
+    old, new = audit.changes(company, data)
     if new:
         audit.record(db, actor.user, "update", "company", company.id, company_id=company.id, old=old, new=new)
     db.commit()

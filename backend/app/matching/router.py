@@ -31,6 +31,8 @@ class VacancyBrief(BaseModel):
     training_type: str
     application_deadline: datetime
     seats: int
+    company_logo_url: str | None = None  # CR-15
+    company_industry: str | None = None
 
 
 class Parts(BaseModel):

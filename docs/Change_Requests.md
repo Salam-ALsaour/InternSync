@@ -18,6 +18,7 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 | CR-12 | Nov 14, 2026 | Software Design Description on the official 2026 template; design documents aligned with the built system | Approved |
 | CR-13 | Dec 7, 2026 | Quick demo sign-in on the login page: one button per demo account, also on the hosted site, whose demo accounts are public | Approved |
 | CR-14 | Dec 7, 2026 | The hosted system runs on one self-hosted server (AWS Lightsail) at `internsync.tech`; the zero-cost reference deployment stays prepared | Approved |
+| CR-15 | Dec 7, 2026 | Interface refresh: a public landing page, pictures of people, companies, and universities, a company profile page, and layouts that grow with the screen | Approved |
 
 ## CR-01 – Zero-cost reference deployment
 
@@ -281,3 +282,28 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
   - Not changed: the submitted course documents (Mid Status Report 1.1, SDD 1.1). The SDD already shows the self-hosted option in Figure 4.3.
 - **Effect on schedule:** none; the "switch on the hosted system" item of the Mid Status Report is done.
 - **Decision:** approved. Deployment 1.4, design 1.9, final report 1.1.
+
+## CR-15 – Interface refresh, pictures, and a public landing page
+
+- **Requested by:** Salam Alsaour, Dec 7, 2026 (the pages were text only, their icons looked small on a 2K screen, and the site opened on a bare sign-in form).
+- **Change:** FR-VAC-02 is extended and NFR-PRV-04 covers profile photos; no requirement is added or removed.
+  - **Landing page.** The site's address opens a public landing page instead of the sign-in form: what InternSync does, live figures (universities, verified companies, open vacancies, verified students), the verified companies with their logos and open vacancies, the universities, and the latest open vacancies. Its data comes from `GET /public/showcase` (API 3.22), which holds public facts only. A vacancy with target universities is seen only by their students (FR-VAC-02), so the landing page neither lists nor counts it. Sign-in, registration, and the certificate check keep their own pages; a signed-in user goes straight to their dashboard.
+  - **Pictures.** Every user can add a profile photo from the photo at the top of the menu; students also on their profile page. The Company Admin adds the company's logo and cover picture, and the Platform Admin those of the universities and of any company. An upload is PNG, JPEG, or WebP of up to 5 MB; the server saves it again as WebP without its metadata, such as the place a photo was taken (Design 5.5), and deletes the picture it replaces. Pictures are served by `GET /media/{id}` (API 3.21) without a token, because an `<img>` element cannot send one: the address holds a random ID and is given only inside the answers about records the caller may see. Documents keep the permission check of CR-08. Where there is no picture, the interface draws initials or a tile, so no page waits for uploads. An anonymization also deletes the profile photo (NFR-PRV-04), and the privacy notice names the photo (NFR-PRV-01).
+  - **Company profile.** The company gets a page of its own, moved out of the Team page: logo, cover picture, industry (from a list of 14), a description of up to 1,500 characters, city, and website. Students see the logo, industry, and description with every vacancy; applicants and trainees appear with their photos.
+  - **Interface refresh.** Every page is restyled on one design system (Design 8.2): a sidebar with the user's photo, one set of line icons, cards with pictures, and tables that turn into cards on phones. Sizes grow with the screen width, so text and icons are 20% larger on a 2K screen (2560 px). The browser tests still find no horizontal scrolling at 360, 768, 1366, and 1920 px (NFR-USA-03) and pass the contrast and keyboard checks (NFR-USA-04); every page of every role was also checked at 360 px.
+  - **Data.** Migration 0007 adds the picture columns and the company's industry and description. `python -m app.seed --showcase` adds eight more verified companies with 20 open vacancies, each with a logo, a cover picture, and a description, plus photos for the demo accounts and pictures for the two universities. It is allowed in production, adds only what is missing, and gives its Company Admins no password, so nobody can sign in with them. `--demo` runs it too, with five more students (`s4@iau.edu.sa` to `s8@iau.edu.sa`) who have applied.
+  - **Pictures of the demo data.** All were made for the project by its own scripts: the logos are drawn as SVG, and the photos and campus pictures are drawn illustrations of people and places that do not exist. No photo of a real person and no paid image service was used.
+  - **Security headers.** The Content-Security-Policy of `frontend/vercel.json` allows pictures from the API's address in the reference deployment (`img-src 'self' data: blob: https://*.hf.space`). The hosted site serves them from its own address, which its policy already allows.
+  - Code: the `media` and `showcase` modules and `core/images.py` in the backend; `components/media.tsx`, `components/icons.tsx`, `pages/public/Landing.tsx`, and `pages/company/Profile.tsx` in the frontend, and every page restyled. Tests: `backend/tests/test_pictures.py` (12 tests), the permission matrix (175 endpoints, 864 refused calls), and the browser tests, which now also check the landing page's width and contrast (the contrast check runs with animations off, so a card that fades in is measured as it settles). The user guide's screenshots were taken again.
+- **Reason:** the owner's request: a site that looks finished and fits phones and large screens, a landing page in the style of professional networks instead of a bare sign-in form, and pictures of companies, students, and universities instead of text only.
+- **Cost:** none. The pictures were drawn by scripts in the project; no paid image service was used.
+- **Affected:**
+  - SRS FR-VAC-02, NFR-PRV-04, Section 4.1, and Tables 2.3 and 4.1 (version 1.7). [Requirements status](Requirements_Status.md) regenerated.
+  - Design document 2.2, 4.2, 4.3.1, 4.5, 5.5, 7.3, 8.1 – 8.3, and 9 (version 1.10).
+  - API specification 1, 3.2, 3.21, and 3.22 (version 1.7).
+  - [User guide](User_Guide.md) (version 1.1) and its screenshots; [Demonstration script](Demo_Script.md) (version 1.2); [Final report](Final_Report.md) (version 1.2); [Key results](Key_Results.md).
+  - [README](../README.md), [deploy/README.md](../deploy/README.md), and [Deployment](Deployment.md) (version 1.5).
+  - Not changed: the submitted course documents (SDD 1.1, STS 1.1, Mid Status Report 1.1). Figures 6a and 6d of the diagram pack do not show the new optional columns; Design 4.2 lists them.
+- **Hosted site:** the change reaches https://internsync.tech after the server's next update (`git pull` and a rebuild) and one run of `python -m app.seed --showcase` ([deploy/README.md](../deploy/README.md), Updates).
+- **Effect on schedule:** none.
+- **Decision:** approved. SRS 1.7, design 1.10, API specification 1.7.

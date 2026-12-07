@@ -4,5 +4,5 @@ import { PlacementTable } from "../company/Trainees";
 
 export default function AcademicStudents() {
   const { t } = useTranslation();
-  return <PlacementTable title={t("menu.my_students")} />;
+  return <PlacementTable title={t("menu.my_students")} subtitle={t("menu_hint.my_students")} icon="cap" />;
 }

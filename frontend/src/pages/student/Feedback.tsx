@@ -141,7 +141,7 @@ export default function Feedback() {
   const rows = (placements.data?.items ?? []).filter((p) => p.status !== "cancelled");
   return (
     <>
-      <PageHeader title={t("feedback.title")} subtitle={t("feedback.subtitle")} />
+      <PageHeader icon="star" title={t("feedback.title")} subtitle={t("feedback.subtitle")} />
       <ErrorBox error={placements.error} />
       {rows.length === 0 ? <Empty>{t("feedback.none")}</Empty>
         : <div className="flex flex-col gap-8">{rows.map((p) => <PlacementFeedback key={p.id} placementId={p.id} />)}</div>}

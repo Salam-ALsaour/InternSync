@@ -19,7 +19,7 @@ export default function Escalations() {
   const ar = i18n.language === "ar";
   return (
     <>
-      <PageHeader title={t("menu.escalations")} subtitle={t("escalations.subtitle")} />
+      <PageHeader icon="alert" title={t("menu.escalations")} subtitle={t("escalations.subtitle")} />
       <Tabs value={kind} onChange={setKind} items={(["all", "report", "attendance", "evaluation"] as Kind[])
         .map((k) => ({ value: k, label: t(`escalations.kind_${k}`) }))} />
       <ErrorBox error={list.error} />

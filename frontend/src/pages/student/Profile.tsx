@@ -1,12 +1,15 @@
-/** Profile and CV with skill confirmation (wireframe `ST_Profile`, FR-PRF-02 – 05). Extracted skills are only
- *  suggestions in an Advisory panel; the student confirms what is saved. */
+/** Profile and CV with skill confirmation (wireframe `ST_Profile`, FR-PRF-02 – 05), and the profile photo (CR-15).
+ *  Extracted skills are only suggestions in an Advisory panel; the student confirms what is saved. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, openFile, type S, sendForm, unwrap } from "../../api/client";
+import { Icon } from "../../components/icons";
+import { Avatar, Cover, OrgLogo, PictureInput } from "../../components/media";
 import {
   Advisory, Button, Card, Checkbox, Chip, DefList, ErrorBox, Input, Loading, Notice, PageHeader, Select, Table, Td,
 } from "../../components/ui";
+import { useAuth } from "../../lib/auth";
 import { formatDateTime, nameOf } from "../../lib/format";
 import { useMajors } from "../public/Register";
 
@@ -27,8 +30,8 @@ export function SkillPicker({ onPick, exclude }: { onPick: (s: S<"SkillOut">) =>
         <div className="flex flex-wrap gap-2">
           {(found.data?.items ?? []).filter((s) => !exclude.includes(s.id)).map((s) => (
             <button key={s.id} type="button" onClick={() => { onPick(s); setQ(""); }}
-              className="min-h-[36px] rounded-full border border-line bg-white px-3 text-sm hover:bg-ground">
-              + {nameOf(s, i18n.language)}
+              className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line bg-white px-3 text-sm hover:border-primary-300 hover:bg-primary-50">
+              <Icon name="plus" className="h-3.5 w-3.5" />{nameOf(s, i18n.language)}
             </button>
           ))}
           {found.data?.items.length === 0 && <span className="text-sm text-ink-muted">{t("common.no_results")}</span>}
@@ -54,7 +57,7 @@ function AcademicCard({ profile }: { profile: S<"ProfileOut"> }) {
   });
   if (profile.academic_read_only) {
     return (
-      <Card title={t("profile.academic")}>
+      <Card icon="cap" title={t("profile.academic")}>
         <DefList items={[
           [t("field.university"), i18n.language === "en" ? profile.university_en : profile.university_ar],
           [t("field.college"), i18n.language === "en" ? profile.college_en : profile.college_ar],
@@ -69,7 +72,7 @@ function AcademicCard({ profile }: { profile: S<"ProfileOut"> }) {
     );
   }
   return (
-    <Card title={t("profile.academic")}>
+    <Card icon="cap" title={t("profile.academic")}>
       <Notice tone="warning">{t("profile.pending_note")}</Notice>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Input label={t("field.student_number")} dir="ltr" value={values.student_number}
@@ -98,7 +101,7 @@ function InterestsCard({ profile }: { profile: S<"ProfileOut"> }) {
     onSuccess: (p) => queryClient.setQueryData(["profile"], p),
   });
   return (
-    <Card title={t("profile.preferences")}>
+    <Card icon="globe" title={t("profile.preferences")}>
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label={t("field.languages")} value={languages} onChange={(e) => setLanguages(e.target.value)} hint={t("profile.comma_hint")} />
         <Input label={t("field.interests")} value={interests} onChange={(e) => setInterests(e.target.value)} hint={t("profile.comma_hint")} />
@@ -145,7 +148,7 @@ function SkillsCard({ profile }: { profile: S<"ProfileOut"> }) {
   });
   const toggle = (c: Choice) => setChosen((cur) => cur.some((x) => x.id === c.id) ? cur.filter((x) => x.id !== c.id) : [...cur, c]);
   return (
-    <Card title={t("profile.cv_and_skills")}>
+    <Card icon="fileText" title={t("profile.cv_and_skills")}>
       <div className="flex flex-col gap-4">
         <Input label={t("profile.upload_cv")} type="file" accept=".pdf,.docx" hint={t("profile.cv_hint")}
           onChange={(e) => { const f = e.target.files?.[0]; if (f) send.mutate(f); e.target.value = ""; }} />
@@ -171,8 +174,8 @@ function SkillsCard({ profile }: { profile: S<"ProfileOut"> }) {
           <div className="flex flex-wrap gap-2">
             {chosen.map((c) => (
               <button key={c.id} type="button" onClick={() => toggle(c)} title={t("common.remove")}
-                className="min-h-[36px] rounded-full bg-[#E6EEFB] px-3 text-sm text-[#1F4E9A]">
-                {nameOf(c, i18n.language)} ×
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#E6EEFB] px-3 text-sm font-medium text-[#1F4E9A] hover:bg-[#D5E2F8]">
+                {nameOf(c, i18n.language)}<Icon name="x" className="h-3.5 w-3.5" />
               </button>
             ))}
             {chosen.length === 0 && <span className="text-sm text-ink-muted">{t("profile.no_skills")}</span>}
@@ -183,7 +186,7 @@ function SkillsCard({ profile }: { profile: S<"ProfileOut"> }) {
         <ErrorBox error={confirm.error} />
         {confirm.isSuccess && <Notice tone="success">{t("profile.skills_saved")}</Notice>}
         <div className="flex flex-wrap items-center gap-3">
-          <Button busy={confirm.isPending} onClick={() => confirm.mutate()}>{t("profile.confirm_skills")}</Button>
+          <Button icon="checkCircle" busy={confirm.isPending} onClick={() => confirm.mutate()}>{t("profile.confirm_skills")}</Button>
           {profile.skills_confirmed_at && <span className="text-xs text-ink-muted">{t("profile.confirmed_at")} <span dir="ltr">{formatDateTime(profile.skills_confirmed_at)}</span></span>}
         </div>
         {(cvs.data ?? []).length > 0 && (
@@ -203,6 +206,60 @@ function SkillsCard({ profile }: { profile: S<"ProfileOut"> }) {
   );
 }
 
+/** The top of the profile, as others see it: photo, name, major, university, and the main figures. */
+function ProfileHeader({ profile }: { profile: S<"ProfileOut"> }) {
+  const { t, i18n } = useTranslation();
+  const { refresh } = useAuth();
+  const queryClient = useQueryClient();
+  const en = i18n.language === "en";
+  const name = nameOf(profile, i18n.language);
+  const university = en ? profile.university_en : profile.university_ar;
+  const college = en ? profile.college_en : profile.college_ar;
+  const saved = () => {
+    void queryClient.invalidateQueries({ queryKey: ["profile"] });
+    void refresh();
+  };
+  return (
+    <section className="overflow-hidden rounded-card border border-line bg-white shadow-card">
+      <Cover name={university} className="h-28 sm:h-36" />
+      <div className="relative px-5 pb-6 sm:px-7">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <Avatar name={name} src={profile.photo_url} size="3xl" className="-mt-14 ring-4 ring-white sm:-mt-16" />
+          <div className="flex flex-wrap gap-2 pb-1">
+            {profile.enrolled_cycle_name && <Chip tone="accent" icon="layers">{profile.enrolled_cycle_name}</Chip>}
+            <Chip tone={profile.verification_status === "verified" ? "success" : "warning"} icon={profile.verification_status === "verified" ? "badgeCheck" : "clock"}>
+              {t(`status.${profile.verification_status}`)}
+            </Chip>
+          </div>
+        </div>
+        <h2 className="mt-4 text-2xl font-bold text-ink">{name}</h2>
+        <p className="mt-1 text-sm text-ink">{nameOf(profile.major, i18n.language)}</p>
+        <p className="mt-2 flex items-center gap-2 text-sm text-ink-muted">
+          <OrgLogo name={university} src={profile.university_logo_url} size="xs" icon="landmark" />
+          <span className="min-w-0">{college} · {university}</span>
+        </p>
+        <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {([
+            [t("field.gpa"), <span dir="ltr">{profile.gpa} / {profile.gpa_scale}</span>, "target"],
+            [t("field.level"), profile.level ?? "—", "trendingUp"],
+            [t("profile.skills_n"), profile.skills.length, "zap"],
+            [t("field.student_number"), <span dir="ltr">{profile.student_number}</span>, "idCard"],
+          ] as const).map(([k, v, icon]) => (
+            <div key={k} className="rounded-ctl bg-ground p-3">
+              <dt className="flex items-center gap-1.5 text-xs font-medium text-ink-muted"><Icon name={icon} className="h-3.5 w-3.5" />{k}</dt>
+              <dd className="mt-1 text-base font-bold text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-5 border-t border-line pt-5">
+          <PictureInput label={t("picture.photo")} hint={t("picture.photo_hint")} path="/api/v1/me/photo"
+            current={profile.photo_url} onSaved={saved} render={null} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Profile() {
   const { t } = useTranslation();
   const profile = useQuery({ queryKey: ["profile"], queryFn: () => unwrap(api.GET("/api/v1/students/me/profile")) });
@@ -210,11 +267,16 @@ export default function Profile() {
   if (profile.error || !profile.data) return <ErrorBox error={profile.error} />;
   return (
     <>
-      <PageHeader title={t("profile.title")} subtitle={profile.data.email} />
-      <div className="flex flex-col gap-4">
-        <AcademicCard profile={profile.data} />
-        <SkillsCard profile={profile.data} />
-        <InterestsCard profile={profile.data} />
+      <PageHeader icon="idCard" title={t("profile.title")} subtitle={profile.data.email} />
+      <div className="flex flex-col gap-6">
+        <ProfileHeader profile={profile.data} />
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <SkillsCard profile={profile.data} />
+          <div className="flex flex-col gap-6">
+            <AcademicCard profile={profile.data} />
+            <InterestsCard profile={profile.data} />
+          </div>
+        </div>
       </div>
     </>
   );

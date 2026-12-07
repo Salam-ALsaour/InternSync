@@ -7797,6 +7797,504 @@
      }
     }
    }
+  },
+  "/api/v1/media/{file_id}": {
+   "get": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Media",
+    "operationId": "media_api_v1_media__file_id__get",
+    "parameters": [
+     {
+      "name": "file_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "File Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/me/photo": {
+   "put": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Put My Photo",
+    "operationId": "put_my_photo_api_v1_me_photo_put",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_put_my_photo_api_v1_me_photo_put"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Delete My Photo",
+    "operationId": "delete_my_photo_api_v1_me_photo_delete",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/companies/{company_id}/logo": {
+   "put": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Put Company Logo",
+    "operationId": "put_company_logo_api_v1_companies__company_id__logo_put",
+    "parameters": [
+     {
+      "name": "company_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Company Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_put_company_logo_api_v1_companies__company_id__logo_put"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CompanyOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Delete Company Logo",
+    "operationId": "delete_company_logo_api_v1_companies__company_id__logo_delete",
+    "parameters": [
+     {
+      "name": "company_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Company Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CompanyOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/companies/{company_id}/cover": {
+   "put": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Put Company Cover",
+    "operationId": "put_company_cover_api_v1_companies__company_id__cover_put",
+    "parameters": [
+     {
+      "name": "company_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Company Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_put_company_cover_api_v1_companies__company_id__cover_put"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CompanyOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Delete Company Cover",
+    "operationId": "delete_company_cover_api_v1_companies__company_id__cover_delete",
+    "parameters": [
+     {
+      "name": "company_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Company Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CompanyOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/universities/{university_id}/logo": {
+   "put": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Put University Logo",
+    "operationId": "put_university_logo_api_v1_universities__university_id__logo_put",
+    "parameters": [
+     {
+      "name": "university_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "University Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_put_university_logo_api_v1_universities__university_id__logo_put"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UniversityOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Delete University Logo",
+    "operationId": "delete_university_logo_api_v1_universities__university_id__logo_delete",
+    "parameters": [
+     {
+      "name": "university_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "University Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UniversityOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/universities/{university_id}/cover": {
+   "put": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Put University Cover",
+    "operationId": "put_university_cover_api_v1_universities__university_id__cover_put",
+    "parameters": [
+     {
+      "name": "university_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "University Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_put_university_cover_api_v1_universities__university_id__cover_put"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UniversityOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "media"
+    ],
+    "summary": "Delete University Cover",
+    "operationId": "delete_university_cover_api_v1_universities__university_id__cover_delete",
+    "parameters": [
+     {
+      "name": "university_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "University Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UniversityOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/public/showcase": {
+   "get": {
+    "tags": [
+     "showcase"
+    ],
+    "summary": "Showcase",
+    "operationId": "showcase_api_v1_public_showcase_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Showcase"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -7877,6 +8375,28 @@
        }
       ],
       "title": "Cycle Name"
+     },
+     "student_photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Student Photo Url"
+     },
+     "company_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Logo Url"
      }
     },
     "type": "object",
@@ -8051,6 +8571,50 @@
        }
       ],
       "title": "Placement Id"
+     },
+     "company_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Logo Url"
+     },
+     "student_photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Student Photo Url"
+     },
+     "vacancy_city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vacancy City"
+     },
+     "training_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Training Type"
      }
     },
     "type": "object",
@@ -8512,6 +9076,76 @@
      "student_number"
     ],
     "title": "Author"
+   },
+   "Body_put_company_cover_api_v1_companies__company_id__cover_put": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_put_company_cover_api_v1_companies__company_id__cover_put"
+   },
+   "Body_put_company_logo_api_v1_companies__company_id__logo_put": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_put_company_logo_api_v1_companies__company_id__logo_put"
+   },
+   "Body_put_my_photo_api_v1_me_photo_put": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_put_my_photo_api_v1_me_photo_put"
+   },
+   "Body_put_university_cover_api_v1_universities__university_id__cover_put": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_put_university_cover_api_v1_universities__university_id__cover_put"
+   },
+   "Body_put_university_logo_api_v1_universities__university_id__logo_put": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_put_university_logo_api_v1_universities__university_id__logo_put"
    },
    "Body_register_api_v1_auth_register_post": {
     "properties": {
@@ -9661,6 +10295,50 @@
      "supervisors": {
       "type": "integer",
       "title": "Supervisors"
+     },
+     "industry": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Industry"
+     },
+     "about": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "About"
+     },
+     "logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Logo Url"
+     },
+     "cover_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cover Url"
      }
     },
     "type": "object",
@@ -9754,6 +10432,45 @@
        }
       ],
       "title": "Website"
+     },
+     "industry": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "technology",
+         "data_ai",
+         "cybersecurity",
+         "telecom",
+         "energy",
+         "manufacturing",
+         "logistics",
+         "healthcare",
+         "finance",
+         "consulting",
+         "retail",
+         "government",
+         "education",
+         "construction"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Industry"
+     },
+     "about": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 1500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "About"
      }
     },
     "type": "object",
@@ -11039,6 +11756,17 @@
       "type": "string",
       "format": "date-time",
       "title": "Enrolled At"
+     },
+     "photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo Url"
      }
     },
     "type": "object",
@@ -12254,6 +12982,17 @@
      },
      "organization": {
       "$ref": "#/components/schemas/OrganizationOut"
+     },
+     "photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo Url"
      }
     },
     "type": "object",
@@ -12320,6 +13059,17 @@
      "active_students": {
       "type": "integer",
       "title": "Active Students"
+     },
+     "photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo Url"
      }
     },
     "type": "object",
@@ -12620,6 +13370,28 @@
        }
       ],
       "title": "Company Status"
+     },
+     "logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Logo Url"
+     },
+     "cover_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cover Url"
      }
     },
     "type": "object",
@@ -13033,6 +13805,17 @@
      "email": {
       "type": "string",
       "title": "Email"
+     },
+     "photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo Url"
      }
     },
     "type": "object",
@@ -13186,6 +13969,28 @@
        }
       ],
       "title": "Grade Status"
+     },
+     "student_photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Student Photo Url"
+     },
+     "company_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Logo Url"
      }
     },
     "type": "object",
@@ -13335,6 +14140,28 @@
      "email": {
       "type": "string",
       "title": "Email"
+     },
+     "photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo Url"
+     },
+     "university_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "University Logo Url"
      },
      "verification_status": {
       "type": "string",
@@ -14174,6 +15001,224 @@
      "component_scores"
     ],
     "title": "ScoresIn"
+   },
+   "Showcase": {
+    "properties": {
+     "totals": {
+      "$ref": "#/components/schemas/Totals"
+     },
+     "vacancies": {
+      "items": {
+       "$ref": "#/components/schemas/ShowcaseVacancy"
+      },
+      "type": "array",
+      "title": "Vacancies"
+     },
+     "companies": {
+      "items": {
+       "$ref": "#/components/schemas/ShowcaseCompany"
+      },
+      "type": "array",
+      "title": "Companies"
+     },
+     "universities": {
+      "items": {
+       "$ref": "#/components/schemas/ShowcaseUniversity"
+      },
+      "type": "array",
+      "title": "Universities"
+     }
+    },
+    "type": "object",
+    "required": [
+     "totals",
+     "vacancies",
+     "companies",
+     "universities"
+    ],
+    "title": "Showcase"
+   },
+   "ShowcaseCompany": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "industry": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Industry"
+     },
+     "logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Logo Url"
+     },
+     "cover_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cover Url"
+     },
+     "open_vacancies": {
+      "type": "integer",
+      "title": "Open Vacancies"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "city",
+     "industry",
+     "logo_url",
+     "cover_url",
+     "open_vacancies"
+    ],
+    "title": "ShowcaseCompany"
+   },
+   "ShowcaseUniversity": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name_en": {
+      "type": "string",
+      "title": "Name En"
+     },
+     "name_ar": {
+      "type": "string",
+      "title": "Name Ar"
+     },
+     "logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Logo Url"
+     },
+     "cover_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cover Url"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name_en",
+     "name_ar",
+     "logo_url",
+     "cover_url"
+    ],
+    "title": "ShowcaseUniversity"
+   },
+   "ShowcaseVacancy": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "company_name": {
+      "type": "string",
+      "title": "Company Name"
+     },
+     "company_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Logo Url"
+     },
+     "company_industry": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Industry"
+     },
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "training_type": {
+      "type": "string",
+      "title": "Training Type"
+     },
+     "application_deadline": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Application Deadline"
+     },
+     "seats": {
+      "type": "integer",
+      "title": "Seats"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "company_name",
+     "company_logo_url",
+     "company_industry",
+     "city",
+     "training_type",
+     "application_deadline",
+     "seats"
+    ],
+    "title": "ShowcaseVacancy"
    },
    "SimilarityCheckItem": {
     "properties": {
@@ -15087,6 +16132,34 @@
     ],
     "title": "TokenPasswordIn"
    },
+   "Totals": {
+    "properties": {
+     "universities": {
+      "type": "integer",
+      "title": "Universities"
+     },
+     "companies": {
+      "type": "integer",
+      "title": "Companies"
+     },
+     "open_vacancies": {
+      "type": "integer",
+      "title": "Open Vacancies"
+     },
+     "students": {
+      "type": "integer",
+      "title": "Students"
+     }
+    },
+    "type": "object",
+    "required": [
+     "universities",
+     "companies",
+     "open_vacancies",
+     "students"
+    ],
+    "title": "Totals"
+   },
    "TransferIn": {
     "properties": {
      "user_id": {
@@ -15185,6 +16258,28 @@
       },
       "type": "array",
       "title": "Colleges"
+     },
+     "logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Logo Url"
+     },
+     "cover_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cover Url"
      }
     },
     "type": "object",
@@ -15390,6 +16485,17 @@
        }
       ],
       "title": "Last Login At"
+     },
+     "photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo Url"
      }
     },
     "type": "object",
@@ -15442,6 +16548,28 @@
      "seats": {
       "type": "integer",
       "title": "Seats"
+     },
+     "company_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Logo Url"
+     },
+     "company_industry": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Industry"
      }
     },
     "type": "object",
@@ -15593,6 +16721,61 @@
      "company_name": {
       "type": "string",
       "title": "Company Name"
+     },
+     "company_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Logo Url"
+     },
+     "company_cover_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Cover Url"
+     },
+     "company_industry": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Industry"
+     },
+     "company_about": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company About"
+     },
+     "company_website": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Website"
      },
      "company_supervisor": {
       "$ref": "#/components/schemas/Ref"
@@ -16381,6 +17564,17 @@
       "type": "string",
       "title": "Email"
      },
+     "photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo Url"
+     },
      "email_confirmed": {
       "type": "boolean",
       "title": "Email Confirmed"
@@ -16566,6 +17760,50 @@
       ],
       "title": "Placement Id"
      },
+     "company_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Logo Url"
+     },
+     "student_photo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Student Photo Url"
+     },
+     "vacancy_city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vacancy City"
+     },
+     "training_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Training Type"
+     },
      "university_en": {
       "type": "string",
       "title": "University En"
@@ -16634,6 +17872,17 @@
        }
       ],
       "title": "Match Mode"
+     },
+     "university_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "University Logo Url"
      }
     },
     "type": "object",

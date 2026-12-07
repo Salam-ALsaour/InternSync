@@ -2,7 +2,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { api, unwrap } from "../../api/client";
-import { Button, Card, Empty, ErrorBox, Loading, PageHeader, StatusChip, Table, Td } from "../../components/ui";
+import { OrgName } from "../../components/media";
+import { Button, ButtonLink, Card, Chip, Empty, ErrorBox, Loading, PageHeader, StatusChip, Table, Td } from "../../components/ui";
 import { formatDateTime } from "../../lib/format";
 
 export default function Applications() {
@@ -21,15 +22,17 @@ export default function Applications() {
   const rows = list.data?.items ?? [];
   return (
     <>
-      <PageHeader title={t("applications.title")} />
+      <PageHeader icon="send" title={t("applications.title")} subtitle={t("menu_hint.applications")}
+        actions={<ButtonLink to="/student/vacancies" tone="secondary" icon="search">{t("menu.vacancies")}</ButtonLink>} />
       <ErrorBox error={list.error ?? withdraw.error} />
       <Card>
-        {rows.length === 0 ? <Empty>{t("applications.none")}</Empty> : (
-          <Table head={[t("vacancy.title"), t("field.company"), t("applications.applied_at"), t("report.status"), ""]}>
+        {rows.length === 0 ? <Empty icon="send">{t("applications.none")}</Empty> : (
+          <Table head={[t("vacancy.title"), t("vacancy.training_type"), t("applications.applied_at"), t("report.status"), ""]}>
             {rows.map((a) => (
               <tr key={a.id}>
-                <Td className="font-semibold">{a.vacancy_title}</Td>
-                <Td>{a.company_name}</Td>
+                <Td><OrgName name={a.vacancy_title} src={a.company_logo_url}
+                  detail={[a.company_name, a.vacancy_city].filter(Boolean).join(" · ")} /></Td>
+                <Td>{a.training_type ? <Chip tone="accent">{t(`training.${a.training_type}`)}</Chip> : "—"}</Td>
                 <Td><span dir="ltr">{formatDateTime(a.created_at)}</span></Td>
                 <Td>
                   <StatusChip status={a.status} />
@@ -39,7 +42,7 @@ export default function Applications() {
                 </Td>
                 <Td>
                   {a.status === "submitted" && (
-                    <Button tone="danger" busy={withdraw.isPending && withdraw.variables === a.id}
+                    <Button tone="danger" size="sm" icon="x" busy={withdraw.isPending && withdraw.variables === a.id}
                       onClick={() => withdraw.mutate(a.id)}>{t("applications.withdraw")}</Button>
                   )}
                 </Td>

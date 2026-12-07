@@ -1,6 +1,6 @@
 # InternSync – Final Demonstration Script
 
-**Version 1.1 · Dec 7, 2026 · Milestone M7 (Dec 15, 2026)**
+**Version 1.2 · Dec 7, 2026 · Milestone M7 (Dec 15, 2026)**
 
 A 15-minute demonstration that shows one function of each increment, on the local Docker stack with fresh demo data. All demo accounts use the password `Demo-2026-pass`.
 
@@ -32,7 +32,7 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 
 | **Time** | **Who** | **What to show** | **What to say** |
 |:--:|:---|:---|:---|
-| 0:00 | – | Slides 1–4 | The problem, the five users, and the solution in one picture |
+| 0:00 | – | Slides 1–4, then the landing page at http://localhost:5173: the companies with their logos and open vacancies, and the universities | The problem, the five users, and the solution in one picture; one platform for many universities and companies (CR-15) |
 | 2:00 | Student `s1@iau.edu.sa` | Training opportunities, Recommended tab: the fit score, matched and missing skills, Advisory label, development plan | Matching uses a multilingual model on our own server; it advises, the student decides (Increment 2) |
 | 3:30 | Student | My reports: open this week's report, paste the former student's paragraph into "Tasks performed", fill the rest, Submit | Deadlines in Riyadh time; Late is computed by the server (Increment 1) |
 | 4:30 | Academic supervisor `f.alharbi@iau.edu.sa` | Home: the similarity flag; open the report: score, passages side by side; record "Overlap confirmed" with a comment | Compared only with reports of the same university; advisory (Increment 3) |
@@ -42,8 +42,8 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 | 9:30 | Coordinator | Exports: the grade sheet in Excel and PDF (Arabic names joined correctly) | 100 students in about 1 s (Excel) and 2–5 s (PDF) |
 | 10:30 | Student (phone or the student window) | Turn off Wi-Fi (or the browser's offline mode): the saved copy with its time; type next week's report; turn Wi-Fi on: the draft is saved | Offline mode (CR-10); submitting still needs the connection |
 | 11:30 | Coordinator | The summer cycle page, Data retention: the counts, then "Anonymize personal data"; the statistics stay the same | Privacy after the retention period (NFR-PRV-04) |
-| 12:30 | – | Slides on quality, AI accuracy, and speed (Key Results) | 201 automated backend tests, 810 refused permission checks, the honest held-out result |
-| 14:00 | – | Lessons, open items, thanks | UAT and the online deployment are the open items |
+| 12:30 | – | Slides on quality, AI accuracy, and speed (Key Results) | 214 automated backend tests, 864 refused permission checks, the honest held-out result |
+| 14:00 | – | Lessons, open items, thanks | UAT and the uptime of the hosted system are the open items |
 
 ## 3. If Something Fails
 
@@ -61,7 +61,7 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 |:---|:---|
 | How do you know the matching works? | Key Results, Section 3; [Increment 2 test report](Increments/Increment_2/04_Test_Report.md), Section 5 |
 | What does the similarity check miss? | Reworded copies: Key Results, Section 3; [Increment 4 test report](Increments/Increment_4/04_Test_Report.md), Section 5 |
-| How is access controlled? | Design 7.2 and the permission matrix (163 endpoints × every role) |
+| How is access controlled? | Design 7.2 and the permission matrix (175 endpoints × every role) |
 | What does it cost to run? | Nothing: [Deployment](Deployment.md), Section 7 |
 | What changed from the plan? | [Change requests](Change_Requests.md) CR-01 to CR-13; [Final report](Final_Report.md), Section 5 |
 | Which requirements are tested? | [Requirements status](Requirements_Status.md) |
@@ -72,3 +72,4 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 |:--:|:--:|:---|
 | 1.0 | Oct 29, 2026 | First version |
 | 1.1 | Dec 7, 2026 | Quick demo sign-in on the login page (CR-13); rehearsed on fresh demo data on Dec 7 |
+| 1.2 | Dec 7, 2026 | The demonstration opens on the landing page (CR-15); figures updated |

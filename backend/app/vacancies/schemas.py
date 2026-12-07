@@ -50,6 +50,11 @@ class VacancyOut(BaseModel):
     id: uuid.UUID
     company_id: uuid.UUID
     company_name: str
+    company_logo_url: str | None = None  # the company profile (CR-15)
+    company_cover_url: str | None = None
+    company_industry: str | None = None
+    company_about: str | None = None
+    company_website: str | None = None
     company_supervisor: Ref
     title: str
     city: str
@@ -87,6 +92,10 @@ class ApplicationOut(BaseModel):
     student_name_en: str
     student_name_ar: str
     placement_id: uuid.UUID | None = None
+    company_logo_url: str | None = None  # CR-15
+    student_photo_url: str | None = None
+    vacancy_city: str | None = None
+    training_type: str | None = None
 
 
 class ApplicantOut(ApplicationOut):
@@ -101,6 +110,7 @@ class ApplicantOut(ApplicationOut):
     cv_file_id: uuid.UUID | None
     fit_score: Decimal | None = None
     match_mode: str | None = None
+    university_logo_url: str | None = None
 
 
 class PlacementIn(BaseModel):
@@ -144,6 +154,8 @@ class PlacementOut(BaseModel):
     reports: SlotSummary
     attendance_percent: float | None = None
     grade_status: str | None = None
+    student_photo_url: str | None = None  # CR-15
+    company_logo_url: str | None = None
 
 
 class AcceptedApplicant(BaseModel):
@@ -159,3 +171,5 @@ class AcceptedApplicant(BaseModel):
     decided_at: datetime | None
     cycle_id: uuid.UUID | None
     cycle_name: str | None
+    student_photo_url: str | None = None  # CR-15
+    company_logo_url: str | None = None

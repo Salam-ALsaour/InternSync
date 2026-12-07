@@ -36,7 +36,7 @@ export default function Grades() {
   const failed = (bulk.data ?? []).filter((r) => !r.ok);
   return (
     <>
-      <PageHeader title={t("menu.grades")} />
+      <PageHeader icon="chart" title={t("menu.grades")} />
       <Tabs value={status} onChange={(v) => { setStatus(v); setPicked([]); }} items={[
         { value: "submitted", label: t("grade.status_submitted") }, { value: "draft", label: t("grade.status_draft") },
         { value: "final", label: t("grade.status_final") }]} />

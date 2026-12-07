@@ -1,11 +1,13 @@
-/** Routes by role after login (Design 8.3). */
+/** Routes: the public site and the landing page, the sign-in pages, and each role's pages after login (Design 8.3,
+ *  CR-15). */
 import type { ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import { AppLayout, PublicLayout } from "./components/Layout";
+import { AppLayout, AuthLayout, SiteLayout } from "./components/Layout";
 import { Loading } from "./components/ui";
 import { landing, useAuth } from "./lib/auth";
 import SimilarityChecks from "./pages/academic/Similarity";
 import AcademicStudents from "./pages/academic/Students";
+import CompanyProfile from "./pages/company/Profile";
 import CompanyTeam from "./pages/company/Team";
 import CompanyTrainees from "./pages/company/Trainees";
 import Applicants from "./pages/company/Applicants";
@@ -24,6 +26,7 @@ import Supervisors from "./pages/coordinator/Supervisors";
 import Catalog from "./pages/platform/Catalog";
 import Organizations from "./pages/platform/Organizations";
 import PlatformVerifications from "./pages/platform/Verifications";
+import Landing from "./pages/public/Landing";
 import { AcceptInvite, ConfirmEmail, ForgotPassword, ResetPassword } from "./pages/public/Links";
 import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
@@ -58,7 +61,14 @@ function Guard({ roles, unverified = false, children }: { roles?: Role[]; unveri
 function Start() {
   const { me, ready } = useAuth();
   if (!ready) return <Loading />;
-  return <Navigate to={me ? landing(me) : "/login"} replace />;
+  return <Navigate to={me ? landing(me) : "/"} replace />;
+}
+
+/** The landing page for visitors; a signed-in user goes straight to their portal. */
+function Root() {
+  const { me, ready } = useAuth();
+  if (!ready) return <Loading />;
+  return me ? <Navigate to={landing(me)} replace /> : <Landing />;
 }
 
 function SignedIn({ children }: { children: ReactNode }) {
@@ -76,7 +86,12 @@ const PA: Role[] = ["platform_admin"];
 export default function App() {
   return (
     <Routes>
-      <Route element={<PublicLayout />}>
+      <Route element={<SiteLayout />}>
+        <Route path="/" element={<Root />} />
+        <Route path="/verify" element={<Verify />} />
+        <Route path="/verify/:code" element={<Verify />} />
+      </Route>
+      <Route element={<AuthLayout />}>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/confirm/:token" element={<ConfirmEmail />} />
@@ -84,8 +99,6 @@ export default function App() {
         <Route path="/forgot" element={<ForgotPassword />} />
         <Route path="/reset/:token" element={<ResetPassword />} />
         <Route path="/consent" element={<SignedIn><Consent /></SignedIn>} />
-        <Route path="/verify" element={<Verify />} />
-        <Route path="/verify/:code" element={<Verify />} />
       </Route>
       <Route element={<Guard unverified><AppLayout /></Guard>}>
         <Route path="/verification" element={<Verification />} />
@@ -102,6 +115,7 @@ export default function App() {
         <Route path="/company/vacancies/:vacancyId" element={<Guard roles={CS}><VacancyEditor /></Guard>} />
         <Route path="/company/vacancies/:vacancyId/applicants" element={<Guard roles={CS}><Applicants /></Guard>} />
         <Route path="/company/trainees" element={<Guard roles={CS}><CompanyTrainees /></Guard>} />
+        <Route path="/company/profile" element={<Guard roles={CS}><CompanyProfile /></Guard>} />
         <Route path="/company/team" element={<Guard roles={CS}><CompanyTeam /></Guard>} />
         <Route path="/academic" element={<Guard roles={AS}><Home /></Guard>} />
         <Route path="/academic/students" element={<Guard roles={AS}><AcademicStudents /></Guard>} />

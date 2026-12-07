@@ -7,7 +7,7 @@ from decimal import Decimal
 from sqlalchemy import exists, func, select
 from sqlalchemy.orm import Session
 
-from app.core import audit, clock
+from app.core import audit, clock, images
 from app.core.deps import Actor
 from app.core.errors import ApiError, conflict, field_error, forbidden, not_found
 from app.models import (
@@ -273,7 +273,8 @@ def enrollments_out(db: Session, cycle: TrainingCycle) -> list[dict]:
                                                                Placement.status != "cancelled")))
     return [{"student_id": u.id, "name_en": u.name_en, "name_ar": u.name_ar, "email": u.email,
              "student_number": p.student_number, "major_en": m.name_en, "major_ar": m.name_ar, "gpa": p.gpa,
-             "is_active": u.is_active, "placed": u.id in placed, "enrolled_at": e.created_at}
+             "is_active": u.is_active, "placed": u.id in placed, "enrolled_at": e.created_at,
+             "photo_url": images.url(u.photo_file_id)}
             for e, u, p, m in rows]
 
 

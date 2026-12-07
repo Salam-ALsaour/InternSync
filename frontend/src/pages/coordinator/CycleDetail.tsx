@@ -217,7 +217,7 @@ export default function CycleDetail() {
   };
   return (
     <>
-      <PageHeader title={c.name} subtitle={`${t(`training.${c.type}`)} · ${formatDate(c.start_date)} – ${formatDate(c.end_date)} · ${t("cycles.students_n", { n: c.enrolled_students })}`}
+      <PageHeader icon="layers" title={c.name} subtitle={`${t(`training.${c.type}`)} · ${formatDate(c.start_date)} – ${formatDate(c.end_date)} · ${t("cycles.students_n", { n: c.enrolled_students })}`}
         actions={<StatusChip status={c.status} />} />
       {c.status === "closed" && <div className="mb-4"><Notice tone="warning">{t("cycles.closed_note")}</Notice></div>}
       <Tabs value={tab} onChange={setTab} items={[{ value: "schedule", label: t("cycles.schedule") }, { value: "weeks", label: t("cycles.weekly_deadlines") },

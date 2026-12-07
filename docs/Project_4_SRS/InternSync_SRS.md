@@ -10,8 +10,8 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | Project title | InternSync – Cooperative Training Coordination and Tracking System |
 | Team name | Group 3 (Section 5MA1) |
 | Advisor | Dr. Sultan Al-Enezi |
-| Version | 1.6 |
-| Date | 28-10-2026 |
+| Version | 1.7 |
+| Date | 07-12-2026 |
 
 > This Markdown file is the maintained version of the SRS. `InternSync_SRS_v1.3.docx` and `.pdf` in this folder are generated from it on the course template (v1.3 submitted on Oct 23, 2026); `old/InternSync_SRS.docx` and `old/InternSync_SRS.pdf` are the earlier v1.0 draft. Changes are listed in the revision history and in [Change_Requests.md](../Change_Requests.md).
 
@@ -37,6 +37,7 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | 1.4 | Oct 23, 2026 | CR-06: the vacancy's training type must equal the type of the student's cycle (FR-VAC-04, FR-MAT-03). Version 1.3 is the submitted version. | Salam Alsaour |
 | 1.5 | Oct 26, 2026 | CR-08: the file storage interface (4.3) streams downloads through the API after the permission check instead of issuing signed links. No requirement changed. | Salam Alsaour |
 | 1.6 | Oct 28, 2026 | CR-10: offline mode (FR-PWA-03): pages opened earlier stay readable offline, and drafts typed offline are saved when the connection returns. | Salam Alsaour |
+| 1.7 | Dec 7, 2026 | CR-15: a public landing page shows a summary of the open vacancies that have no target universities (FR-VAC-02); anonymization also removes profile photos (NFR-PRV-04); pictures of people and organizations in the interface (4.1); Tables 2.3 and 4.1 updated. No requirement added or removed. | Salam Alsaour |
 
 ## Table of Contents
 
@@ -299,7 +300,7 @@ Table 2.3 defines which role may perform each action. “Own” means the user�
 | **Action** | **ST** | **CS** | **AS** | **CO** | **PA** | **Public** |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | Register as a student, a coordinator, or a company | — | — | — | — | — | Yes |
-| Manage universities, colleges, majors, skill vocabulary, and platform settings | — | — | — | — | All | — |
+| Manage universities (with their logo and cover picture), colleges, majors, skill vocabulary, and platform settings | — | — | — | — | All | — |
 | Verify coordinators and companies; transfer the Coordinator or Company Admin role | — | — | — | — | All | — |
 | Verify students and enrol them in a cycle | — | — | — | College | — | — |
 | Invite academic supervisors | — | — | — | College | — | — |
@@ -307,6 +308,8 @@ Table 2.3 defines which role may perform each action. “Own” means the user�
 | Deactivate or reactivate accounts | — | Company Admin (company supervisors) | — | College (academic supervisors, students) | All | — |
 | Configure cycles, rubric, and grade weights | — | — | — | College | — | — |
 | Edit profile, upload CV, confirm skills | Own | — | — | — | — | — |
+| Add, change, or remove one's own profile photo (CR-15) | Own | Own | Own | Own | Own | — |
+| Edit the company profile: logo, cover picture, industry, description, city, website (CR-15) | — | Company Admin | — | — | All (logo and cover) | — |
 | Create, publish, or close a vacancy | — | Own (Company Admin: Company) | — | — | — | — |
 | View ranked vacancies and apply | Own (verified) | — | — | — | — | — |
 | Review applicants of a vacancy | — | Own vacancies (Company Admin: Company) | — | — | — | — |
@@ -324,6 +327,7 @@ Table 2.3 defines which role may perform each action. “Own” means the user�
 | Export grade sheets and reports | — | — | Assigned (records) | College | — | — |
 | Issue or revoke a certificate | — | — | — | College | — | — |
 | Verify a certificate | — | — | — | — | — | Yes |
+| View the landing page: totals, verified companies, universities, and open vacancies without target universities (CR-15) | — | — | — | — | — | Yes |
 | View the audit log | — | — | — | College | Accounts, organizations, verification | — |
 
 ### 2.4 Operating Environment
@@ -470,7 +474,7 @@ The platform serves many organizations, arranged as follows: a university has co
 | **ID** | **Requirement** | **Priority** | **Acceptance criterion** |
 |:---|:---|:--:|:---|
 | **FR-VAC-01** | A Company Supervisor of a verified company shall create a vacancy with title, city, description, required skills, preferred skills, eligible majors, optional minimum GPA, number of seats, application deadline, training type (Co-op or Summer), training start and end dates, and optional target universities. | Must | A vacancy missing a required field cannot be saved; a saved vacancy shows all fields; a company that is not verified cannot create one. |
-| **FR-VAC-02** | A vacancy has one of the statuses Draft, Published, or Closed. The company publishes it directly, without review by a coordinator, and may close it. A published vacancy is visible to verified students of every university, or only of its target universities when any are set. | Must | Students cannot see a Draft vacancy; a vacancy targeted at university A is visible to students of A and not to students of B. |
+| **FR-VAC-02** | A vacancy has one of the statuses Draft, Published, or Closed. The company publishes it directly, without review by a coordinator, and may close it. A published vacancy is visible to verified students of every university, or only of its target universities when any are set. The public landing page also shows a summary (title, company, city, training type, deadline, and seats) of the open vacancies that have no target universities (CR-15). | Must | Students cannot see a Draft vacancy; a vacancy targeted at university A is visible to students of A and not to students of B, and is not shown or counted on the landing page. |
 | **FR-VAC-03** | Students shall browse the published vacancies open to their university, search by keyword, and filter by city, company, eligible major, skill, and training type. | Must | Each filter returns only vacancies that satisfy it (checked on seeded data). |
 | **FR-VAC-04** | A verified student enrolled in a cycle shall apply to an open vacancy for which they are eligible, before its deadline; the vacancy's training type (Co-op or Summer) must equal the type of the student's cycle. The system shall prevent duplicate applications and limit active applications to 5 per student (default). | Must | A second application to the same vacancy, an application after the deadline, an application by a Summer-cycle student to a Co-op vacancy, and a sixth active application are each refused with a message. |
 | **FR-VAC-05** | A student shall be able to withdraw an application until a decision has been made on it. | Should | The withdrawn application leaves the applicant list and frees an application slot. |
@@ -887,7 +891,7 @@ Figure 3.3 shows the actors and the 20 use cases; Table 3.1 links each use case 
 
 ### 4.1 User Interfaces
 
-- After login, each role lands on its dashboard (FR-DSH-01); navigation shows only the functions of that role.
+- Before login, a public landing page presents InternSync with live figures, the verified companies, the universities, and the latest open vacancies, and leads to sign-in and registration (CR-15). After login, each role lands on its dashboard (FR-DSH-01); navigation shows only the functions of that role.
 
 - Every screen has a header with the language switch (العربية / English), the notification list, and the user menu.
 
@@ -898,6 +902,10 @@ Figure 3.3 shows the actors and the 20 use cases; Table 3.1 links each use case 
 - Forms validate fields inline and keep entered data when an error occurs.
 
 - AI results appear in a separate panel labelled “Advisory”, together with their reason.
+
+- People appear with their profile photo, and companies and universities with their logo and cover picture; where none was added, initials or a drawn tile are shown. Every user may add their own photo, the Company Admin the company's pictures, and the Platform Admin the universities' (CR-15).
+
+- Text, icons, and spacing grow with the screen width, so the layout keeps its proportions on large screens such as 2K (CR-15).
 
 - The visual design follows the design system produced in Claude Design and Figma Make during task T3 (SPMP).
 
@@ -911,7 +919,8 @@ Figure 3.3 shows the actors and the 20 use cases; Table 3.1 links each use case 
 | Profile and CV | ST | Profile, CV upload, skill confirmation (FR-PRF-02 – 05) |
 | Vacancies (browse and ranked) | ST | Browse, filter, ranked list with explanation, apply (FR-VAC-03 – 05, FR-MAT-01 – 07) |
 | Vacancy editor and applicants | CS | Create and publish vacancies, review applicants (FR-VAC-01, FR-VAC-02, FR-VAC-06) |
-| Company team | CS (Company Admin) | Company profile, invite and deactivate supervisors (FR-ORG-04, FR-ORG-06, FR-AUT-06) |
+| Company profile | CS | Logo, cover picture, industry, description, city, and website; edited by the Company Admin (FR-ORG-04, CR-15) |
+| Company team | CS (Company Admin) | Invite and deactivate supervisors (FR-ORG-06, FR-AUT-06) |
 | Placements | CO | Confirm placements, assign supervisors (FR-VAC-07, FR-VAC-08) |
 | Report form and history | ST, AS, CS | Submit, review, comment, similarity panel (FR-REP-01 – 07, FR-SIM-02) |
 | Attendance | CS | Weekly attendance (FR-ATT-01 – 03) |
@@ -923,6 +932,7 @@ Figure 3.3 shows the actors and the 20 use cases; Table 3.1 links each use case 
 | Exports and certificates | CO, AS | Grade sheets, summaries, records, certificates (FR-EXP-01 – 03, FR-CER-01, FR-CER-03) |
 | Audit log | CO, PA | Search audit entries (FR-AUD-02) |
 | Certificate verification | Public | Verify a certificate (FR-CER-02) |
+| Landing page | Public | Present InternSync before login: figures, companies, universities, and open vacancies (FR-VAC-02, CR-15) |
 
 The wireframes (task T3) are a clickable prototype of the screens of Table 4.1, made in Claude Design: [InternSync Wireframes](https://claude.ai/artifact/GUCAYYDPvkkBiwntVfJWJA). Their sources and images are in [`docs/Design/wireframes`](../Design/wireframes/), and Section 8 of the design document maps every screen to its requirements. Figures 4.1 – 4.10 show the main screens; the interface is in Arabic by default and mirrors to English.
 
@@ -1051,7 +1061,7 @@ Non-functional requirements state measurable qualities. Performance targets appl
 | **NFR-PRV-01** | At first login, each user shall see a consent notice in their language explaining what personal data is processed and why; the system stores the time of acknowledgement. | Must | First login cannot continue until the notice is acknowledged; the timestamp is stored. |
 | **NFR-PRV-02** | CV and report text shall be processed only by models running on the system’s own server; no personal data is sent to external AI services. | Must | Code and network-configuration inspection shows no outbound calls to AI services. |
 | **NFR-PRV-03** | Each role shall see only the personal data needed for its tasks (Table 2.3); the Platform Admin sees account and verification data but no CV, report, evaluation, or grade; push notification payloads shall contain no personal data beyond the event title. | Must | Permission tests; inspection of push payloads. |
-| **NFR-PRV-04** | The Coordinator shall be able to anonymize the personal data (names, contact details, CV files) of a closed cycle after the retention period set by the college, keeping anonymized statistics. | Could | After anonymization no name or CV of that cycle can be retrieved, and the statistics are unchanged. |
+| **NFR-PRV-04** | The Coordinator shall be able to anonymize the personal data (names, contact details, profile photos, CV files) of a closed cycle after the retention period set by the college, keeping anonymized statistics. | Could | After anonymization no name, photo, or CV of that cycle can be retrieved, and the statistics are unchanged. |
 
 ### 5.7 Usability and Accessibility
 

@@ -6,7 +6,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.auth.service import find_user_by_email, issue_token, link, revoke_sessions
-from app.core import audit, clock, mail, settings
+from app.core import audit, clock, images, mail, settings
 from app.core.deps import Actor
 from app.core.errors import ApiError, conflict, forbidden, not_found
 from app.models import (
@@ -33,7 +33,8 @@ def university_out(db: Session, uni: University, active_colleges_only: bool) -> 
     colleges = [{"id": c.id, "name_en": c.name_en, "name_ar": c.name_ar, "is_active": c.is_active}
                 for c in db.scalars(stmt)]
     return {"id": uni.id, "name_en": uni.name_en, "name_ar": uni.name_ar, "email_domains": uni.email_domains,
-            "gpa_scale": uni.gpa_scale, "is_active": uni.is_active, "colleges": colleges}
+            "gpa_scale": uni.gpa_scale, "is_active": uni.is_active, "colleges": colleges,
+            "logo_url": images.url(uni.logo_file_id), "cover_url": images.url(uni.cover_file_id)}
 
 
 def _name_taken(db: Session, model, name_en: str, exclude: uuid.UUID | None = None, **filters) -> bool:
@@ -96,7 +97,8 @@ def patch_college(db: Session, actor: Actor, college: College, data: dict) -> No
 
 
 def person(u: User | None) -> dict | None:
-    return {"id": u.id, "name_en": u.name_en, "name_ar": u.name_ar, "email": u.email} if u else None
+    return {"id": u.id, "name_en": u.name_en, "name_ar": u.name_ar, "email": u.email,
+            "photo_url": images.url(u.photo_file_id)} if u else None
 
 
 def college_detail(db: Session, college: College) -> dict:
@@ -129,7 +131,7 @@ def member_out(db: Session, u: User) -> dict:
                                                                           Placement.status == "active"))
     return {"id": u.id, "name_en": u.name_en, "name_ar": u.name_ar, "email": u.email, "is_active": u.is_active,
             "is_company_admin": u.is_company_admin, "invitation_pending": u.password_hash is None,
-            "active_students": active}
+            "active_students": active, "photo_url": images.url(u.photo_file_id)}
 
 
 def members(db: Session, role: str, college_id=None, company_id=None) -> list[dict]:
@@ -172,7 +174,8 @@ def company_out(db: Session, c: Company) -> dict:
     supervisors = db.scalar(select(func.count()).select_from(User).where(User.company_id == c.id))
     return {"id": c.id, "name": c.name, "commercial_reg_no": c.commercial_reg_no, "city": c.city,
             "website": c.website, "status": c.status, "verified_at": c.verified_at, "admin": person(admin),
-            "supervisors": supervisors}
+            "supervisors": supervisors, "industry": c.industry, "about": c.about,
+            "logo_url": images.url(c.logo_file_id), "cover_url": images.url(c.cover_file_id)}
 
 
 def suspend_company(db: Session, actor: Actor, company: Company, reason: str) -> None:
@@ -229,6 +232,7 @@ def request_out(db: Session, req: VerificationRequest) -> dict:
                                                                  TrainingCycle.status == "open")) is None
     return {"id": req.id, "kind": req.kind, "status": req.status, "submitted_at": req.created_at,
             "applicant": {"id": user.id, "name_en": user.name_en, "name_ar": user.name_ar, "email": user.email,
+                          "photo_url": images.url(user.photo_file_id),
                           "email_confirmed": user.email_confirmed_at is not None,
                           "email_matches_university_domain": matches},
             "submitted_data": req.submitted_data,
@@ -314,7 +318,7 @@ def user_out(u: User) -> dict:
             "is_active": u.is_active, "verification_status": u.verification_status,
             "is_company_admin": u.is_company_admin, "email_confirmed": u.email_confirmed_at is not None,
             "invitation_pending": u.password_hash is None, "college_id": u.college_id, "company_id": u.company_id,
-            "created_at": u.created_at, "last_login_at": u.last_login_at}
+            "created_at": u.created_at, "last_login_at": u.last_login_at, "photo_url": images.url(u.photo_file_id)}
 
 
 def users_query(actor: Actor, role: str | None, q: str | None, is_active: bool | None, verification: str | None):

@@ -82,7 +82,7 @@ export default function Cycles() {
   const rows = cycles.data ?? [];
   return (
     <>
-      <PageHeader title={t("menu.cycles")} actions={!creating && <Button onClick={() => setCreating(true)}>{t("cycles.new")}</Button>} />
+      <PageHeader icon="layers" title={t("menu.cycles")} actions={!creating && <Button icon="plus" onClick={() => setCreating(true)}>{t("cycles.new")}</Button>} />
       <div className="flex flex-col gap-4">
         {creating && (
           <Card title={t("cycles.new")}>

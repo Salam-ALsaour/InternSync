@@ -2,9 +2,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { ApiError, api, type S, unwrap } from "../../api/client";
-import { Button, Card, Checkbox, ErrorBox, Input, Loading, Notice, PageHeader, Select, StatusChip, TextArea } from "../../components/ui";
+import { Button, ButtonLink, Card, Checkbox, ErrorBox, Input, Loading, Notice, PageHeader, Select, StatusChip, TextArea } from "../../components/ui";
 import { useMe } from "../../lib/auth";
 import { fromRiyadhInput, nameOf, toRiyadhInput } from "../../lib/format";
 import { useMajors } from "../public/Register";
@@ -104,9 +104,9 @@ export default function VacancyEditor() {
   const readOnly = status === "closed";
   return (
     <>
-      <PageHeader title={vacancyId ? form.title || t("company.vacancy") : t("company.new_vacancy")}
+      <PageHeader icon="briefcase" title={vacancyId ? form.title || t("company.vacancy") : t("company.new_vacancy")}
         actions={<>{vacancyId && <StatusChip status={status} />}
-          {vacancyId && status !== "draft" && <Link to={`/company/vacancies/${vacancyId}/applicants`}><Button tone="secondary">{t("company.applicants")}</Button></Link>}</>} />
+          {vacancyId && status !== "draft" && <ButtonLink to={`/company/vacancies/${vacancyId}/applicants`} tone="secondary" icon="users">{t("company.applicants")}</ButtonLink>}</>} />
       <ErrorBox error={existing.error} />
       {readOnly && <div className="mb-4"><Notice>{t("company.closed_note")}</Notice></div>}
       <fieldset disabled={readOnly} className="flex flex-col gap-4">

@@ -6,7 +6,7 @@ from sqlalchemy import delete, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.attendance.service import placement_percent
-from app.core import audit, clock, settings
+from app.core import audit, clock, images, settings
 from app.core.deps import Actor
 from app.core.errors import ApiError, conflict, field_error, forbidden, not_found
 from app.cycles.service import ensure_open, student_open_enrollment
@@ -85,7 +85,10 @@ def vacancy_out(db: Session, v: Vacancy, actor: Actor | None = None) -> dict:
     out = {k: getattr(v, k) for k in ("id", "company_id", "title", "city", "description", "training_type",
                                       "training_start", "training_end", "min_gpa", "seats", "application_deadline",
                                       "status", "published_at", "closed_at")}
-    out.update(company_name=company.name, company_supervisor=ref(owner), seats_taken=seats_taken(db, v.id),
+    out.update(company_name=company.name, company_logo_url=images.url(company.logo_file_id),
+               company_cover_url=images.url(company.cover_file_id), company_industry=company.industry,
+               company_about=company.about, company_website=company.website,
+               company_supervisor=ref(owner), seats_taken=seats_taken(db, v.id),
                required_skills=[ref(k) for kind, k in skills if kind == "required"],
                preferred_skills=[ref(k) for kind, k in skills if kind == "preferred"],
                majors=[ref(m) for m in majors], target_universities=[ref(u) for u in unis])
@@ -306,10 +309,14 @@ def application_out(db: Session, a: Application) -> dict:
     v = db.get(Vacancy, a.vacancy_id)
     student = db.get(User, a.student_id)
     placement = db.scalar(select(Placement.id).where(Placement.application_id == a.id))
+    company = db.get(Company, v.company_id)
     return {"id": a.id, "status": a.status, "withdraw_reason": a.withdraw_reason, "created_at": a.created_at,
             "decided_at": a.decided_at, "vacancy_id": v.id, "vacancy_title": v.title,
-            "company_name": db.get(Company, v.company_id).name, "student_id": student.id,
-            "student_name_en": student.name_en, "student_name_ar": student.name_ar, "placement_id": placement}
+            "company_name": company.name, "student_id": student.id,
+            "student_name_en": student.name_en, "student_name_ar": student.name_ar, "placement_id": placement,
+            "company_logo_url": images.url(company.logo_file_id),
+            "student_photo_url": images.url(student.photo_file_id), "vacancy_city": v.city,
+            "training_type": v.training_type}
 
 
 def applicant_out(db: Session, a: Application) -> dict:
@@ -324,7 +331,8 @@ def applicant_out(db: Session, a: Application) -> dict:
     out.update(university_en=uni.name_en, university_ar=uni.name_ar, college_en=college.name_en,
                college_ar=college.name_ar, major_en=major.name_en, major_ar=major.name_ar, gpa=profile.gpa,
                skills=[{k: s[k] for k in ("id", "name_en", "name_ar")} for s in confirmed_skills(db, student.id)],
-               cv_file_id=cv.file_id if cv else None, fit_score=a.fit_score, match_mode=a.match_mode)
+               cv_file_id=cv.file_id if cv else None, fit_score=a.fit_score, match_mode=a.match_mode,
+               university_logo_url=images.url(uni.logo_file_id))
     return out
 
 
@@ -430,9 +438,11 @@ def placement_out(db: Session, p: Placement) -> dict:
                "accepted": sum(s.status == "accepted" for s in slots),
                "revision_requested": sum(s.status == "revision_requested" for s in slots),
                "late": sum(s.is_late for s in slots), "missing": sum(s.is_missing for s in slots)}
+    company = db.get(Company, v.company_id)
     return {"id": p.id, "status": p.status, "cycle_id": cycle.id, "cycle_name": cycle.name, "student": ref(student),
             "student_email": student.email, "vacancy_id": v.id, "vacancy_title": v.title,
-            "company_name": db.get(Company, v.company_id).name,
+            "company_name": company.name, "student_photo_url": images.url(student.photo_file_id),
+            "company_logo_url": images.url(company.logo_file_id),
             "company_supervisor": ref(db.get(User, p.company_supervisor_id)),
             "academic_supervisor": ref(db.get(User, p.academic_supervisor_id)), "confirmed_at": p.confirmed_at,
             "cancel_reason": p.cancel_reason, "reports": summary, "attendance_percent": placement_percent(db, p),
@@ -512,5 +522,7 @@ def accepted_waiting(db: Session, actor: Actor) -> list[dict]:
                     "vacancy_title": v.title, "company_id": company.id, "company_name": company.name,
                     "vacancy_owner": ref(db.get(User, v.company_supervisor_id)),
                     "company_supervisors": [ref(u) for u in sups], "decided_at": a.decided_at,
-                    "cycle_id": cycle.id if cycle else None, "cycle_name": cycle.name if cycle else None})
+                    "cycle_id": cycle.id if cycle else None, "cycle_name": cycle.name if cycle else None,
+                    "student_photo_url": images.url(student.photo_file_id),
+                    "company_logo_url": images.url(company.logo_file_id)})
     return out

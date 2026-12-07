@@ -43,7 +43,7 @@ export default function AuditLog() {
   };
   return (
     <>
-      <PageHeader title={t("menu.audit")} subtitle={t("audit.subtitle")} />
+      <PageHeader icon="history" title={t("menu.audit")} subtitle={t("audit.subtitle")} />
       <Card className="mb-4">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Select label={t("audit.entity_type")} value={filters.entity_type} onChange={set("entity_type")} placeholder={t("common.all")}

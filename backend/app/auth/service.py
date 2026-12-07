@@ -10,7 +10,7 @@ from fastapi import UploadFile
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.core import audit, clock, files, mail, settings
+from app.core import audit, clock, files, images, mail, settings
 from app.core.config import get_settings
 from app.core.errors import ApiError, conflict, field_error
 from app.core.security import (
@@ -335,10 +335,12 @@ def organization(db: Session, user: User) -> dict:
         college = db.get(College, user.college_id)
         uni = db.get(University, college.university_id)
         out.update(college_id=college.id, college_en=college.name_en, college_ar=college.name_ar,
-                   university_id=uni.id, university_en=uni.name_en, university_ar=uni.name_ar)
+                   university_id=uni.id, university_en=uni.name_en, university_ar=uni.name_ar,
+                   logo_url=images.url(uni.logo_file_id), cover_url=images.url(uni.cover_file_id))
     if user.company_id:
         company = db.get(Company, user.company_id)
-        out.update(company_id=company.id, company=company.name, company_status=company.status)
+        out.update(company_id=company.id, company=company.name, company_status=company.status,
+                   logo_url=images.url(company.logo_file_id), cover_url=images.url(company.cover_file_id))
     return out
 
 
@@ -346,7 +348,7 @@ def me(db: Session, user: User) -> dict:
     return {"id": user.id, "email": user.email, "role": user.role, "name_en": user.name_en, "name_ar": user.name_ar,
             "language": user.language, "consent_required": user.consent_at is None,
             "verification_status": user.verification_status, "is_company_admin": user.is_company_admin,
-            "organization": organization(db, user),
+            "organization": organization(db, user), "photo_url": images.url(user.photo_file_id),
             # the app applies the same idle limit while offline (Increment 4, RQ-2)
             "idle_timeout_minutes": settings.get(db, "auth.idle_timeout_minutes")}
 

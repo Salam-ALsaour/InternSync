@@ -17,6 +17,10 @@ test.beforeEach(() => {
 for (const width of [360, 768, 1366, 1920]) {
   test(`no horizontal scrolling at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");  // the public landing page (CR-15), checked once its companies and vacancies are shown
+    await expect(page.locator("main h1").first()).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await noSideScroll(page);
     await page.goto("/login");
     await noSideScroll(page);
     for (const [who, paths] of PAGES) {
@@ -69,6 +73,12 @@ test("text contrast of at least 4.5:1 on the main pages", async ({ page }) => {
     expect(result.violations.flatMap((v) => v.nodes.map((n) => `${page.url()} ${n.target.join(" ")}: ${n.failureSummary}`)))
       .toEqual([]);
   };
+  // The colours are checked as they settle: a card that fades in would be measured half transparent (CR-15).
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");  // the landing page (CR-15), with its companies and vacancies loaded
+  await expect(page.locator("main h1").first()).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await check();
   await page.goto("/login");
   await check();
   await page.goto("/verify");

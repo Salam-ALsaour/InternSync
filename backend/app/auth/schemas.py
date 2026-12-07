@@ -14,6 +14,8 @@ class OrganizationOut(BaseModel):
     company_id: uuid.UUID | None = None
     company: str | None = None
     company_status: str | None = None
+    logo_url: str | None = None  # the company's logo, or the university's (CR-15)
+    cover_url: str | None = None
 
 
 class MeOut(BaseModel):
@@ -28,6 +30,7 @@ class MeOut(BaseModel):
     is_company_admin: bool
     idle_timeout_minutes: int = 30
     organization: OrganizationOut
+    photo_url: str | None = None  # CR-15
 
 
 class LoginIn(BaseModel):

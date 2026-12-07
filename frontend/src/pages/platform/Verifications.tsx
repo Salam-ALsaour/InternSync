@@ -7,7 +7,7 @@ export default function PlatformVerifications() {
   const { t } = useTranslation();
   return (
     <>
-      <PageHeader title={t("menu.verifications")} subtitle={t("requests.platform_subtitle")} />
+      <PageHeader icon="badgeCheck" title={t("menu.verifications")} subtitle={t("requests.platform_subtitle")} />
       <RequestList />
     </>
   );

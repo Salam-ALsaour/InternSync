@@ -71,7 +71,7 @@ export default function Verification() {
   };
   return (
     <>
-      <PageHeader title={t("verification.title")} />
+      <PageHeader icon="badgeCheck" title={t("verification.title")} />
       <ErrorBox error={mine.error} />
       {!latest && <Empty>{t("verification.none")}</Empty>}
       {latest && (

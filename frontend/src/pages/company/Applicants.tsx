@@ -1,11 +1,13 @@
-/** Applicants of one vacancy with accept and decline (wireframe `CS_Applicants`, FR-VAC-06). The ranked view with
- *  fit scores comes in Increment 2. */
+/** Applicants of one vacancy with accept and decline (wireframe `CS_Applicants`, FR-VAC-06), ranked by the fit
+ *  when applying (advisory), with each student's photo and university logo (CR-15). */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { api, openFile, unwrap } from "../../api/client";
-import { Button, Card, Empty, ErrorBox, Loading, PageHeader, StatusChip } from "../../components/ui";
+import { Icon } from "../../components/icons";
+import { Avatar, OrgLogo } from "../../components/media";
+import { Button, Card, Chip, Empty, ErrorBox, Loading, PageHeader, StatusChip } from "../../components/ui";
 import { formatDateTime, nameOf } from "../../lib/format";
 
 export default function Applicants() {
@@ -29,44 +31,61 @@ export default function Applicants() {
   const lang = i18n.language;
   return (
     <>
-      <PageHeader title={t("company.applicants")} subtitle={vacancy.data?.title}
-        actions={<Link to={`/company/vacancies/${vacancyId}`}>{t("company.back_to_vacancy")}</Link>} />
+      <PageHeader icon="users" title={t("company.applicants")} subtitle={vacancy.data?.title}
+        back={{ to: `/company/vacancies/${vacancyId}`, label: t("company.back_to_vacancy") }} />
       <ErrorBox error={list.error ?? decide.error ?? error} />
-      {rows.length === 0 ? <Empty>{t("company.no_applicants")}</Empty> : (
-        <div className="flex flex-col gap-4">
-          {rows.map((a) => (
-            <Card key={a.id}>
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-bold">{lang === "en" ? a.student_name_en : a.student_name_ar}</h2>
-                  <p className="text-sm text-ink-muted">
-                    {lang === "en" ? a.major_en : a.major_ar} · {lang === "en" ? a.university_en : a.university_ar} · {t("field.gpa")} {a.gpa}
-                  </p>
-                  <p className="text-xs text-ink-muted">{t("applications.applied_at")}: <span dir="ltr">{formatDateTime(a.created_at)}</span></p>
-                </div>
-                <div className="flex flex-col items-end gap-1">
-                  <StatusChip status={a.status} />
-                  {a.fit_score !== null && a.fit_score !== undefined && (
-                    <span className="text-xs text-advisory-fg">{t(a.match_mode === "basic" ? "company.fit_basic" : "company.fit")}: <b dir="ltr">{Math.round(Number(a.fit_score))}%</b></span>
+      {rows.length === 0 ? <Empty icon="users">{t("company.no_applicants")}</Empty> : (
+        <div className="grid gap-4 2xl:grid-cols-2">
+          {rows.map((a) => {
+            const name = lang === "en" ? a.student_name_en : a.student_name_ar;
+            const university = lang === "en" ? a.university_en : a.university_ar;
+            const fit = a.fit_score !== null && a.fit_score !== undefined ? Math.round(Number(a.fit_score)) : null;
+            return (
+              <Card key={a.id}>
+                <div className="flex flex-wrap items-start gap-4">
+                  <Avatar name={name} src={a.student_photo_url} size="lg" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-lg font-bold text-ink">{name}</h2>
+                      <StatusChip status={a.status} />
+                    </div>
+                    <p className="mt-0.5 text-sm text-ink">{lang === "en" ? a.major_en : a.major_ar}</p>
+                    <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+                      <OrgLogo name={university} src={a.university_logo_url} size="xs" icon="landmark" />
+                      {university}
+                    </p>
+                  </div>
+                  {fit !== null && (
+                    <div className="w-full rounded-ctl border border-[#F3D3B5] bg-advisory-bg p-3 text-advisory-fg sm:w-44">
+                      <p className="flex items-center gap-1 text-xs font-semibold"><Icon name="sparkles" className="h-3.5 w-3.5" />{t(a.match_mode === "basic" ? "company.fit_basic" : "company.fit")}</p>
+                      <p className="mt-1 text-2xl font-bold" dir="ltr">{fit}%</p>
+                      <div className="mt-1 h-1.5 rounded-full bg-[#F3D3B5]"><div className="h-1.5 rounded-full bg-advisory-fg" style={{ width: `${fit}%` }} /></div>
+                    </div>
                   )}
                 </div>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {a.skills.map((s) => <span key={s.id} className="rounded-full bg-ground px-3 py-1 text-xs">{nameOf(s, lang)}</span>)}
-              </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {a.cv_file_id && <Button tone="secondary" onClick={() => openFile(a.cv_file_id as string).catch(setError)}>{t("company.view_cv")}</Button>}
-                {a.status === "submitted" && (
-                  <>
-                    <Button busy={decide.isPending && decide.variables?.id === a.id && decide.variables.accept}
-                      onClick={() => decide.mutate({ id: a.id, accept: true })}>{t("company.accept")}</Button>
-                    <Button tone="danger" busy={decide.isPending && decide.variables?.id === a.id && !decide.variables.accept}
-                      onClick={() => decide.mutate({ id: a.id, accept: false })}>{t("company.decline")}</Button>
-                  </>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5"><Icon name="target" className="h-4 w-4" />{t("field.gpa")}: <b className="text-ink" dir="ltr">{a.gpa}</b></span>
+                  <span className="inline-flex items-center gap-1.5"><Icon name="clock" className="h-4 w-4" />{t("applications.applied_at")}: <span dir="ltr">{formatDateTime(a.created_at)}</span></span>
+                </div>
+                {a.skills.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {a.skills.map((s) => <Chip key={s.id} tone="info">{nameOf(s, lang)}</Chip>)}
+                  </div>
                 )}
-              </div>
-            </Card>
-          ))}
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
+                  {a.status === "submitted" && (
+                    <>
+                      <Button icon="check" busy={decide.isPending && decide.variables?.id === a.id && decide.variables.accept}
+                        onClick={() => decide.mutate({ id: a.id, accept: true })}>{t("company.accept")}</Button>
+                      <Button tone="danger" icon="x" busy={decide.isPending && decide.variables?.id === a.id && !decide.variables.accept}
+                        onClick={() => decide.mutate({ id: a.id, accept: false })}>{t("company.decline")}</Button>
+                    </>
+                  )}
+                  {a.cv_file_id && <Button tone="secondary" icon="fileText" onClick={() => openFile(a.cv_file_id as string).catch(setError)}>{t("company.view_cv")}</Button>}
+                </div>
+              </Card>
+            );
+          })}
         </div>
       )}
     </>

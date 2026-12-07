@@ -20,7 +20,7 @@ export default function SimilarityChecks() {
   const rows = list.data ?? [];
   return (
     <>
-      <PageHeader title={t("menu.similarity")} subtitle={t("similarity.list_subtitle")} />
+      <PageHeader icon="copy" title={t("menu.similarity")} subtitle={t("similarity.list_subtitle")} />
       <Advisory><p>{t("similarity.advisory_note")}</p></Advisory>
       <div className="mt-4">
         <Tabs value={view} onChange={setView} items={[{ value: "open", label: t("similarity.view_open") },

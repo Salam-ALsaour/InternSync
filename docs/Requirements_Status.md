@@ -133,7 +133,7 @@ Each requirement of the [SRS](Project_4_SRS/InternSync_SRS.md) with the incremen
 | NFR-PRV-01 | At first login, each user shall see a consent notice in their language explaining what personal data is proce… | Must | Increment 1 | — | Met (Inc. 1) | **Checked** |
 | NFR-PRV-02 | CV and report text shall be processed only by models running on the system’s own server; no personal data is… | Must | Increment 1 | — | Met (Inc. 2) | **Checked** |
 | NFR-PRV-03 | Each role shall see only the personal data needed for its tasks (Table 2.3); the Platform Admin sees account… | Must | Increment 1 | — | Met (Inc. 3) | **Checked** |
-| NFR-PRV-04 | The Coordinator shall be able to anonymize the personal data (names, contact details, CV files) of a closed c… | Could | Increment 4 | 1: `test_at_prv_04_anonymize_after_the_retention_period` | Pass (Inc. 4) | **Tested** |
+| NFR-PRV-04 | The Coordinator shall be able to anonymize the personal data (names, contact details, profile photos, CV file… | Could | Increment 4 | 1: `test_at_prv_04_anonymize_after_the_retention_period` | Pass (Inc. 4) | **Tested** |
 | NFR-USA-01 | In user acceptance testing with at least 8 participants covering all five roles, at least 80% of the test sce… | Must | Increment 4 | — | Pending: run by the owner (Inc. 4) | **Open** User acceptance testing with 8 participants: plan ready, sessions not yet run (Increment 5, RQ-6) |
 | NFR-USA-02 | Every pending action on a dashboard shall open with one click, and submitting a report, recording attendance,… | Must | Increment 2 | — | Met (Inc. 2) | **Checked** |
 | NFR-USA-03 | All screens shall be usable at widths from 360 px to 1920 px without horizontal scrolling | Must | Increment 1 | — | Met (Inc. 4) | **Checked** |
