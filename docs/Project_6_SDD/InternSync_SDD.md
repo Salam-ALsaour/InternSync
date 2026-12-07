@@ -194,7 +194,7 @@ InternSync combines three architectural styles:
 
 | **ID** | **Constraint (SRS 2.5)** | **Effect on the design** |
 |:--:|:---|:---|
-| C-01, C-02 | Fixed schedule with three increments; about 480 person-hours, built in practice by one developer | Modular monolith, one language on the server, generated API client, and automated tests that let each increment be added safely |
+| C-01, C-02 | Fixed schedule with three increments; about 400 person-hours, built in practice by one developer | Modular monolith, one language on the server, generated API client, and automated tests that let each increment be added safely |
 | C-03 | Python/FastAPI, React (Vite) PWA, PostgreSQL with pgvector, Docker, GitHub | The technology stack of Table 3.4 |
 | C-04 | Zero cost: open-source tools and free tiers only | Hugging Face Spaces, Supabase, Vercel, Gmail SMTP, GitHub Actions (CR-01); no paid API |
 | C-05 | AI runs on the project server; no text sent to external AI services | The embedding model runs inside the API container and is downloaded at build time, never at run time |

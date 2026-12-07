@@ -66,6 +66,7 @@ Design took longer than planned because CR-05 widened the scope from one college
 | CR-13 | Quick demo sign-in on the login page, also on the hosted site with its public demo accounts |
 | CR-14 | The hosted system on one self-hosted server at `internsync.tech` |
 | CR-15 | Interface refresh: a public landing page, pictures of people, companies, and universities, a company profile page, and layouts that grow with the screen |
+| CR-16 | Team of five members: Khalid Alajmi left the team, and his tasks moved to the other members |
 
 Details and the documents each change affected are in [Change_Requests.md](Change_Requests.md).
 
@@ -168,4 +169,4 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 |:--:|:--:|:---|
 | 1.0 | Oct 29, 2026 | First version, at the end of Increment 5 |
 | 1.1 | Dec 7, 2026 | CR-12 to CR-14 in the changes; the hosted system at `internsync.tech` (CR-14); NFR-SEC-01 checked, two requirements open |
-| 1.2 | Dec 7, 2026 | CR-15 in the changes (pictures, company profile, public landing page); test, permission, and size figures updated |
+| 1.2 | Dec 7, 2026 | CR-15 and CR-16 in the changes (pictures, company profile, public landing page); test, permission, and size figures updated |
