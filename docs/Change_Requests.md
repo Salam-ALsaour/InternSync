@@ -16,6 +16,8 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 | CR-10 | Oct 28, 2026 | Offline mode: a saved copy of the pages opened in the session, and drafts kept on the device until saved | Approved |
 | CR-11 | Oct 28, 2026 | Increment 4 implementation adjustments: retention and anonymization endpoints, certificate details, idle limit on the device | Approved |
 | CR-12 | Nov 14, 2026 | Software Design Description on the official 2026 template; design documents aligned with the built system | Approved |
+| CR-13 | Dec 7, 2026 | Quick demo sign-in on the login page: one button per demo account, for the demonstrations only | Approved |
+| CR-14 | Dec 7, 2026 | The hosted system runs on one self-hosted server (AWS Lightsail) at `internsync.tech`; the zero-cost reference deployment stays prepared | Approved |
 
 ## CR-01 – Zero-cost reference deployment
 
@@ -226,7 +228,7 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 - **Requested by:** Salam Alsaour, Nov 14, 2026 (the course published the official 2026 SDD template and rubric for Project 6; SDD 1.0 had been made on an earlier template).
 - **Change:** no requirement changes.
   - **SDD 1.1:** the [Software Design Description](Project_6_SDD/InternSync_SDD.md) (IEEE 1016) moves to the official 2026 template (university cover with the team table) and is expanded for the 2026 rubric, which gives Design Considerations the largest weight: assumptions and constraints with their effect on the design, design goals with measured results, fifteen design decisions with the options considered (SDD 3.5), a description of every module with its inputs, outputs, and algorithm, and traceability of every requirement area to SRS 1.6. The Word and PDF files are generated on the new template ([build](Project_6_SDD/build/README.md)); version 1.0 is kept in `Project_6_SDD/old/`.
-  - **New figures** in the diagram pack: the layered architecture (12), two UML class diagrams of the whole domain model (13a, 13b), and the sign-in sequence (14).
+  - **New figures** in the diagram pack: the layered architecture (12), two UML class diagrams of the whole domain model (13a, 13b), and the sign-in sequence (14). They also have tabs, with zoom, in the bilingual [diagrams.html](diagrams.html), together with the report review class diagram, which had no tab yet.
   - **Corrections found while writing the SDD**, so that every document describes the system as built:
     - the backend runs on Python 3.11, as in Docker and CI (design 1.3 said 3.12);
     - the PWA uses a hand-written service worker (`frontend/public/sw.js`) and the web app manifest, not `vite-plugin-pwa` (design 1.3);
@@ -243,3 +245,39 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
   - Diagram pack figures 5, 8, 12, 13a, 13b, and 14 (version 1.3).
 - **Effect on schedule:** none.
 - **Decision:** approved. SDD 1.1, design 1.8, API specification 1.6, diagram pack 1.3.
+
+## CR-13 – Quick demo sign-in
+
+- **Requested by:** Salam Alsaour, Dec 7, 2026 (preparing the final demonstration, where every role is shown in turn).
+- **Change:** no requirement changes; sign-in (FR-AUT-01) works as before.
+  - The login page gets a second card, "Quick demo sign-in", with one button per demo account of the README (Platform Admin, coordinator, academic supervisor, Company Admin, company supervisor, and the five students). A button fills in the account and signs in with one click, through the same login call as the form; the account's landing page then opens.
+  - **Where it shows:** always in development, where every demo account of `python -m app.seed --demo` has the password `Demo-2026-pass`. A production build hides it unless it is built with `VITE_DEMO_LOGIN=1`. For the hosted site, `deploy/.env` sets `DEMO_LOGIN=1` and `DEMO_PASSWORDS` (a JSON object of email to password), because the hosted demo accounts have their own passwords; they are kept on the server and never committed.
+  - Code: `frontend/src/lib/demo.ts` (the accounts and the switch), `frontend/src/pages/public/Login.tsx`, the texts in Arabic and English, the build arguments in `deploy/web.Dockerfile` and `deploy/docker-compose.prod.yml`; unit tests in `frontend/src/lib/demo.test.ts`.
+- **Reason:** signing in by typing an email and a password for each of the five roles takes time during a 15-minute demonstration.
+- **Risk:** while it is on, anyone who opens the hosted login page can use the demo accounts. It is off by default in production, and the hosted site turns it on only for a demonstration and off again afterwards ([deploy/README.md](../deploy/README.md)). No account other than the listed demo accounts is affected.
+- **Affected:**
+  - [README](../README.md), Run Locally.
+  - [Demonstration script](Demo_Script.md) (version 1.1).
+  - [deploy/README.md](../deploy/README.md) and `deploy/.env.example`.
+- **Effect on schedule:** none.
+- **Decision:** approved.
+
+## CR-14 – Hosted system on one self-hosted server
+
+- **Requested by:** Ahmed Kanaan, Nov 3, 2026 (pull request #9, `deploy/`); recorded in the documents by Salam Alsaour on Dec 7, 2026.
+- **Change:** no requirement changes.
+  - Since Nov 3, 2026, the hosted system at https://internsync.tech runs on one AWS Lightsail server with Docker Compose (`deploy/docker-compose.prod.yml`): Caddy serves the web app, forwards `/api` to the API, gets and renews the Let's Encrypt certificates, redirects HTTP and `www` to `https://internsync.tech`, and sends the security headers of `frontend/vercel.json`; the API image with the embedding model; PostgreSQL 16 with pgvector and no port open to the internet; uploaded files in a Docker volume; a nightly backup on the server. This is the self-hosted option of NFR-PRT-02 and Design 3.3.
+  - The zero-cost reference deployment of CR-01 (Vercel, a Hugging Face Space, Supabase, Gmail SMTP) stays prepared as the alternative and has not been switched on.
+  - The hosted demo accounts are the seed accounts with their own passwords, kept by the team outside the repository, which is public. Search engines are asked to stay away (`robots.txt`, `X-Robots-Tag`).
+  - **NFR-SEC-01 checked on Dec 7, 2026** ([Increment 5 test report](Increments/Increment_5/04_Test_Report.md), Section 7): HTTP is redirected to HTTPS, TLS 1.2 and 1.3 are accepted and TLS 1.1 is refused, the certificate is valid, and HSTS is sent. NFR-REL-01 (uptime) stays open until uptime is measured on this server.
+- **Reason:** the owner's accounts for the reference deployment were not created, and one server runs the whole system, the embedding model included, without the sleep and pause limits of the free tiers.
+- **Cost:** the server is outside the zero-cost reference deployment (C-04), which stays ready, so the system can still run at no cost.
+- **Affected:**
+  - [Deployment](Deployment.md) (version 1.4) and [deploy/README.md](../deploy/README.md).
+  - Design document 3.3 (version 1.9).
+  - [Final report](Final_Report.md) (version 1.1), [Key results](Key_Results.md), [Requirements status](Requirements_Status.md) (NFR-SEC-01 checked; `docs/tools/trace.py`).
+  - [Increment 5 test report](Increments/Increment_5/04_Test_Report.md), Section 7.
+  - [README](../README.md), Status.
+  - Not changed: the submitted course documents (Mid Status Report 1.1, SDD 1.1). The SDD already shows the self-hosted option in Figure 4.3.
+- **Effect on schedule:** none; the "switch on the hosted system" item of the Mid Status Report is done.
+- **Decision:** approved. Deployment 1.4, design 1.9, final report 1.1.

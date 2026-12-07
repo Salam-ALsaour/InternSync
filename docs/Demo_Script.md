@@ -1,6 +1,6 @@
 # InternSync – Final Demonstration Script
 
-**Version 1.0 · Oct 29, 2026 · Milestone M7 (Dec 15, 2026)**
+**Version 1.1 · Dec 7, 2026 · Milestone M7 (Dec 15, 2026)**
 
 A 15-minute demonstration that shows one function of each increment, on the local Docker stack with fresh demo data. All demo accounts use the password `Demo-2026-pass`.
 
@@ -21,7 +21,7 @@ A 15-minute demonstration that shows one function of each increment, on the loca
    - private windows for the academic supervisor and the coordinator;
    - a second browser for the company.
 
-   Set each to the language of the audience.
+   Set each to the language of the audience. If a window signs out, the **Quick demo sign-in** card on the login page signs in again with one click (CR-13), without typing a password.
 4. **A phone** on the same Wi-Fi network, to scan the certificate's QR code. Find the laptop's address with `ipconfig`; the phone opens `http://<address>:5173`.
 5. **Copy to the clipboard** the former student's paragraph (README, "To show a similarity flag").
 6. **Open beside the demo:**
@@ -63,5 +63,12 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 | What does the similarity check miss? | Reworded copies: Key Results, Section 3; [Increment 4 test report](Increments/Increment_4/04_Test_Report.md), Section 5 |
 | How is access controlled? | Design 7.2 and the permission matrix (163 endpoints × every role) |
 | What does it cost to run? | Nothing: [Deployment](Deployment.md), Section 7 |
-| What changed from the plan? | [Change requests](Change_Requests.md) CR-01 to CR-11; [Final report](Final_Report.md), Section 5 |
+| What changed from the plan? | [Change requests](Change_Requests.md) CR-01 to CR-13; [Final report](Final_Report.md), Section 5 |
 | Which requirements are tested? | [Requirements status](Requirements_Status.md) |
+
+## Revision History
+
+| **Version** | **Date** | **Description** |
+|:--:|:--:|:---|
+| 1.0 | Oct 29, 2026 | First version |
+| 1.1 | Dec 7, 2026 | Quick demo sign-in on the login page (CR-13); rehearsed on fresh demo data on Dec 7 |

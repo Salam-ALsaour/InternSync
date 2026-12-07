@@ -23,7 +23,7 @@ const SPMP = "Project_3_SPMP/InternSync_SPMP.md";
 const FILES = [
   ["InternSync_Final_Report.pdf", "Final Report", ["Final_Report.md"]],
   ["InternSync_SPMP_v1.7.pdf", "Software Project Management Plan", [SPMP]],
-  ["InternSync_Design_v1.8.pdf", "System Design Document", ["Design/InternSync_Design.md"]],
+  ["InternSync_Design_v1.9.pdf", "System Design Document", ["Design/InternSync_Design.md"]],
   ["InternSync_API_Spec_v1.6.pdf", "API Specification", ["Design/InternSync_API_Spec.md"]],
   ["InternSync_Test_Reports.pdf", "Test Reports", [1, 2, 3, 4, 5].map((n) => `Increments/Increment_${n}/04_Test_Report.md`)],
   ["InternSync_UAT_Plan.pdf", "User Acceptance Testing Plan", ["Increments/Increment_4/05_UAT_Plan.md"]],

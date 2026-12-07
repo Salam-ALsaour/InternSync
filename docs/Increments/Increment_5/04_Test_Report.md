@@ -71,3 +71,13 @@ The SRS 1.6 was built with its own scripts on the course template:
 | Checks C-1 to C-7 | Done; the timed rehearsal of C-5 is left for the presenter |
 | Documents updated (SPMP 1.7, Design 1.7, document index, README, Key Results) | Done |
 | Merged through a pull request with CI green | On this pull request |
+
+## 7. Hosted System Checks (Dec 7, 2026, CR-14)
+
+Checked from outside, without signing in, on https://internsync.tech (one self-hosted AWS Lightsail server since Nov 3, 2026), with `curl` and `openssl`.
+
+| **ID** | **Check** | **Result** |
+|:--:|:---|:--:|
+| AT-SEC-01 | HTTP to `internsync.tech` (pages and `/api/v1/health`) answers 308 to the same path over HTTPS; `www.internsync.tech` goes to `https://internsync.tech` (308, then 301); TLS 1.3 and TLS 1.2 accepted, TLS 1.1 and older refused; Let's Encrypt certificate valid Nov 3, 2026 – Feb 1, 2027, renewed by Caddy; `Strict-Transport-Security: max-age=31536000`, CSP, `X-Frame-Options: DENY` and `nosniff` sent | Pass |
+
+The same day the demonstration script was rehearsed on fresh local demo data, with the quick demo sign-in of CR-13: every role's pages opened with no failed API call.

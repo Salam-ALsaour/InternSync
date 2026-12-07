@@ -25,10 +25,8 @@ AT_MENTION = re.compile(r"AT-([A-Z0-9]+)-(\d+)")
 # Requirements whose check needs people, devices, or the hosted system; reported as open, not as missing.
 KNOWN_OPEN = {
     "NFR-USA-01": "User acceptance testing with 8 participants: plan ready, sessions not yet run (Increment 5, RQ-6)",
-    "NFR-REL-01": "Uptime of the demo server during the testing phase: measured on the reference deployment once it "
-                  "is switched on; the demonstrations run on the local Docker stack",
-    "NFR-SEC-01": "HTTPS only: Vercel and Hugging Face Spaces serve HTTPS only; checked on the reference deployment "
-                  "once it is switched on (the local stack is plain HTTP on localhost)",
+    "NFR-REL-01": "Uptime of the hosted server (internsync.tech, live since Nov 3, 2026, CR-14) during the testing "
+                  "phase: not measured yet; the demonstrations run on the local Docker stack",
 }
 
 

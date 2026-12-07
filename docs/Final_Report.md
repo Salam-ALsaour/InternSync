@@ -1,7 +1,7 @@
 # InternSync – Final Report
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam Abdulrahman Bin Faisal University  
-**Version 1.0 · Oct 29, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
+**Version 1.1 · Dec 7, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
 
 ## 1. Summary
 
@@ -18,7 +18,7 @@ CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam 
 | Size | 163 API endpoints, 49 database tables, 45 screens, 839 texts in each language |
 | Architecture | React web app (installable, with an offline mode) → FastAPI API with scheduled jobs and an on-server embedding model → PostgreSQL with pgvector; files in private storage ([Design](Design/InternSync_Design.md), Section 2) |
 | AI | Skill extraction from CVs; matching with a multilingual model (multilingual-e5-small) plus rules; similarity between reports. Every AI result is advisory and explained |
-| Hosting | Zero-cost reference deployment prepared (Vercel, Hugging Face Spaces, Supabase, Gmail); local Docker Compose for development and demonstrations ([Deployment](Deployment.md)) |
+| Hosting | Live at https://internsync.tech on one self-hosted server (AWS Lightsail, Docker Compose, Caddy with HTTPS) since Nov 3, 2026 (CR-14); the zero-cost reference deployment (Vercel, Hugging Face Spaces, Supabase, Gmail) prepared as the alternative; local Docker Compose for development and demonstrations ([Deployment](Deployment.md)) |
 
 ## 3. How It Was Built
 
@@ -62,6 +62,9 @@ Design took longer than planned because CR-05 widened the scope from one college
 | CR-07 – CR-09 | Implementation adjustments of Increments 1–3 (among them the PDF library, files streamed by the API, and sentence-length similarity passages) |
 | CR-10 | Offline mode: a saved copy of the session and drafts kept on the device |
 | CR-11 | Implementation adjustments of Increment 4 (retention and anonymization, certificate details, the idle limit on the device) |
+| CR-12 | The SDD on the official 2026 template; the design documents aligned with the build |
+| CR-13 | Quick demo sign-in on the login page, for the demonstrations only |
+| CR-14 | The hosted system on one self-hosted server at `internsync.tech` |
 
 Details and the documents each change affected are in [Change_Requests.md](Change_Requests.md).
 
@@ -89,18 +92,19 @@ From [Requirements_Status.md](Requirements_Status.md), generated from the SRS, t
 
 | **Priority** | **Requirements** | **Tested (automated)** | **Checked (result recorded)** | **Open** |
 |:---|:--:|:--:|:--:|:--:|
-| Must | 82 | 54 | 25 | 3 |
+| Must | 82 | 54 | 26 | 2 |
 | Should | 36 | 29 | 7 | 0 |
 | Could | 7 | 7 | 0 | 0 |
-| **All** | **125** | **90** | **32** | **3** |
+| **All** | **125** | **90** | **33** | **2** |
 
 "Tested" counts requirements with an automated test named after their acceptance test; many "Checked" ones are also automated under other names, as their test reports say.
 
-The three open requirements need people or the hosted system:
+The two open requirements need people or time on the hosted system:
 
 - **NFR-USA-01:** user acceptance testing.
-- **NFR-REL-01:** uptime of the hosted server.
-- **NFR-SEC-01:** HTTPS on the hosted system.
+- **NFR-REL-01:** uptime of the hosted server, which is live since Nov 3, 2026; no measurement is recorded yet.
+
+NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 
 ## 8. Risks
 
@@ -112,13 +116,13 @@ The three open requirements need people or the hosted system:
 | Extracting skills from CVs in different formats | A 5 MB CV took 94 s; found by a timed test and reduced to 2–6 s |
 | Arabic in PDF exports | The planned PDF library did not install on Windows; replaced (CR-09), and Arabic is joined and right to left |
 | Permission errors expose data | Did not occur: every endpoint is tested for every role |
-| Free hosting tiers sleep or hit limits | The reference deployment waits for the owner's accounts; demonstrations run on the local stack, as planned |
+| Free hosting tiers sleep or hit limits | Avoided: the hosted system runs on one self-hosted server since Nov 3 (CR-14); the free-tier reference deployment stays prepared |
 | Volunteers for user acceptance testing | Occurred: the test has not been run; the plan, cards, and sheet are ready |
 
 ## 9. Limitations and Open Items
 
 - **User acceptance testing (O8)** and the device check on real phones have not been run. The materials are in [05_UAT_Plan.md](Increments/Increment_4/05_UAT_Plan.md).
-- **The reference deployment** is prepared and off until the owner creates the accounts ([Deployment](Deployment.md), Section 3). The load test and the security scan were run on the local stack.
+- **The hosted system** at https://internsync.tech has HTTPS checked (Dec 7), but its uptime has not been measured, and the load test and the security scan were run on the local stack, not on it. The zero-cost reference deployment stays prepared and off ([Deployment](Deployment.md)).
 - **The similarity check** finds text copied word for word, not reports reworded sentence by sentence (7 of 10 on the held-out set).
 - **The AI evaluation sets** are synthetic and written by the same author. The held-out sets are independent of the settings, not of the author.
 - **Validation messages for wrongly typed values** (for example letters in a number field) come from the framework in English; the forms prevent most of them, and every business rule answers in the user's language.
@@ -135,7 +139,7 @@ The three open requirements need people or the hosted system:
 
 ## 11. Future Work
 
-- Run the user acceptance test and the device check; switch on the reference deployment.
+- Run the user acceptance test and the device check; measure uptime, and repeat the load test and the security scan, on the hosted system.
 - Detect reworded copies with an embedding-only rule, evaluated on its own held-out set before use.
 - Sign-in with the university's accounts (single sign-on) and import of enrolment lists.
 - Statistics across universities for the Platform Admin; more languages.
@@ -153,6 +157,13 @@ The three open requirements need people or the hosted system:
 | [Key results](Key_Results.md) | Every measured result |
 | [User guide](User_Guide.md) | How each role uses the system |
 | [Demo script](Demo_Script.md) | The final demonstration |
-| [Deployment](Deployment.md) | The zero-cost deployment and how to switch it on |
+| [Deployment](Deployment.md) | The hosted system at `internsync.tech` and the zero-cost reference deployment |
 | [Final presentation](https://claude.ai/artifact/3KnHXL8q7QgWXN1xwaynKp) | 14 slides with speaker notes; downloadable as PowerPoint or PDF from the deck's page |
 | `Final_Submission/` | PDF of each document, and the SRS in Word and PDF on the course template |
+
+## Revision History
+
+| **Version** | **Date** | **Change** |
+|:--:|:--:|:---|
+| 1.0 | Oct 29, 2026 | First version, at the end of Increment 5 |
+| 1.1 | Dec 7, 2026 | CR-12 to CR-14 in the changes; the hosted system at `internsync.tech` (CR-14); NFR-SEC-01 checked, two requirements open |
