@@ -4,7 +4,7 @@
 
 `gen_sdd_docx.py` fills the template:
 
-- the cover page: the project title, the team in the template's table (name and student ID; the signature and date columns stay empty for the members to sign), then the advisor, course, version, date, and standard;
+- the cover page: the project title, the team in the template's table with two columns, Team Members and Student ID (the template's Signature and Date columns are removed, as in the submitted copy), then the advisor, course, version, date, and standard;
 - a revision history before the template's own table of contents;
 - the eight numbered sections of the template, each filled from the matching `## n.` section of the Markdown; the template's guidance text is removed.
 

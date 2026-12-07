@@ -20,7 +20,6 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | **Team Member** | **Student ID** | **Project Role** |
 |:---|:--:|:---|
 | Salam Alsaour (Team Leader) | 2250009168 | Team leader; backend and AI services developer |
-| Khalid Alajmi | 2250004309 | Frontend and backend developer |
 | Ali Alghafly | 2250002460 | Frontend developer |
 | Ahmed Kanaan | 2250009170 | AI services developer; deployment lead |
 | Abdullah Abalhareth | 2250005266 | QA and documentation lead |
