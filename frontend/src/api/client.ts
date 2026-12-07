@@ -114,6 +114,14 @@ export async function sendForm<T>(method: "POST" | "PUT", path: string, form: Fo
   return (await response.json()) as T;
 }
 
+/** DELETE of a path outside the typed routes' JSON bodies (pictures, CR-15); returns the answer's JSON. */
+export async function sendDelete<T>(path: string): Promise<T> {
+  const response = await fetch(API_ORIGIN + path, { method: "DELETE", headers: headers() });
+  if (response.status === 401) onUnauthorized();
+  if (!response.ok) throw await toError(response);
+  return (await response.json()) as T;
+}
+
 /** A file served by the API (permission-checked), opened in a new tab. */
 export async function openFile(fileId: string): Promise<void> {
   const response = await fetch(`${API_ORIGIN}/api/v1/files/${fileId}`, { headers: headers() });

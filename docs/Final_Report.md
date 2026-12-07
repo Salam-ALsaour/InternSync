@@ -1,7 +1,7 @@
 # InternSync – Final Report
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam Abdulrahman Bin Faisal University  
-**Version 1.1 · Dec 7, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
+**Version 1.2 · Dec 7, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
 
 ## 1. Summary
 
@@ -15,7 +15,7 @@ CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam 
 |:---|:---|
 | Users | Student, company supervisor (and Company Admin), academic supervisor, coordinator, Platform Admin; public certificate check |
 | Functions | F1–F19 of the Proposal: 125 requirements in the SRS (82 Must, 36 Should, 7 Could) |
-| Size | 163 API endpoints, 49 database tables, 45 screens, 839 texts in each language |
+| Size | 175 API endpoints, 49 database tables, 47 screens, 1,016 texts in each language |
 | Architecture | React web app (installable, with an offline mode) → FastAPI API with scheduled jobs and an on-server embedding model → PostgreSQL with pgvector; files in private storage ([Design](Design/InternSync_Design.md), Section 2) |
 | AI | Skill extraction from CVs; matching with a multilingual model (multilingual-e5-small) plus rules; similarity between reports. Every AI result is advisory and explained |
 | Hosting | Live at https://internsync.tech on one self-hosted server (AWS Lightsail, Docker Compose, Caddy with HTTPS) since Nov 3, 2026 (CR-14); the zero-cost reference deployment (Vercel, Hugging Face Spaces, Supabase, Gmail) prepared as the alternative; local Docker Compose for development and demonstrations ([Deployment](Deployment.md)) |
@@ -65,6 +65,7 @@ Design took longer than planned because CR-05 widened the scope from one college
 | CR-12 | The SDD on the official 2026 template; the design documents aligned with the build |
 | CR-13 | Quick demo sign-in on the login page, also on the hosted site with its public demo accounts |
 | CR-14 | The hosted system on one self-hosted server at `internsync.tech` |
+| CR-15 | Interface refresh: a public landing page, pictures of people, companies, and universities, a company profile page, and layouts that grow with the screen |
 
 Details and the documents each change affected are in [Change_Requests.md](Change_Requests.md).
 
@@ -74,8 +75,8 @@ The numbers below are copied from [Key_Results.md](Key_Results.md), which gives 
 
 | **What** | **Result** | **Target** |
 |:---|:---|:---|
-| Automated tests | 202 backend tests (95% of the code covered), 19 frontend unit tests, 34 browser tests on four engines and sizes | All pass |
-| Permission checks | 810 refused calls over 163 endpoints, none allowed | 0 (O1) |
+| Automated tests | 214 backend tests (95% of the code covered), 24 frontend unit tests, 34 browser tests on four engines and sizes | All pass |
+| Permission checks | 864 refused calls over 175 endpoints, none allowed | 0 (O1) |
 | Matching, relevant vacancy in the top 5 | 100% on the tuning set and on the held-out set | 80% (O2) |
 | Skills found in CVs | 97.2% | 70% |
 | Copied reports flagged | 10 of 10 (tuning); 7 of 10 held-out: all copied word for word, none of the reworded | 9 of 10 (O5) |
@@ -130,11 +131,11 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 ## 10. Lessons Learned
 
 1. **A contract the machine checks prevents integration bugs.** The frontend's API types are generated from the backend and compared in every build, so a mismatch fails the build instead of a screen.
-2. **Testing permissions exhaustively is cheap.** One table of endpoints and roles, and one test, checked 810 refusals and caught every route added without a rule.
+2. **Testing permissions exhaustively is cheap.** One table of endpoints and roles, and one test, checked 864 refusals and caught every route added without a rule.
 3. **Measure on data you did not tune on.** The similarity check scored 10 of 10 on its tuning set and 7 of 10 on new data; only the held-out set showed the limit.
 4. **Automated scans find what reviews miss.** The security scan showed that the hosted app had no Content-Security-Policy, although the design said it had one.
 5. **Check time, not only results.** A timed test found a CV that took 94 s to read, and looking at what the app does while idle found that a session never expired while a window stayed open.
-6. **Keep the documents next to the code and change them in the same pull request.** With a change request per decision and a generated requirements status, the documents stayed consistent through 11 changes.
+6. **Keep the documents next to the code and change them in the same pull request.** With a change request per decision and a generated requirements status, the documents stayed consistent through 15 changes.
 7. **Book people early.** User acceptance testing needs volunteers and dates; it was the only planned activity not completed.
 
 ## 11. Future Work
@@ -148,7 +149,7 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 
 | **Document** | **Purpose** |
 |:---|:---|
-| [SRS](Project_4_SRS/InternSync_SRS.md) | What the system must do (version 1.6) |
+| [SRS](Project_4_SRS/InternSync_SRS.md) | What the system must do (version 1.7) |
 | [SPMP](Project_3_SPMP/InternSync_SPMP.md) | How the project was planned and run |
 | [System design](Design/InternSync_Design.md) and [API specification](Design/InternSync_API_Spec.md) | How the system is built |
 | [Increment documents](README.md) | Requirements, design, and test report of each increment |
@@ -167,3 +168,4 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 |:--:|:--:|:---|
 | 1.0 | Oct 29, 2026 | First version, at the end of Increment 5 |
 | 1.1 | Dec 7, 2026 | CR-12 to CR-14 in the changes; the hosted system at `internsync.tech` (CR-14); NFR-SEC-01 checked, two requirements open |
+| 1.2 | Dec 7, 2026 | CR-15 in the changes (pictures, company profile, public landing page); test, permission, and size figures updated |

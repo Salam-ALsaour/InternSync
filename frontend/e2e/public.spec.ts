@@ -7,7 +7,7 @@ test("certificate check: valid, altered, and typed with dashes", async ({ page, 
   const [cert] = await apiGet<{ code: string }[]>(request, "/certificates?status=valid", bearer);
   await page.goto(`/verify/${cert.code}`);
   await expect(page.getByRole("status")).toContainText(/شهادة سارية|Valid certificate/);
-  await expect(page.locator("main, body")).toContainText(/لمى الحربي|Lama Al-Harbi/);
+  await expect(page.locator("main")).toContainText(/لمى الحربي|Lama Al-Harbi/);
   await expect(page.locator("body")).not.toContainText(/الدرجة النهائية|Total/);
 
   const altered = (cert.code[0] === "B" ? "C" : "B") + cert.code.slice(1);

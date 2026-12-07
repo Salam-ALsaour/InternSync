@@ -3,9 +3,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { api, type S, unwrap } from "../../api/client";
-import { Button, Card, Dialog, Empty, ErrorBox, Loading, PageHeader, Select, StatusChip, Table, Tabs, Td, TextArea } from "../../components/ui";
+import { OrgName, Person } from "../../components/media";
+import { Button, ButtonLink, Card, Dialog, Empty, ErrorBox, Loading, PageHeader, Select, StatusChip, Table, Tabs, Td, TextArea } from "../../components/ui";
 import { useMe } from "../../lib/auth";
 import { formatDateTime, nameOf } from "../../lib/format";
 import { useCollegeSupervisors } from "./Supervisors";
@@ -21,8 +21,11 @@ function Candidate({ c, supervisors, onDone }: { c: S<"AcceptedApplicant">; supe
   });
   const active = supervisors.filter((s) => s.is_active && !s.invitation_pending);
   return (
-    <Card title={nameOf(c.student, i18n.language)} actions={<span className="text-sm text-ink-muted">{c.student_number}</span>}>
-      <p className="mb-3 text-sm">{c.company_name} — {c.vacancy_title} · {t("placements.accepted_at")} <span dir="ltr">{formatDateTime(c.decided_at)}</span></p>
+    <Card title={<Person name={nameOf(c.student, i18n.language)} src={c.student_photo_url} size="md" detail={<span dir="ltr">{c.student_number}</span>} />}>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-ctl bg-ground p-3">
+        <OrgName name={c.company_name} src={c.company_logo_url} detail={c.vacancy_title} />
+        <p className="text-xs text-ink-muted">{t("placements.accepted_at")} <span dir="ltr">{formatDateTime(c.decided_at)}</span></p>
+      </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <Select label={t("field.academic_supervisor")} value={academic} onChange={(e) => setAcademic(e.target.value)} placeholder={t("common.choose")}
           options={active.map((s) => ({ value: s.id, label: `${nameOf(s, i18n.language)} (${t("placements.load", { n: s.active_students })})` }))} />
@@ -30,7 +33,7 @@ function Candidate({ c, supervisors, onDone }: { c: S<"AcceptedApplicant">; supe
           options={c.company_supervisors.map((s) => ({ value: s.id, label: nameOf(s, i18n.language) }))} hint={t("placements.owner_default")} />
       </div>
       <ErrorBox error={confirm.error} />
-      <Button className="mt-4" busy={confirm.isPending} disabled={!academic} onClick={() => confirm.mutate()}>{t("placements.confirm")}</Button>
+      <Button className="mt-4" icon="clipboardCheck" busy={confirm.isPending} disabled={!academic} onClick={() => confirm.mutate()}>{t("placements.confirm")}</Button>
     </Card>
   );
 }
@@ -60,21 +63,21 @@ function Confirmed({ supervisors }: { supervisors: S<"MemberOut">[] }) {
   return (
     <>
       <ErrorBox error={list.error} />
-      {rows.length === 0 ? <Empty /> : (
+      {rows.length === 0 ? <Empty icon="clipboardCheck" /> : (
         <Table head={[t("field.student"), t("field.company"), t("field.academic_supervisor"), t("report.accepted"), t("report.status"), ""]}>
           {rows.map((p) => (
             <tr key={p.id}>
-              <Td className="font-semibold">{nameOf(p.student, i18n.language)}</Td>
-              <Td>{p.company_name}<p className="text-xs text-ink-muted">{p.vacancy_title} · {nameOf(p.company_supervisor, i18n.language)}</p></Td>
+              <Td><Person name={nameOf(p.student, i18n.language)} src={p.student_photo_url} detail={<span dir="ltr">{p.student_email}</span>} /></Td>
+              <Td><OrgName name={p.company_name} src={p.company_logo_url} detail={`${p.vacancy_title} · ${nameOf(p.company_supervisor, i18n.language)}`} /></Td>
               <Td>{nameOf(p.academic_supervisor, i18n.language)}</Td>
               <Td><span dir="ltr">{p.reports.accepted} / {p.reports.total}</span></Td>
               <Td><StatusChip status={p.status} /></Td>
               <Td>
                 <div className="flex flex-col items-start gap-1">
-                  <Link to={`/placements/${p.id}`}>{t("report.open_reports")}</Link>
+                  <ButtonLink to={`/placements/${p.id}`} tone="secondary" size="sm" icon="clipboardList">{t("report.open_reports")}</ButtonLink>
                   {p.status === "active" && <>
-                    <Button tone="ghost" className="min-h-0 px-0" onClick={() => { setDialog({ p, kind: "change" }); setSupervisor(""); setReason(""); }}>{t("placements.change_supervisor")}</Button>
-                    <Button tone="ghost" className="min-h-0 px-0" onClick={() => { setDialog({ p, kind: "cancel" }); setReason(""); }}>{t("placements.cancel")}</Button>
+                    <Button tone="ghost" size="sm" icon="userCheck" onClick={() => { setDialog({ p, kind: "change" }); setSupervisor(""); setReason(""); }}>{t("placements.change_supervisor")}</Button>
+                    <Button tone="ghost" size="sm" icon="x" className="!text-[#A61B1B]" onClick={() => { setDialog({ p, kind: "cancel" }); setReason(""); }}>{t("placements.cancel")}</Button>
                   </>}
                 </div>
               </Td>
@@ -116,16 +119,18 @@ export default function Placements() {
   };
   return (
     <>
-      <PageHeader title={t("menu.placements")} />
-      <Tabs value={tab} onChange={setTab} items={[{ value: "waiting", label: t("placements.waiting", { n: candidates.data?.length ?? 0 }) },
-        { value: "confirmed", label: t("placements.confirmed") }]} />
+      <PageHeader icon="clipboardCheck" title={t("menu.placements")} subtitle={t("menu_hint.placements")} />
+      <Tabs value={tab} onChange={setTab} items={[{ value: "waiting", label: t("placements.waiting", { n: candidates.data?.length ?? 0 }), icon: "clock" },
+        { value: "confirmed", label: t("placements.confirmed"), icon: "checkCircle" }]} />
       {tab === "waiting" ? (
         candidates.isLoading ? <Loading /> : (
-          <div className="flex flex-col gap-4">
+          <>
             <ErrorBox error={candidates.error} />
-            {(candidates.data ?? []).map((c) => <Candidate key={c.application_id} c={c} supervisors={supervisors.data ?? []} onDone={refresh} />)}
-            {candidates.data?.length === 0 && <Empty>{t("placements.none_waiting")}</Empty>}
-          </div>
+            <div className="grid gap-4 2xl:grid-cols-2">
+              {(candidates.data ?? []).map((c) => <Candidate key={c.application_id} c={c} supervisors={supervisors.data ?? []} onDone={refresh} />)}
+            </div>
+            {candidates.data?.length === 0 && <Empty icon="checkCircle">{t("placements.none_waiting")}</Empty>}
+          </>
         )
       ) : <Card><Confirmed supervisors={supervisors.data ?? []} /></Card>}
     </>

@@ -1,10 +1,12 @@
-/** Browse, filter, and apply (wireframe `ST_Vacancies`, browse tab; FR-VAC-03, FR-VAC-04). Ranking and the
- *  fit explanation come in Increment 2. */
+/** Browse, filter, and apply (wireframe `ST_Vacancies`, browse tab; FR-VAC-03, FR-VAC-04), with the company's logo
+ *  and description on every vacancy (CR-15). The Recommended tab ranks them by fit. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, type S, unwrap } from "../../api/client";
-import { Button, Card, Chip, ErrorBox, Input, Loading, Notice, PageHeader, Select, Tabs } from "../../components/ui";
+import { Icon } from "../../components/icons";
+import { OrgLogo, OrgName } from "../../components/media";
+import { Button, Card, Chip, DefList, Empty, ErrorBox, Input, Loading, Notice, PageHeader, Select, Tabs } from "../../components/ui";
 import { useAuth } from "../../lib/auth";
 import { formatDate, formatDateTime, nameOf } from "../../lib/format";
 import { useMajors } from "../public/Register";
@@ -14,15 +16,43 @@ type Vacancy = S<"VacancyOut">;
 
 export function VacancyDetails({ v }: { v: Vacancy }) {
   const { t, i18n } = useTranslation();
+  const chips = (xs: { id?: string | null; name_en: string; name_ar: string }[], tone: "info" | "neutral") =>
+    xs.length === 0 ? <span className="text-sm text-ink-muted">—</span>
+      : <div className="flex flex-wrap gap-1.5">{xs.map((x) => <Chip key={x.id ?? x.name_en} tone={tone}>{nameOf(x, i18n.language)}</Chip>)}</div>;
   const names = (xs: { name_en: string; name_ar: string }[]) => xs.map((x) => nameOf(x, i18n.language)).join(i18n.language === "ar" ? "، " : ", ") || "—";
   return (
-    <div className="mt-3 flex flex-col gap-2 text-sm">
-      <p className="whitespace-pre-wrap">{v.description}</p>
-      <p><b>{t("vacancy.required_skills")}:</b> {names(v.required_skills)}</p>
-      <p><b>{t("vacancy.preferred_skills")}:</b> {names(v.preferred_skills)}</p>
-      <p><b>{t("vacancy.majors")}:</b> {names(v.majors)}</p>
-      {v.target_universities.length > 0 && <p><b>{t("vacancy.universities")}:</b> {names(v.target_universities)}</p>}
-      <p><b>{t("vacancy.period")}:</b> {formatDate(v.training_start)} – {formatDate(v.training_end)}</p>
+    <div className="mt-5 grid gap-5 border-t border-line pt-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="flex flex-col gap-4 text-sm">
+        <div>
+          <h4 className="mb-1.5 font-bold text-ink">{t("vacancy.description")}</h4>
+          <p className="whitespace-pre-wrap leading-relaxed text-ink">{v.description}</p>
+        </div>
+        <div>
+          <h4 className="mb-1.5 font-bold text-ink">{t("vacancy.required_skills")}</h4>
+          {chips(v.required_skills, "info")}
+        </div>
+        <div>
+          <h4 className="mb-1.5 font-bold text-ink">{t("vacancy.preferred_skills")}</h4>
+          {chips(v.preferred_skills, "neutral")}
+        </div>
+        <DefList items={[
+          [t("vacancy.majors"), names(v.majors)],
+          [t("vacancy.period"), <span dir="ltr">{formatDate(v.training_start)} – {formatDate(v.training_end)}</span>],
+          ...(v.target_universities.length > 0 ? [[t("vacancy.universities"), names(v.target_universities)] as [string, string]] : []),
+        ]} />
+      </div>
+      <aside className="h-fit rounded-card border border-line bg-ground/60 p-4">
+        <p className="mb-3 text-xs font-bold uppercase tracking-wide text-ink-muted">{t("vacancy.about_company")}</p>
+        <OrgName name={v.company_name} src={v.company_logo_url} size="md"
+          detail={v.company_industry ? t(`industry.${v.company_industry}`) : v.city} />
+        {v.company_about && <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink">{v.company_about}</p>}
+        {v.company_website && (
+          <a href={v.company_website} target="_blank" rel="noopener noreferrer" dir="ltr"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold">
+            <Icon name="external" className="h-4 w-4" />{v.company_website.replace(/^https?:\/\//, "")}
+          </a>
+        )}
+      </aside>
     </div>
   );
 }
@@ -40,35 +70,43 @@ function VacancyCard({ v }: { v: Vacancy }) {
     },
   });
   const verified = me?.verification_status === "verified";
+  const left = v.seats - v.seats_taken;
   return (
-    <Card>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-bold">{v.title}</h2>
-          <p className="text-sm text-ink-muted">{v.company_name} · {v.city}</p>
+    <article className={`rounded-card border bg-white p-5 shadow-card transition-shadow hover:shadow-lift sm:p-6 ${open ? "border-primary-200 xl:col-span-2" : "border-line"}`}>
+      <div className="flex flex-wrap items-start gap-4">
+        <OrgLogo name={v.company_name} src={v.company_logo_url} size="lg" />
+        <div className="min-w-0 grow basis-56">{/* on a phone the chips wrap below instead of squeezing the title */}
+          <h2 className="text-lg font-bold leading-snug text-ink">{v.title}</h2>
+          <p className="mt-0.5 text-sm font-medium text-ink">{v.company_name}</p>
+          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
+            <span className="inline-flex items-center gap-1"><Icon name="mapPin" className="h-4 w-4" />{v.city}</span>
+            {v.company_industry && <span className="inline-flex items-center gap-1"><Icon name="layers" className="h-4 w-4" />{t(`industry.${v.company_industry}`)}</span>}
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Chip tone="info">{t(`training.${v.training_type}`)}</Chip>
-          {v.already_applied ? <Chip tone="success">{t("vacancy.applied")}</Chip>
+          <Chip tone="accent">{t(`training.${v.training_type}`)}</Chip>
+          {v.already_applied ? <Chip tone="success" icon="check">{t("vacancy.applied")}</Chip>
             : v.eligible ? <Chip tone="success">{t("vacancy.eligible")}</Chip>
               : <Chip tone="warning">{t(`ineligible.${v.ineligible_reason ?? "not_enrolled"}`)}</Chip>}
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-muted">
-        <span>{t("vacancy.deadline")}: <span dir="ltr">{formatDateTime(v.application_deadline)}</span></span>
-        <span>{t("vacancy.seats")}: <span dir="ltr">{v.seats - v.seats_taken} / {v.seats}</span></span>
-        {v.min_gpa && <span>{t("vacancy.min_gpa")}: {v.min_gpa}</span>}
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
+        <span className="inline-flex items-center gap-1.5"><Icon name="calendar" className="h-4 w-4" />{t("vacancy.deadline")}: <span dir="ltr" className="font-medium text-ink">{formatDateTime(v.application_deadline)}</span></span>
+        <span className="inline-flex items-center gap-1.5"><Icon name="users" className="h-4 w-4" />{t("vacancy.seats")}: <span dir="ltr" className="font-medium text-ink">{left} / {v.seats}</span></span>
+        {v.min_gpa && <span className="inline-flex items-center gap-1.5"><Icon name="target" className="h-4 w-4" />{t("vacancy.min_gpa")}: <span className="font-medium text-ink">{v.min_gpa}</span></span>}
       </div>
       {open && <VacancyDetails v={v} />}
       <ErrorBox error={apply.error} />
       {apply.isSuccess && <div className="mt-3"><Notice tone="success">{t("vacancy.applied_note")}</Notice></div>}
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Button tone="secondary" onClick={() => setOpen(!open)}>{open ? t("common.less") : t("common.details")}</Button>
+      <div className="mt-5 flex flex-wrap gap-2">
         {verified && !v.already_applied && (
-          <Button busy={apply.isPending} disabled={!v.eligible} onClick={() => apply.mutate()}>{t("vacancy.apply")}</Button>
+          <Button icon="send" busy={apply.isPending} disabled={!v.eligible} onClick={() => apply.mutate()}>{t("vacancy.apply")}</Button>
         )}
+        <Button tone="secondary" offlineOk icon={open ? "chevronDown" : "eye"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? t("common.less") : t("common.details")}
+        </Button>
       </div>
-    </Card>
+    </article>
   );
 }
 
@@ -91,7 +129,8 @@ function Browse() {
   return (
     <>
       {me?.verification_status !== "verified" && <div className="mb-4"><Notice tone="warning">{t("vacancy.pending_note")}</Notice></div>}
-      <Card className="mb-4">
+      <Card className="mb-5" bodyClassName="flex flex-col gap-3">
+        <p className="flex items-center gap-2 text-sm font-bold text-ink"><Icon name="filter" className="h-4 w-4" />{t("vacancy.filters")}</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Input label={t("vacancy.search")} value={filters.q} onChange={set("q")} />
           <Input label={t("field.city")} value={filters.city} onChange={set("city")} />
@@ -103,14 +142,15 @@ function Browse() {
       </Card>
       {list.isLoading && <Loading />}
       <ErrorBox error={list.error} />
-      <div className="flex flex-col gap-4">
+      {list.data && list.data.total > 0 && <p className="mb-3 text-sm text-ink-muted">{t("vacancy.found", { n: list.data.total })}</p>}
+      <div className="grid gap-4 xl:grid-cols-2">
         {(list.data?.items ?? []).map((v) => <VacancyCard key={v.id} v={v} />)}
-        {list.data?.items.length === 0 && <Notice>{t("common.no_results")}</Notice>}
       </div>
+      {list.data?.items.length === 0 && <Empty icon="search">{t("common.no_results")}</Empty>}
       {pages > 1 && (
-        <div className="mt-4 flex items-center gap-3">
+        <div className="mt-6 flex items-center justify-center gap-3">
           <Button tone="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>{t("common.previous")}</Button>
-          <span className="text-sm" dir="ltr">{page} / {pages}</span>
+          <span className="text-sm font-semibold" dir="ltr">{page} / {pages}</span>
           <Button tone="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>{t("common.next")}</Button>
         </div>
       )}
@@ -125,9 +165,9 @@ export default function Vacancies() {
   const [tab, setTab] = useState<"recommended" | "browse">(verified ? "recommended" : "browse");
   return (
     <>
-      <PageHeader title={t("vacancy.browse_title")} subtitle={t("vacancy.browse_subtitle")} />
-      {verified && <Tabs value={tab} onChange={setTab} items={[{ value: "recommended", label: t("match.tab") },
-        { value: "browse", label: t("match.tab_browse") }]} />}
+      <PageHeader icon="briefcase" title={t("vacancy.browse_title")} subtitle={t("vacancy.browse_subtitle")} />
+      {verified && <Tabs value={tab} onChange={setTab} items={[{ value: "recommended", label: t("match.tab"), icon: "sparkles" },
+        { value: "browse", label: t("match.tab_browse"), icon: "search" }]} />}
       {tab === "recommended" && verified ? <Recommended /> : <Browse />}
     </>
   );

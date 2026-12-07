@@ -2320,6 +2320,130 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/media/{file_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Media */
+        get: operations["media_api_v1_media__file_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put My Photo */
+        put: operations["put_my_photo_api_v1_me_photo_put"];
+        post?: never;
+        /** Delete My Photo */
+        delete: operations["delete_my_photo_api_v1_me_photo_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/{company_id}/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Company Logo */
+        put: operations["put_company_logo_api_v1_companies__company_id__logo_put"];
+        post?: never;
+        /** Delete Company Logo */
+        delete: operations["delete_company_logo_api_v1_companies__company_id__logo_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/companies/{company_id}/cover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Company Cover */
+        put: operations["put_company_cover_api_v1_companies__company_id__cover_put"];
+        post?: never;
+        /** Delete Company Cover */
+        delete: operations["delete_company_cover_api_v1_companies__company_id__cover_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/universities/{university_id}/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put University Logo */
+        put: operations["put_university_logo_api_v1_universities__university_id__logo_put"];
+        post?: never;
+        /** Delete University Logo */
+        delete: operations["delete_university_logo_api_v1_universities__university_id__logo_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/universities/{university_id}/cover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put University Cover */
+        put: operations["put_university_cover_api_v1_universities__university_id__cover_put"];
+        post?: never;
+        /** Delete University Cover */
+        delete: operations["delete_university_cover_api_v1_universities__university_id__cover_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/showcase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Showcase */
+        get: operations["showcase_api_v1_public_showcase_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2357,6 +2481,10 @@ export interface components {
             cycle_id: string | null;
             /** Cycle Name */
             cycle_name: string | null;
+            /** Student Photo Url */
+            student_photo_url?: string | null;
+            /** Company Logo Url */
+            company_logo_url?: string | null;
         };
         /** Anonymization */
         Anonymization: {
@@ -2421,6 +2549,14 @@ export interface components {
             student_name_ar: string;
             /** Placement Id */
             placement_id?: string | null;
+            /** Company Logo Url */
+            company_logo_url?: string | null;
+            /** Student Photo Url */
+            student_photo_url?: string | null;
+            /** Vacancy City */
+            vacancy_city?: string | null;
+            /** Training Type */
+            training_type?: string | null;
         };
         /** ApproveIn */
         ApproveIn: {
@@ -2564,6 +2700,31 @@ export interface components {
             name_ar: string;
             /** Student Number */
             student_number: string | null;
+        };
+        /** Body_put_company_cover_api_v1_companies__company_id__cover_put */
+        Body_put_company_cover_api_v1_companies__company_id__cover_put: {
+            /** File */
+            file: string;
+        };
+        /** Body_put_company_logo_api_v1_companies__company_id__logo_put */
+        Body_put_company_logo_api_v1_companies__company_id__logo_put: {
+            /** File */
+            file: string;
+        };
+        /** Body_put_my_photo_api_v1_me_photo_put */
+        Body_put_my_photo_api_v1_me_photo_put: {
+            /** File */
+            file: string;
+        };
+        /** Body_put_university_cover_api_v1_universities__university_id__cover_put */
+        Body_put_university_cover_api_v1_universities__university_id__cover_put: {
+            /** File */
+            file: string;
+        };
+        /** Body_put_university_logo_api_v1_universities__university_id__logo_put */
+        Body_put_university_logo_api_v1_universities__university_id__logo_put: {
+            /** File */
+            file: string;
         };
         /** Body_register_api_v1_auth_register_post */
         Body_register_api_v1_auth_register_post: {
@@ -2931,6 +3092,14 @@ export interface components {
             admin: components["schemas"]["PersonOut"] | null;
             /** Supervisors */
             supervisors: number;
+            /** Industry */
+            industry?: string | null;
+            /** About */
+            about?: string | null;
+            /** Logo Url */
+            logo_url?: string | null;
+            /** Cover Url */
+            cover_url?: string | null;
         };
         /** CompanyOutcome */
         CompanyOutcome: {
@@ -2958,6 +3127,10 @@ export interface components {
             city?: string | null;
             /** Website */
             website?: string | null;
+            /** Industry */
+            industry?: ("technology" | "data_ai" | "cybersecurity" | "telecom" | "energy" | "manufacturing" | "logistics" | "healthcare" | "finance" | "consulting" | "retail" | "government" | "education" | "construction") | null;
+            /** About */
+            about?: string | null;
         };
         /** CompanyRatingFigures */
         CompanyRatingFigures: {
@@ -3453,6 +3626,8 @@ export interface components {
              * Format: date-time
              */
             enrolled_at: string;
+            /** Photo Url */
+            photo_url?: string | null;
         };
         /** Escalation */
         Escalation: {
@@ -3875,6 +4050,8 @@ export interface components {
              */
             idle_timeout_minutes: number;
             organization: components["schemas"]["OrganizationOut"];
+            /** Photo Url */
+            photo_url?: string | null;
         };
         /** MePatch */
         MePatch: {
@@ -3905,6 +4082,8 @@ export interface components {
             invitation_pending: boolean;
             /** Active Students */
             active_students: number;
+            /** Photo Url */
+            photo_url?: string | null;
         };
         /** MyRequestOut */
         MyRequestOut: {
@@ -3996,6 +4175,10 @@ export interface components {
             company?: string | null;
             /** Company Status */
             company_status?: string | null;
+            /** Logo Url */
+            logo_url?: string | null;
+            /** Cover Url */
+            cover_url?: string | null;
         };
         /** OutcomeFigures */
         OutcomeFigures: {
@@ -4144,6 +4327,8 @@ export interface components {
             name_ar: string;
             /** Email */
             email: string;
+            /** Photo Url */
+            photo_url?: string | null;
         };
         /** PlacementCertificate */
         PlacementCertificate: {
@@ -4208,6 +4393,10 @@ export interface components {
             attendance_percent?: number | null;
             /** Grade Status */
             grade_status?: string | null;
+            /** Student Photo Url */
+            student_photo_url?: string | null;
+            /** Company Logo Url */
+            company_logo_url?: string | null;
         };
         /** Plan */
         Plan: {
@@ -4263,6 +4452,10 @@ export interface components {
             name_ar: string;
             /** Email */
             email: string;
+            /** Photo Url */
+            photo_url?: string | null;
+            /** University Logo Url */
+            university_logo_url?: string | null;
             /** Verification Status */
             verification_status: string;
             /** University En */
@@ -4511,6 +4704,79 @@ export interface components {
         ScoresIn: {
             /** Component Scores */
             component_scores: components["schemas"]["ScoreIn"][];
+        };
+        /** Showcase */
+        Showcase: {
+            totals: components["schemas"]["Totals"];
+            /** Vacancies */
+            vacancies: components["schemas"]["ShowcaseVacancy"][];
+            /** Companies */
+            companies: components["schemas"]["ShowcaseCompany"][];
+            /** Universities */
+            universities: components["schemas"]["ShowcaseUniversity"][];
+        };
+        /** ShowcaseCompany */
+        ShowcaseCompany: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** City */
+            city: string;
+            /** Industry */
+            industry: string | null;
+            /** Logo Url */
+            logo_url: string | null;
+            /** Cover Url */
+            cover_url: string | null;
+            /** Open Vacancies */
+            open_vacancies: number;
+        };
+        /** ShowcaseUniversity */
+        ShowcaseUniversity: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name En */
+            name_en: string;
+            /** Name Ar */
+            name_ar: string;
+            /** Logo Url */
+            logo_url: string | null;
+            /** Cover Url */
+            cover_url: string | null;
+        };
+        /** ShowcaseVacancy */
+        ShowcaseVacancy: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            /** Company Name */
+            company_name: string;
+            /** Company Logo Url */
+            company_logo_url: string | null;
+            /** Company Industry */
+            company_industry: string | null;
+            /** City */
+            city: string;
+            /** Training Type */
+            training_type: string;
+            /**
+             * Application Deadline
+             * Format: date-time
+             */
+            application_deadline: string;
+            /** Seats */
+            seats: number;
         };
         /** SimilarityCheckItem */
         SimilarityCheckItem: {
@@ -4829,6 +5095,17 @@ export interface components {
             /** Password */
             password: string;
         };
+        /** Totals */
+        Totals: {
+            /** Universities */
+            universities: number;
+            /** Companies */
+            companies: number;
+            /** Open Vacancies */
+            open_vacancies: number;
+            /** Students */
+            students: number;
+        };
         /** TransferIn */
         TransferIn: {
             /**
@@ -4878,6 +5155,10 @@ export interface components {
             is_active: boolean;
             /** Colleges */
             colleges: components["schemas"]["CollegeOut"][];
+            /** Logo Url */
+            logo_url?: string | null;
+            /** Cover Url */
+            cover_url?: string | null;
         };
         /** UniversityPatch */
         UniversityPatch: {
@@ -4943,6 +5224,8 @@ export interface components {
             created_at: string;
             /** Last Login At */
             last_login_at: string | null;
+            /** Photo Url */
+            photo_url?: string | null;
         };
         /** VacancyBrief */
         VacancyBrief: {
@@ -4966,6 +5249,10 @@ export interface components {
             application_deadline: string;
             /** Seats */
             seats: number;
+            /** Company Logo Url */
+            company_logo_url?: string | null;
+            /** Company Industry */
+            company_industry?: string | null;
         };
         /** VacancyIn */
         VacancyIn: {
@@ -5027,6 +5314,16 @@ export interface components {
             company_id: string;
             /** Company Name */
             company_name: string;
+            /** Company Logo Url */
+            company_logo_url?: string | null;
+            /** Company Cover Url */
+            company_cover_url?: string | null;
+            /** Company Industry */
+            company_industry?: string | null;
+            /** Company About */
+            company_about?: string | null;
+            /** Company Website */
+            company_website?: string | null;
             company_supervisor: components["schemas"]["Ref"];
             /** Title */
             title: string;
@@ -5250,6 +5547,8 @@ export interface components {
             name_ar: string;
             /** Email */
             email: string;
+            /** Photo Url */
+            photo_url?: string | null;
             /** Email Confirmed */
             email_confirmed: boolean;
             /** Email Matches University Domain */
@@ -5327,6 +5626,14 @@ export interface components {
             student_name_ar: string;
             /** Placement Id */
             placement_id?: string | null;
+            /** Company Logo Url */
+            company_logo_url?: string | null;
+            /** Student Photo Url */
+            student_photo_url?: string | null;
+            /** Vacancy City */
+            vacancy_city?: string | null;
+            /** Training Type */
+            training_type?: string | null;
             /** University En */
             university_en: string;
             /** University Ar */
@@ -5349,6 +5656,8 @@ export interface components {
             fit_score?: string | null;
             /** Match Mode */
             match_mode?: string | null;
+            /** University Logo Url */
+            university_logo_url?: string | null;
         };
         /** SlotSummary */
         app__vacancies__schemas__SlotSummary: {
@@ -10405,6 +10714,374 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    media_api_v1_media__file_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                file_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_my_photo_api_v1_me_photo_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_put_my_photo_api_v1_me_photo_put"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_my_photo_api_v1_me_photo_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
+                };
+            };
+        };
+    };
+    put_company_logo_api_v1_companies__company_id__logo_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_put_company_logo_api_v1_companies__company_id__logo_put"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_company_logo_api_v1_companies__company_id__logo_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_company_cover_api_v1_companies__company_id__cover_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_put_company_cover_api_v1_companies__company_id__cover_put"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_company_cover_api_v1_companies__company_id__cover_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_university_logo_api_v1_universities__university_id__logo_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                university_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_put_university_logo_api_v1_universities__university_id__logo_put"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UniversityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_university_logo_api_v1_universities__university_id__logo_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                university_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UniversityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_university_cover_api_v1_universities__university_id__cover_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                university_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_put_university_cover_api_v1_universities__university_id__cover_put"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UniversityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_university_cover_api_v1_universities__university_id__cover_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                university_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UniversityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    showcase_api_v1_public_showcase_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Showcase"];
                 };
             };
         };

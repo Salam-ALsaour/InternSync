@@ -1,7 +1,9 @@
 """Seed data (Increment 1 design, Section 9).
 
-    python -m app.seed           reference data: majors, skills with resources, universities and colleges
-    python -m app.seed --demo    reference data plus demo accounts and a running cycle (local use only)
+    python -m app.seed             reference data: majors, skills with resources, universities and colleges
+    python -m app.seed --showcase  reference data plus the showcase companies, vacancies, and pictures (CR-15;
+                                   allowed in production, see app/seed_showcase.py)
+    python -m app.seed --demo      reference data plus demo accounts, a running cycle, and the showcase (local use only)
 
 Rows are matched by their English name (or email) and left alone when they already exist, so the command
 can run again safely. Demo accounts share DEMO_PASSWORD and are refused when ENV is production."""
@@ -54,6 +56,7 @@ from app.models import (
     Vacancy,
 )
 from app.privacy.service import add_months
+from app.seed_showcase import seed_showcase
 from app.similarity import service as similarity
 from app.vacancies import service as vacancies
 
@@ -425,6 +428,7 @@ def seed_demo(db: Session) -> list[tuple[str, str]]:
         _demo_tracking(db, ca, placement)
     _demo_earlier_cycle(db, coord, as1, ca, college, vacancy)
     _demo_summer_cycle(db, coord, as1, ca, college, majors)
+    seed_showcase(db, DEMO_PASSWORD, students=True)  # more companies, five more students, and the pictures (CR-15)
     db.flush()
     return [("Platform Admin", admin.email), ("Coordinator", coord.email), ("Academic supervisor", as1.email),
             ("Company Admin", ca.email), ("Company supervisor", "omar@nakheel.example"),
@@ -436,6 +440,8 @@ def seed_demo(db: Session) -> list[tuple[str, str]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Load InternSync seed data")
     parser.add_argument("--demo", action="store_true", help="also create demo accounts (local use only)")
+    parser.add_argument("--showcase", action="store_true",
+                        help="also add the showcase companies, vacancies, and pictures (allowed in production)")
     args = parser.parse_args(argv)
     if args.demo and get_settings().env == "production":
         print("Demo accounts are not allowed when ENV=production.", file=sys.stderr)
@@ -449,6 +455,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"demo accounts (password {DEMO_PASSWORD}):")
             for role, email in accounts:
                 print(f"  {role:<30} {email}")
+        elif args.showcase:
+            shown = seed_showcase(db)
+            print("showcase:", ", ".join(f"{k} +{v}" for k, v in shown.items()))
         db.commit()
     return 0
 

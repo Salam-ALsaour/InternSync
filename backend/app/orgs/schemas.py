@@ -1,8 +1,12 @@
 import uuid
 from datetime import datetime
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, EmailStr, Field
+
+Industry = Literal["technology", "data_ai", "cybersecurity", "telecom", "energy", "manufacturing", "logistics",
+                   "healthcare", "finance", "consulting", "retail", "government", "education", "construction"]
 
 
 class CollegeOut(BaseModel):
@@ -20,6 +24,8 @@ class UniversityOut(BaseModel):
     gpa_scale: Decimal
     is_active: bool
     colleges: list[CollegeOut]
+    logo_url: str | None = None  # CR-15
+    cover_url: str | None = None
 
 
 class UniversityIn(BaseModel):
@@ -53,6 +59,7 @@ class PersonOut(BaseModel):
     name_en: str
     name_ar: str
     email: str
+    photo_url: str | None = None
 
 
 class CollegeDetail(BaseModel):
@@ -77,6 +84,7 @@ class MemberOut(BaseModel):
     is_company_admin: bool = False
     invitation_pending: bool
     active_students: int
+    photo_url: str | None = None
 
 
 class InviteIn(BaseModel):
@@ -95,11 +103,17 @@ class CompanyOut(BaseModel):
     verified_at: datetime | None
     admin: PersonOut | None
     supervisors: int
+    industry: str | None = None  # CR-15
+    about: str | None = None
+    logo_url: str | None = None
+    cover_url: str | None = None
 
 
 class CompanyPatch(BaseModel):
     city: str | None = Field(None, min_length=2, max_length=100)
     website: str | None = Field(None, max_length=200)
+    industry: Industry | None = None
+    about: str | None = Field(None, max_length=1500)
 
 
 class ReasonIn(BaseModel):
@@ -120,6 +134,7 @@ class ApplicantOut(BaseModel):
     name_en: str
     name_ar: str
     email: str
+    photo_url: str | None = None
     email_confirmed: bool
     email_matches_university_domain: bool | None
 
@@ -172,3 +187,4 @@ class UserOut(BaseModel):
     company_id: uuid.UUID | None
     created_at: datetime
     last_login_at: datetime | None
+    photo_url: str | None = None

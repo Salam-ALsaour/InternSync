@@ -16,7 +16,7 @@ export default function Certificates() {
   const rows = list.data ?? [];
   return (
     <>
-      <PageHeader title={t("menu.certificates")} subtitle={t("certificate.subtitle")} />
+      <PageHeader icon="award" title={t("menu.certificates")} subtitle={t("certificate.subtitle")} />
       <div className="mb-4 max-w-sm">
         <Select label={t("field.cycle")} value={cycleId} placeholder={t("common.all")} onChange={(e) => setCycleId(e.target.value)}
           options={(cycles.data ?? []).map((c) => ({ value: c.id, label: c.name }))} />

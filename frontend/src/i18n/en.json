@@ -120,7 +120,9 @@
     "send": "Send",
     "status": "Status",
     "switch_language": "العربية",
-    "unexpected_error": "Something went wrong. Please try again."
+    "unexpected_error": "Something went wrong. Please try again.",
+    "close": "Close",
+    "skip": "Skip to content"
   },
   "company": {
     "accept": "Accept",
@@ -143,7 +145,10 @@
     "vacancy_audience": "Who can apply",
     "vacancy_basics": "Basic information",
     "vacancy_skills": "Skills",
-    "view_cv": "View CV"
+    "view_cv": "View CV",
+    "stat_open": "Published",
+    "stat_drafts": "Drafts",
+    "stat_applicants": "Applicants"
   },
   "confirm": {
     "done": "Your email is confirmed. You can log in now.",
@@ -152,7 +157,7 @@
   "consent": {
     "accept": "I have read and agree",
     "ai": "Skill suggestions are made on our server and are only advisory; you confirm what is saved.",
-    "collect": "We keep your account data, profile, CV, applications, and training reports.",
+    "collect": "We keep your account data, profile (with your photo, if you add one), CV, applications, and training reports.",
     "intro": "Before you continue, please read how InternSync handles your data.",
     "retention": "Verification documents are deleted 30 days after the decision.",
     "rights": "You may ask your coordinator to correct your data.",
@@ -388,7 +393,10 @@
   "home": {
     "student_pending": "Your documents are under review. Meanwhile you can complete your profile and browse opportunities.",
     "student_rejected": "Your verification request was rejected. Open it to see the reason and resubmit.",
-    "welcome": "Welcome, {{name}}"
+    "welcome": "Welcome, {{name}}",
+    "waiting": "{{n}} items need your attention",
+    "all_clear": "You are all caught up",
+    "shortcuts": "Shortcuts"
   },
   "ineligible": {
     "deadline_passed": "Deadline passed",
@@ -413,7 +421,11 @@
     "forgot": "Forgot your password?",
     "register": "Create an account",
     "submit": "Log in",
-    "title": "Log in"
+    "title": "Log in",
+    "subtitle": "Welcome back. Sign in to continue to your portal.",
+    "show_password": "Show password",
+    "hide_password": "Hide password",
+    "new_here": "New to InternSync?"
   },
   "match": {
     "advisory_text": "This ranking compares your confirmed skills and CV with each vacancy. It is only a suggestion: the decision is yours, and you can apply to any vacancy you are eligible for.",
@@ -459,7 +471,8 @@
     "verification": "My verification",
     "verifications": "Verification requests",
     "feedback": "Evaluate my training",
-    "certificates": "Certificates"
+    "certificates": "Certificates",
+    "company_profile": "Company profile"
   },
   "menu_hint": {
     "applications": "Follow your applications and withdraw one.",
@@ -478,13 +491,14 @@
     "similarity": "Reports flagged by the similarity check, with the matching passages.",
     "students": "Approve students and enrol them in a cycle.",
     "supervisors": "Invite academic supervisors and manage their accounts.",
-    "team": "Company details and supervisors' accounts.",
+    "team": "Supervisors' accounts and invitations.",
     "trainees": "Your trainees: record weekly attendance, evaluate them, and read their reports.",
     "vacancies": "Browse and filter the opportunities open to you and apply.",
     "verification": "The status of your verification request.",
     "verifications": "Approve coordinators and companies.",
     "feedback": "Rate the training company and say whether it offered you a job.",
-    "certificates": "Completion certificates issued to your students, with their QR codes."
+    "certificates": "Completion certificates issued to your students, with their QR codes.",
+    "company_profile": "Logo, cover picture, industry, and the description students see."
   },
   "notifications": {
     "older": "Older notifications are not shown.",
@@ -526,7 +540,9 @@
     "transfer_coordinator": "Transfer coordinator role",
     "transfer_coordinator_note": "Choose an academic supervisor of this college with no active students. The current coordinator becomes an academic supervisor.",
     "universities": "Universities and colleges",
-    "verified_at": "Verified on"
+    "verified_at": "Verified on",
+    "pictures": "Pictures",
+    "pictures_university_note": "Upload the university's official logo and a photo of its campus or main building."
   },
   "placement": {
     "tab_attendance": "Attendance",
@@ -591,7 +607,8 @@
     "text_short_no_text": "No text",
     "text_short_ok": "Read",
     "title": "My profile",
-    "upload_cv": "Upload a CV"
+    "upload_cv": "Upload a CV",
+    "skills_n": "Skills"
   },
   "register": {
     "document_hint": "PDF, PNG, or JPEG, up to 5 MB.",
@@ -669,7 +686,10 @@
     "platform_subtitle": "Coordinators and training companies.",
     "reason": "Reason shown to the applicant",
     "reject": "Reject",
-    "submitted_at": "Submitted"
+    "submitted_at": "Submitted",
+    "kind_student": "Student",
+    "kind_company": "Training company",
+    "kind_coordinator": "Training coordinator"
   },
   "reset": {
     "done": "Your password was changed. Log in with the new one.",
@@ -831,7 +851,10 @@
     "training_end": "Training ends",
     "training_start": "Training starts",
     "training_type": "Training type",
-    "universities": "Target universities"
+    "universities": "Target universities",
+    "about_company": "About the company",
+    "filters": "Filter opportunities",
+    "found": "{{n}} opportunities found"
   },
   "verification": {
     "approved": "Your account is verified.",
@@ -898,7 +921,8 @@
     "company": "Training company",
     "dates": "Training dates",
     "name_removed": "The name was removed after the college's retention period.",
-    "no_grade": "This page confirms completion only. It never shows the grade."
+    "no_grade": "This page confirms completion only. It never shows the grade.",
+    "intro": "Enter the code printed on the certificate. This page shows whether it is valid, never the grade."
   },
   "feedback": {
     "title": "Evaluate your training",
@@ -977,5 +1001,158 @@
       "student_former": "Former student – earlier cycle",
       "student_summer": "Former student – summer 2025"
     }
+  },
+  "site": {
+    "home": "Home",
+    "verify": "Verify a certificate",
+    "sections": "Site sections",
+    "nav_opportunities": "Opportunities",
+    "nav_how": "How it works",
+    "nav_companies": "Companies",
+    "nav_universities": "Universities",
+    "my_portal": "Go to my portal",
+    "sign_in": "Sign in",
+    "join": "Join now",
+    "footer_about": "InternSync brings students, universities, and training companies together: one place for co-op and summer training, from the first application to a certificate anyone can verify.",
+    "footer_platform": "Platform",
+    "footer_accounts": "Accounts",
+    "footer_note": "A Software Engineering course project. All names and data on this site are fictional."
+  },
+  "auth": {
+    "headline": "Your training journey, in one place",
+    "subline": "Find opportunities that fit your skills, follow every application, and finish with a certificate anyone can verify.",
+    "sample_title": "Data Analyst Trainee",
+    "sample_company": "Bayan Analytics · Khobar",
+    "sample_accepted": "Your application was accepted. Your coordinator is confirming the placement.",
+    "partners": "Companies training with us"
+  },
+  "landing": {
+    "eyebrow": "Co-op and summer training, connected",
+    "title_1": "Find the training that",
+    "title_2": "launches your career",
+    "subtitle": "InternSync connects students with verified training companies, ranks opportunities by how well they fit your skills, and follows your training to the certificate: weekly reports, attendance, evaluations, and grades in one place.",
+    "cta_join": "Create a free account",
+    "cta_browse": "Browse opportunities",
+    "trusted": "{{n}} students are training through InternSync",
+    "trusted_generic": "Students, universities, and companies working together",
+    "stat_vacancies": "Open opportunities",
+    "stat_companies": "Training companies",
+    "stat_universities": "Universities",
+    "stat_students": "Students",
+    "feed_title": "Recommended for you",
+    "feed_live": "Live",
+    "badge_accepted": "Application accepted",
+    "badge_accepted_sub": "Placement being confirmed",
+    "badge_match": "AI fit, explained",
+    "logos_title": "Training companies offering opportunities on InternSync",
+    "seats": "{{n}} seats",
+    "apply_by": "Apply by",
+    "sign_in_to_apply": "Sign in to apply",
+    "opps_eyebrow": "Latest opportunities",
+    "opps_title": "Open training opportunities",
+    "opps_subtitle": "Published by verified companies. Sign in to see the opportunities open to your university and how well each one fits you.",
+    "opps_none": "No open opportunities right now. Check back soon.",
+    "opps_all": "See all opportunities",
+    "how_eyebrow": "How it works",
+    "how_title": "From your profile to your certificate",
+    "how_subtitle": "Four steps, with your coordinator and supervisors at every one.",
+    "step_profile": "Build your profile",
+    "step_profile_text": "Upload your CV; InternSync suggests your skills and you confirm them.",
+    "step_match": "Get matched",
+    "step_match_text": "Opportunities are ranked by fit, with the reasons and the skills you still need.",
+    "step_apply": "Apply and get placed",
+    "step_apply_text": "Companies review your application, and your coordinator confirms the placement.",
+    "step_train": "Train and get certified",
+    "step_train_text": "Weekly reports, attendance, and evaluations, then a certificate with a QR code.",
+    "for_eyebrow": "Built for everyone in training",
+    "for_title": "One platform, three sides",
+    "for_students": "For students",
+    "for_students_text": "Find the right training and keep everything about it in one place.",
+    "for_students_p1": "Opportunities ranked by how well they fit you",
+    "for_students_p2": "A development plan for the skills you lack",
+    "for_students_p3": "Weekly reports, even offline",
+    "for_students_p4": "A completion certificate anyone can verify",
+    "for_students_cta": "Register as a student",
+    "for_companies": "For training companies",
+    "for_companies_text": "Reach students of verified universities and manage your trainees.",
+    "for_companies_p1": "Publish opportunities with your logo and story",
+    "for_companies_p2": "Applicants ranked by fit, with their CVs",
+    "for_companies_p3": "Attendance and evaluations in a few clicks",
+    "for_companies_p4": "All your supervisors on one team",
+    "for_companies_cta": "Register your company",
+    "for_universities": "For universities",
+    "for_universities_text": "Run each training cycle from enrolment to grades and certificates.",
+    "for_universities_p1": "Verify students and enrol them in cycles",
+    "for_universities_p2": "Confirm placements and assign supervisors",
+    "for_universities_p3": "Similarity checks on reports",
+    "for_universities_p4": "Grade sheets and certificates with QR codes",
+    "for_universities_cta": "Register as a coordinator",
+    "companies_eyebrow": "Training companies",
+    "companies_title": "Companies training on InternSync",
+    "companies_subtitle": "The platform administration verifies every company before it can publish.",
+    "open_n": "{{n}} open opportunities",
+    "features_eyebrow": "Why InternSync",
+    "features_title": "Everything training needs, in one place",
+    "feature_matching": "Smart matching",
+    "feature_matching_text": "Your confirmed skills and CV are compared with each opportunity. Every score explains itself and stays advisory.",
+    "feature_reports": "Reports and evaluations",
+    "feature_reports_text": "Weekly and final reports with deadlines, revision requests, and comments from both supervisors.",
+    "feature_similarity": "Similarity check",
+    "feature_similarity_text": "Reports that closely match others are flagged with the matching passages, and the supervisor decides.",
+    "feature_certificates": "Verifiable certificates",
+    "feature_certificates_text": "Each certificate has a QR code that anyone can check online without signing in.",
+    "feature_offline": "Works offline",
+    "feature_offline_text": "Install it on your phone: pages you opened stay readable, and drafts are saved when you reconnect.",
+    "feature_bilingual": "Arabic and English",
+    "feature_bilingual_text": "Every page in both languages, right to left or left to right, on any screen.",
+    "unis_eyebrow": "Universities",
+    "unis_title": "Universities on InternSync",
+    "unis_subtitle": "Students sign up with their university email, and their college's coordinator verifies them.",
+    "verify_title": "Have a certificate to check?",
+    "verify_text": "Enter the code printed on the certificate, or scan its QR code, to see whether it is valid.",
+    "verify_cta": "Verify a certificate",
+    "final_title": "Ready to start your training?",
+    "final_text": "Create your account in minutes. Once your coordinator verifies it, the opportunities open to you."
+  },
+  "industry": {
+    "technology": "Technology",
+    "data_ai": "Data and AI",
+    "cybersecurity": "Cybersecurity",
+    "telecom": "Telecommunications",
+    "energy": "Energy",
+    "manufacturing": "Manufacturing",
+    "logistics": "Logistics",
+    "healthcare": "Healthcare",
+    "finance": "Finance",
+    "consulting": "Consulting",
+    "retail": "Retail",
+    "government": "Government",
+    "education": "Education",
+    "construction": "Construction"
+  },
+  "company_profile": {
+    "subtitle": "What students see about your company on every opportunity.",
+    "preview": "Preview",
+    "admin_only": "Only the Company Admin edits the company profile.",
+    "pictures": "Logo and cover picture",
+    "industry": "Industry",
+    "about": "About the company",
+    "about_hint": "{{n}} characters left.",
+    "no_about": "No description yet."
+  },
+  "picture": {
+    "hint": "PNG, JPEG, or WebP up to 5 MB. The picture is resized and its metadata removed.",
+    "logo": "Logo",
+    "logo_hint": "A square picture works best.",
+    "cover": "Cover picture",
+    "cover_hint": "A wide picture, such as your office or building (16:9).",
+    "photo": "Profile photo",
+    "photo_hint": "Shown to your supervisors and to the companies you apply to. PNG, JPEG, or WebP up to 5 MB.",
+    "my_photo": "My photo",
+    "my_photo_hint": "Shown next to your name across InternSync. PNG, JPEG, or WebP up to 5 MB.",
+    "change": "Change",
+    "upload": "Upload",
+    "remove": "Remove",
+    "saved": "The picture was saved."
   }
 }

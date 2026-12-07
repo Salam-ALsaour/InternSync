@@ -11,6 +11,14 @@ from app.core.db import Base
 from app.models._base import created_at, ts, updated_at, uuid_pk
 
 ROLES = ("student", "company_supervisor", "academic_supervisor", "coordinator", "platform_admin")
+# The sectors a company can choose for its profile (CR-15); the app shows each one in Arabic and English.
+INDUSTRIES = ("technology", "data_ai", "cybersecurity", "telecom", "energy", "manufacturing", "logistics",
+              "healthcare", "finance", "consulting", "retail", "government", "education", "construction")
+
+
+def picture():
+    """A picture (CR-15): a file of purpose photo, logo, or cover. `use_alter` because files point back at users."""
+    return mapped_column(UUID(as_uuid=True), ForeignKey("files.id", use_alter=True))
 
 
 class University(Base):
@@ -23,6 +31,8 @@ class University(Base):
     gpa_scale: Mapped[Decimal] = mapped_column(Numeric(3, 2), nullable=False, server_default=text("5.00"),
                                                default=Decimal("5.00"))
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"), default=True)
+    logo_file_id: Mapped[uuid.UUID | None] = picture()
+    cover_file_id: Mapped[uuid.UUID | None] = picture()
     created_at: Mapped[datetime] = created_at()
     __table_args__ = (
         CheckConstraint("gpa_scale IN (4.00, 5.00)", name="gpa_scale"),
@@ -55,9 +65,17 @@ class Company(Base):
     website: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(Text, nullable=False, server_default="pending", default="pending")
     verified_at: Mapped[datetime | None] = ts()
+    industry: Mapped[str | None] = mapped_column(Text)
+    about: Mapped[str | None] = mapped_column(Text)
+    logo_file_id: Mapped[uuid.UUID | None] = picture()
+    cover_file_id: Mapped[uuid.UUID | None] = picture()
     created_at: Mapped[datetime] = created_at()
     updated_at: Mapped[datetime] = updated_at()
-    __table_args__ = (CheckConstraint("status IN ('pending','verified','rejected','suspended')", name="status"),)
+    __table_args__ = (
+        CheckConstraint("status IN ('pending','verified','rejected','suspended')", name="status"),
+        CheckConstraint(f"industry IS NULL OR industry IN {INDUSTRIES}", name="industry"),
+        CheckConstraint("about IS NULL OR length(about) <= 1500", name="about"),
+    )
 
 
 class User(Base):
@@ -81,6 +99,7 @@ class User(Base):
     consent_at: Mapped[datetime | None] = ts()
     last_login_at: Mapped[datetime | None] = ts()
     anonymized_at: Mapped[datetime | None] = ts()  # NFR-PRV-04
+    photo_file_id: Mapped[uuid.UUID | None] = picture()
     created_at: Mapped[datetime] = created_at()
     updated_at: Mapped[datetime] = updated_at()
     __table_args__ = (

@@ -134,3 +134,4 @@ class EnrollmentOut(BaseModel):
     is_active: bool
     placed: bool
     enrolled_at: datetime
+    photo_url: str | None = None  # CR-15

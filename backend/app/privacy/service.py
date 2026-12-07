@@ -156,6 +156,8 @@ def _anonymize_student(db: Session, sid: uuid.UUID, now: datetime) -> None:
     user.name_en, user.name_ar = f"Student {short}", f"طالب {short}"
     user.email, user.password_hash, user.is_active = f"anonymized+{sid.hex}@invalid", None, False
     user.anonymized_at = now
+    _purge(db, user.photo_file_id, now)  # the profile photo (CR-15)
+    user.photo_file_id = None
     for model, column in ((UserSession, UserSession.user_id), (AccountToken, AccountToken.user_id),
                           (PushSubscription, PushSubscription.user_id), (Notification, Notification.user_id),
                           (StudentSkill, StudentSkill.student_id), (MatchScore, MatchScore.student_id)):

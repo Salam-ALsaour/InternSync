@@ -1,10 +1,10 @@
-/** The Company Admin's team: company details, supervisors, invitations, deactivation (wireframe `CS_Team`,
- *  FR-ORG-04, FR-AUT-06). */
+/** The Company Admin's team: supervisors, invitations, deactivation (wireframe `CS_Team`, FR-AUT-06). The company
+ *  details moved to the company profile page (CR-15). */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, unwrap } from "../../api/client";
-import { Button, Card, ErrorBox, Input, Loading, Notice, PageHeader } from "../../components/ui";
+import { Button, ButtonLink, Card, ErrorBox, Input, Loading, Notice, PageHeader } from "../../components/ui";
 import { useMe } from "../../lib/auth";
 import { MemberTable } from "../coordinator/Supervisors";
 
@@ -24,7 +24,7 @@ export function InviteForm({ onInvite, busy, error, done }: { onInvite: (b: { em
       </div>
       <ErrorBox error={error} />
       {done && <Notice tone="success">{t("team.invited")}</Notice>}
-      <div><Button busy={busy} onClick={() => onInvite(v)}>{t("team.send_invitation")}</Button></div>
+      <div><Button icon="send" busy={busy} onClick={() => onInvite(v)}>{t("team.send_invitation")}</Button></div>
     </div>
   );
 }
@@ -37,14 +37,6 @@ export default function CompanyTeam() {
   const path = { params: { path: { company_id: companyId } } };
   const company = useQuery({ queryKey: ["company", companyId], queryFn: () => unwrap(api.GET("/api/v1/companies/{company_id}", path)) });
   const team = useQuery({ queryKey: ["team", companyId], queryFn: () => unwrap(api.GET("/api/v1/companies/{company_id}/supervisors", path)) });
-  const [info, setInfo] = useState({ city: "", website: "" });
-  useEffect(() => {
-    if (company.data) setInfo({ city: company.data.city, website: company.data.website ?? "" });
-  }, [company.data]);
-  const saveInfo = useMutation({
-    mutationFn: () => unwrap(api.PATCH("/api/v1/companies/{company_id}", { ...path, body: { city: info.city, website: info.website || null } })),
-    onSuccess: (c) => queryClient.setQueryData(["company", companyId], c),
-  });
   const invite = useMutation({
     mutationFn: (body: { email: string; name_en: string; name_ar: string }) =>
       unwrap(api.POST("/api/v1/companies/{company_id}/invitations", { ...path, body })),
@@ -54,21 +46,13 @@ export default function CompanyTeam() {
   if (company.isLoading || team.isLoading) return <Loading />;
   return (
     <>
-      <PageHeader title={t("menu.team")} subtitle={company.data?.name} />
-      <div className="flex flex-col gap-4">
-        <Card title={t("team.company")}>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Input label={t("field.commercial_reg_no")} value={company.data?.commercial_reg_no ?? ""} disabled dir="ltr" />
-            <Input label={t("field.city")} value={info.city} onChange={(e) => setInfo({ ...info, city: e.target.value })} />
-            <Input label={t("field.website")} dir="ltr" value={info.website} onChange={(e) => setInfo({ ...info, website: e.target.value })} />
-          </div>
-          <ErrorBox error={saveInfo.error} />
-          <Button className="mt-4" busy={saveInfo.isPending} onClick={() => saveInfo.mutate()}>{t("common.save")}</Button>
-        </Card>
-        <Card title={t("team.members")}>
+      <PageHeader icon="userPlus" title={t("menu.team")} subtitle={company.data?.name}
+        actions={<ButtonLink to="/company/profile" tone="secondary" icon="building">{t("menu.company_profile")}</ButtonLink>} />
+      <div className="flex flex-col gap-6">
+        <Card icon="users" title={t("team.members")}>
           <MemberTable rows={team.data ?? []} queryKey={["team", companyId]} selfId={me.id} />
         </Card>
-        <Card title={t("team.invite")}>
+        <Card icon="mail" title={t("team.invite")}>
           <InviteForm onInvite={(b) => invite.mutate(b)} busy={invite.isPending} error={invite.error} done={invite.isSuccess} />
         </Card>
       </div>

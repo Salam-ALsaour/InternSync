@@ -8,6 +8,7 @@ import {
   Button, Card, Chip, DefList, Dialog, Empty, ErrorBox, Loading, Notice, PageHeader, Select, StatusChip, Table, Tabs, Td,
   TextArea,
 } from "../../components/ui";
+import { Person } from "../../components/media";
 import { formatDateTime, nameOf } from "../../lib/format";
 
 type Request = S<"VerificationRequestOut">;
@@ -48,7 +49,8 @@ export function RequestCard({ r, cycles, queryKey }: { r: Request; cycles?: S<"C
   const a = r.applicant;
   const openCycles = (cycles ?? []).filter((c) => c.status === "open");
   return (
-    <Card title={nameOf(a, i18n.language)} actions={<StatusChip status={r.status} />}>
+    <Card title={<Person name={nameOf(a, i18n.language)} src={a.photo_url} size="md" detail={t(`requests.kind_${r.kind}`)} />}
+      actions={<StatusChip status={r.status} />}>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-2 text-sm">
           <span dir="ltr">{a.email}</span>
@@ -62,7 +64,7 @@ export function RequestCard({ r, cycles, queryKey }: { r: Request; cycles?: S<"C
           <div className="flex flex-wrap gap-2">
             {r.documents.map((d) => d.purged || !d.file_id
               ? <Chip key={d.kind}>{t(`document.${d.kind}`)} ({t("verification.purged")})</Chip>
-              : <Button key={d.kind} tone="secondary" onClick={() => openFile(d.file_id as string).catch(setFileError)}>{t(`document.${d.kind}`)}</Button>)}
+              : <Button key={d.kind} tone="secondary" size="sm" icon="fileText" onClick={() => openFile(d.file_id as string).catch(setFileError)}>{t(`document.${d.kind}`)}</Button>)}
           </div>
           <ErrorBox error={fileError} />
         </div>
@@ -83,9 +85,9 @@ export function RequestCard({ r, cycles, queryKey }: { r: Request; cycles?: S<"C
             )}
             <ErrorBox error={approve.error} />
             <div className="flex flex-wrap gap-2">
-              <Button busy={approve.isPending} disabled={r.kind === "student" && !cycleId} onClick={() => approve.mutate()}>
+              <Button icon="check" busy={approve.isPending} disabled={r.kind === "student" && !cycleId} onClick={() => approve.mutate()}>
                 {t(r.kind === "student" ? "requests.approve_enrol" : "requests.approve")}</Button>
-              <Button tone="danger" onClick={() => setRejecting(true)}>{t("requests.reject")}</Button>
+              <Button tone="danger" icon="x" onClick={() => setRejecting(true)}>{t("requests.reject")}</Button>
             </div>
           </>
         )}
@@ -110,14 +112,14 @@ export function RequestList({ cycles }: { cycles?: S<"CycleOut">[] }) {
     unwrap(api.GET("/api/v1/verification-requests", { params: { query: { status, page_size: 50 } } })) });
   return (
     <>
-      <Tabs value={status} onChange={setStatus} items={[{ value: "pending", label: t("status.pending") },
-        { value: "approved", label: t("status.approved") }, { value: "rejected", label: t("status.rejected") }]} />
+      <Tabs value={status} onChange={setStatus} items={[{ value: "pending", label: t("status.pending"), icon: "clock" },
+        { value: "approved", label: t("status.approved"), icon: "checkCircle" }, { value: "rejected", label: t("status.rejected"), icon: "x" }]} />
       {list.isLoading && <Loading />}
       <ErrorBox error={list.error} />
-      <div className="flex flex-col gap-4">
+      <div className="grid gap-4 2xl:grid-cols-2">
         {(list.data?.items ?? []).map((r) => <RequestCard key={r.id} r={r} cycles={cycles} queryKey={["requests"]} />)}
-        {list.data?.items.length === 0 && <Empty>{t("requests.none")}</Empty>}
       </div>
+      {list.data?.items.length === 0 && <Empty icon="badgeCheck">{t("requests.none")}</Empty>}
     </>
   );
 }
@@ -146,13 +148,13 @@ function Enrolled({ cycles }: { cycles: S<"CycleOut">[] }) {
         <Table head={[t("field.name"), t("field.student_number"), t("field.major"), t("field.gpa"), t("students.placement"), ""]}>
           {(rows.data ?? []).map((s) => (
             <tr key={s.student_id}>
-              <Td className="font-semibold">{nameOf(s, i18n.language)}<p className="text-xs font-normal text-ink-muted" dir="ltr">{s.email}</p></Td>
+              <Td><Person name={nameOf(s, i18n.language)} src={s.photo_url} detail={<span dir="ltr">{s.email}</span>} /></Td>
               <Td>{s.student_number}</Td>
               <Td>{i18n.language === "en" ? s.major_en : s.major_ar}</Td>
               <Td>{s.gpa}</Td>
               <Td>{s.placed ? <StatusChip status="placed" /> : <StatusChip status="pending" label={t("students.not_placed")} />}
                 {!s.is_active && <div className="mt-1"><StatusChip status="inactive" label={t("team.inactive")} /></div>}</Td>
-              <Td><Button tone="ghost" onClick={() => toggle.mutate({ id: s.student_id, active: s.is_active })}>
+              <Td><Button tone="ghost" size="sm" icon={s.is_active ? "lock" : "check"} onClick={() => toggle.mutate({ id: s.student_id, active: s.is_active })}>
                 {t(s.is_active ? "team.deactivate" : "team.reactivate")}</Button></Td>
             </tr>
           ))}
@@ -172,10 +174,11 @@ export default function CoordinatorStudents() {
   const cycles = useCycles();
   return (
     <>
-      <PageHeader title={t("menu.students")} />
-      <Tabs value={tab} onChange={setTab} items={[{ value: "requests", label: t("students.requests") },
-        { value: "enrolled", label: t("students.enrolled") }]} />
-      {cycles.isLoading ? <Loading /> : tab === "requests" ? <RequestList cycles={cycles.data} /> : <Enrolled cycles={cycles.data ?? []} />}
+      <PageHeader icon="cap" title={t("menu.students")} subtitle={t("menu_hint.students")} />
+      <Tabs value={tab} onChange={setTab} items={[{ value: "requests", label: t("students.requests"), icon: "badgeCheck" },
+        { value: "enrolled", label: t("students.enrolled"), icon: "users" }]} />
+      {cycles.isLoading ? <Loading /> : tab === "requests" ? <RequestList cycles={cycles.data} />
+        : <Card><Enrolled cycles={cycles.data ?? []} /></Card>}
     </>
   );
 }

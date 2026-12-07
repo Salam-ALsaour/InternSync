@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, downloadFile, type S, unwrap } from "../../api/client";
+import { Avatar } from "../../components/media";
 import { Button, Card, Chip, DefList, ErrorBox, Loading, PageHeader, StatusChip, Table, Tabs, Td } from "../../components/ui";
 import { useMe } from "../../lib/auth";
 import { formatDate, formatDateTime, nameOf } from "../../lib/format";
@@ -105,6 +106,7 @@ export function PlacementView({ placementId, header = true }: { placementId: str
     <>
       {header && (
         <PageHeader title={nameOf(p.student, i18n.language)} subtitle={`${p.company_name} — ${p.vacancy_title}`}
+          media={<Avatar name={nameOf(p.student, i18n.language)} src={p.student_photo_url} size="lg" />}
           actions={<StatusChip status={p.status} />} />
       )}
       <div className="flex flex-col gap-4">

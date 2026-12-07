@@ -10,7 +10,8 @@ from app.core import clock
 from app.core.db import Base
 from app.models._base import created_at, ts, uuid_pk
 
-FILE_PURPOSES = ("cv", "report_document", "report_attachment", "verification_document", "export", "certificate")
+FILE_PURPOSES = ("cv", "report_document", "report_attachment", "verification_document", "export", "certificate",
+                 "photo", "logo", "cover")  # pictures: CR-15
 
 
 class StoredFile(Base):

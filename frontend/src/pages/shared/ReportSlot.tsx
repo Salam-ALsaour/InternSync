@@ -260,7 +260,7 @@ export default function ReportSlot() {
   const canWrite = s.allowed_actions.includes("submit");
   return (
     <>
-      <PageHeader title={slotTitle(s, t)}
+      <PageHeader icon="fileText" title={slotTitle(s, t)}
         subtitle={<>{nameOf(s.student, i18n.language)} · {t("report.due")}: <span dir="ltr">{formatDateTime(s.due_at)}</span></>}
         actions={<SlotStatus slot={s} />} />
       <Link to={`/placements/${s.placement_id}`} className="mb-4 inline-block text-sm">{t("report.back")}</Link>

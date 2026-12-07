@@ -56,6 +56,9 @@ test("platform admin: organizations, in both languages", async ({ page }) => {
   await page.getByRole("button", { name: /English|العربية/ }).click();
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   await expect(page.locator("main h1")).toBeVisible();
-  await page.getByRole("button", { name: /العربية|English/ }).click();
+  await Promise.all([  // wait until Arabic is saved again, so the next run starts the same way
+    page.waitForResponse((r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH"),
+    page.getByRole("button", { name: /العربية|English/ }).click(),
+  ]);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 });

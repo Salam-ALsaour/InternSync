@@ -1,7 +1,7 @@
 # InternSync – API Specification
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Section 5MA1 · Group 3  
-Task T2 (System design) · Milestone M2 · Version 1.6 · November 14, 2026
+Task T2 (System design) · Milestone M2 · Version 1.7 · December 7, 2026
 
 | **Version** | **Date** | **Description** | **Author** |
 |:--:|:--:|:---|:--:|
@@ -12,10 +12,11 @@ Task T2 (System design) · Milestone M2 · Version 1.6 · November 14, 2026
 | 1.4 | Oct 27, 2026 | CR-09 (Increment 3 implementation): transfer rules and answers; similarity result as built (`status` `none`, `sources` with `author`, `can_decide`); notification items with their text in the caller's language; push answers `204`; history entries; exports in the caller's language and audited; error codes `TRANSFER_TARGET_INVALID` and `SUPERVISOR_HAS_STUDENTS`. Sections 3.2, 3.10, 3.15, 3.17, 3.18, 4.8, and 5 updated. | Salam Alsaour |
 | 1.5 | Oct 28, 2026 | CR-11 (Increment 4 implementation): retention and anonymization endpoints; `GET /placements/{id}/feedback` and `/certificate`; the evaluation of the company, survey, outcomes, and leniency answers as built; the public certificate answer with university, college, and `name_removed`; `idle_timeout_minutes` on `/me`; seven new error codes. Sections 3.1, 3.3, 3.12, 3.14, 3.16, 4.11, and 5 updated. | Salam Alsaour |
 | 1.6 | Nov 14, 2026 | CR-12: Section 1 says that downloads are streamed by the API (as decided in CR-08) and no longer lists the `302` status. | Salam Alsaour |
+| 1.7 | Dec 7, 2026 | CR-15: pictures (Section 3.21) and the public showcase of the landing page (Section 3.22); `PATCH /companies/{id}` also takes the industry and the description; the addresses of pictures in the answers that show a person or an organization; Section 1 says how pictures are served. | Salam Alsaour |
 
 This document is the API contract agreed before implementation (SPMP risk "integration problems"). During development, FastAPI generates the OpenAPI 3.1 document from the code at `/api/v1/openapi.json` (NFR-MNT-02), and the frontend client is generated from it. The generated document must match this specification; any difference is either a bug or a change that is recorded here first.
 
-Related: [System Design Document](InternSync_Design.md) (data model, state machines, security) and [SRS 1.5](../Project_4_SRS/InternSync_SRS.md).
+Related: [System Design Document](InternSync_Design.md) (data model, state machines, security) and [SRS 1.7](../Project_4_SRS/InternSync_SRS.md).
 
 ## Table of Contents
 
@@ -41,7 +42,7 @@ Related: [System Design Document](InternSync_Design.md) (data model, state machi
 | Lists | Paginated with `?page=1&page_size=20` (maximum 100). Response: `{"items": [...], "page": 1, "page_size": 20, "total": 134}`. Sorting with `?sort=field` or `?sort=-field`. |
 | State changes | Each transition of a state machine is its own `POST /<resource>/{id}/<action>` endpoint, so each maps to one row of the transition tables in the design document (Section 5.1). Every successful change writes one audit entry (FR-AUD-01). |
 | Errors | `application/problem+json` (RFC 9457) with a stable `code` (Section 5). |
-| Downloads | Files are never served from a public URL. `GET /files/{id}` checks permission and streams the file itself (NFR-SEC-04, CR-08). Export endpoints return the file directly. |
+| Downloads | Files are never served from a public URL. `GET /files/{id}` checks permission and streams the file itself (NFR-SEC-04, CR-08). Export endpoints return the file directly. Pictures are the one exception (CR-15): a profile photo, logo, or cover is served by `GET /media/{id}` without a token, because an `<img>` element cannot send one. Its address holds a random ID and is given only inside the answers the caller may see; a new picture gets a new address (Section 3.21). |
 
 **Status codes used:** `200` OK, `201` created, `202` accepted, `204` no content, `400` malformed request, `401` not logged in or session ended, `403` role, scope, or consent not allowed, `404` not found, `409` conflict with the current state or a limit, `410` link already used or expired, `413` file too large, `415` file type not allowed, `422` validation failed, `423` account locked, `429` too many requests.
 
@@ -116,8 +117,8 @@ Before the privacy notice is acknowledged, only `GET /me`, `PATCH /me` (so the n
 | GET | `/colleges/{id}/academic-supervisors` | CO, PA | The college's academic supervisors with student counts | FR-ORG-06 |
 | POST | `/colleges/{id}/invitations` | CO | `{email, name_en, name_ar}`: invite an academic supervisor | FR-ORG-06 |
 | GET | `/companies` | PA (all), CS (own) | List companies: `?status&q` | FR-ORG-04 |
-| GET | `/companies/{id}` | PA, CS (own) | Company profile with status | FR-ORG-04 |
-| PATCH | `/companies/{id}` | CA | City and website | FR-ORG-04 |
+| GET | `/companies/{id}` | PA, CS (own) | Company profile with status, industry, description (`about`), and the addresses of the logo and the cover (CR-15) | FR-ORG-04 |
+| PATCH | `/companies/{id}` | CA | City, website, `industry` (one of `technology`, `data_ai`, `cybersecurity`, `telecom`, `energy`, `manufacturing`, `logistics`, `healthcare`, `finance`, `consulting`, `retail`, `government`, `education`, `construction`), and `about` (up to 1,500 characters; an empty text removes it) (CR-15) | FR-ORG-04 |
 | POST | `/companies/{id}/suspend` | PA | `{reason}`: closes its published vacancies | FR-AUT-06 |
 | POST | `/companies/{id}/reactivate` | PA | Reactivate | FR-AUT-06 |
 | POST | `/companies/{id}/admin/transfer` | PA | `{user_id, reason}`: the new Company Admin must be an active supervisor of the company who has set a password (`422 TRANSFER_TARGET_INVALID`). Answers the company's supervisors | FR-ORG-07 |
@@ -347,6 +348,30 @@ Before the privacy notice is acknowledged, only `GET /me`, `PATCH /me` (so the n
 | POST | `/dev/clock/reset` | Public, development only | Back to real time | – |
 
 The `/dev` routes are mounted only when `ENV` is `development` or `test`; the deployed API and the committed OpenAPI document do not contain them.
+
+### 3.21 Pictures
+
+Profile photos, and the logos and covers of companies and universities (CR-15). An upload is `multipart/form-data` with one field, `file`: PNG, JPEG, or WebP of up to 5 MB and 40 million pixels (`415 UNSUPPORTED_FILE_TYPE` for another type, `413 FILE_TOO_LARGE` otherwise). The server decodes it and saves it again as WebP, without its metadata: a photo cropped to 512 × 512, a logo centred on a 512 × 512 tile with its transparency kept, a cover fitted inside 1600 × 900. Setting or removing a picture deletes the one it replaces and writes one audit entry.
+
+| **Method** | **Path** | **Roles** | **Purpose** | **SRS** |
+|:--|:---|:---|:---|:---|
+| GET | `/media/{id}` | Public, by address | The picture, with `X-Content-Type-Options: nosniff`, a sandboxing `Content-Security-Policy`, and `Cache-Control: private` (photos) or `public` (logos and covers) for one year. `404` for any file that is not a picture, so documents are never served here | NFR-SEC-04 |
+| PUT, DELETE | `/me/photo` | Any signed-in user, also before verification | Set or remove one's own photo; answers `/me` | FR-PRF-02 |
+| PUT, DELETE | `/companies/{id}/logo`, `/companies/{id}/cover` | CA (own company), PA | Set or remove the company's logo or cover; answers the company | FR-ORG-04 |
+| PUT, DELETE | `/universities/{id}/logo`, `/universities/{id}/cover` | PA | Set or remove the university's logo or cover; answers the university | FR-ORG-01 |
+
+The answers that show a person or an organization carry the address of its picture, or `null` when there is none:
+
+- `photo_url` in `/me`, in the people and supervisors of Section 3.2, in accounts (`/users`), in the verification requests, in the enrolments of a cycle (Section 3.3), and in the student profile (Section 3.5);
+- `logo_url` and `cover_url` in companies, universities, and the `organization` of `/me`;
+- `company_logo_url`, `company_cover_url`, `company_industry`, `company_about`, and `company_website` in vacancies (Section 3.6), and `company_logo_url` in the ranked vacancies (Section 3.8);
+- `student_photo_url` and `company_logo_url` in applications, applicants, placements, and the accepted applicants of Section 3.7, and `university_logo_url` in applicants and in the student profile.
+
+### 3.22 Public Showcase
+
+| **Method** | **Path** | **Roles** | **Purpose** | **SRS** |
+|:--|:---|:---|:---|:---|
+| GET | `/public/showcase` | Public | What the landing page shows before sign-in (CR-15): `totals` (active universities, verified companies, open vacancies, verified students), up to 12 verified companies with their logo, cover, industry, and number of open vacancies, the active universities with their pictures, and the 9 latest open vacancies (title, company and logo, city, training type, deadline, seats). A vacancy counts as open when it is published, its deadline has not passed, its company is verified, and it has no target universities: a vacancy for chosen universities is seen only by their students, so it is neither listed nor counted. No data about any student or staff member | FR-VAC-02 |
 
 ## 4. Main Payloads
 

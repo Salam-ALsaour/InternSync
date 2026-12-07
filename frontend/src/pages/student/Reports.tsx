@@ -15,7 +15,7 @@ export default function StudentReports() {
   const active = rows.find((p) => p.status === "active") ?? rows[0];
   return (
     <>
-      <PageHeader title={t("report.my_training")} />
+      <PageHeader icon="clipboardList" title={t("report.my_training")} />
       <ErrorBox error={placements.error} />
       {!active ? <Empty>{t("report.no_placement")}</Empty> : <PlacementView placementId={active.id} header={false} />}
     </>

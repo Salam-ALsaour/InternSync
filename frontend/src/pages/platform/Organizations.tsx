@@ -1,8 +1,10 @@
-/** Universities, colleges, and companies (wireframe `PA_Organizations`, FR-ORG-01, FR-ORG-04). */
+/** Universities, colleges, and companies (wireframe `PA_Organizations`, FR-ORG-01, FR-ORG-04), with their logos
+ *  and cover pictures (CR-15): the Platform Admin uploads a university's official logo or a photo of its campus. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, type S, unwrap } from "../../api/client";
+import { Cover, OrgLogo, OrgName, PictureInput } from "../../components/media";
 import { Button, Card, Dialog, Empty, ErrorBox, Input, Loading, Notice, PageHeader, Select, StatusChip, Table, Tabs, Td, TextArea } from "../../components/ui";
 import { formatDate, nameOf } from "../../lib/format";
 
@@ -89,6 +91,38 @@ function TransferDialog({ target, onClose }: { target: { kind: "college" | "comp
   );
 }
 
+type PictureTarget = { kind: "universities" | "companies"; id: string; name: string; logo?: string | null;
+  cover?: string | null };
+
+/** The logo and the cover picture of a university or a company. */
+function PicturesDialog({ target, onClose }: { target: PictureTarget | null; onClose: () => void }) {
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const [current, setCurrent] = useState<PictureTarget | null>(null);
+  const shown = current && target && current.id === target.id ? current : target;
+  const saved = (value: unknown) => {
+    const v = value as { logo_url?: string | null; cover_url?: string | null };
+    if (shown) setCurrent({ ...shown, logo: v.logo_url, cover: v.cover_url });
+    void queryClient.invalidateQueries({ queryKey: ["admin-universities"] });
+    void queryClient.invalidateQueries({ queryKey: ["companies"] });
+    void queryClient.invalidateQueries({ queryKey: ["showcase"] });
+  };
+  return (
+    <Dialog open={!!target} title={shown ? `${t("orgs.pictures")} – ${shown.name}` : ""} onClose={() => { setCurrent(null); onClose(); }}>
+      {shown && (
+        <div className="flex flex-col gap-6">
+          <p className="text-sm text-ink-muted">{t(shown.kind === "universities" ? "orgs.pictures_university_note" : "picture.hint")}</p>
+          <PictureInput label={t("picture.logo")} hint={t("picture.logo_hint")} path={`/api/v1/${shown.kind}/${shown.id}/logo`}
+            current={shown.logo} onSaved={saved}
+            render={<OrgLogo name={shown.name} src={shown.logo} size="xl" icon={shown.kind === "universities" ? "landmark" : "building"} />} />
+          <PictureInput label={t("picture.cover")} hint={t("picture.cover_hint")} path={`/api/v1/${shown.kind}/${shown.id}/cover`}
+            current={shown.cover} onSaved={saved} render={<Cover src={shown.cover} name={shown.name} className="h-20 w-36 rounded-ctl" />} />
+        </div>
+      )}
+    </Dialog>
+  );
+}
+
 function Universities() {
   const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
@@ -96,6 +130,7 @@ function Universities() {
   const [editing, setEditing] = useState<S<"UniversityOut"> | "new" | null>(null);
   const [college, setCollege] = useState<{ uni: string; name_ar: string; name_en: string } | null>(null);
   const [transferring, setTransferring] = useState<{ kind: "college"; id: string; name: string } | null>(null);
+  const [pictures, setPictures] = useState<PictureTarget | null>(null);
   const refresh = () => {
     setEditing(null);
     setCollege(null);
@@ -111,34 +146,49 @@ function Universities() {
   onSuccess: refresh });
   if (list.isLoading) return <Loading />;
   return (
-    <div className="flex flex-col gap-4">
-      <div><Button onClick={() => setEditing("new")}>{t("orgs.new_university")}</Button></div>
+    <div className="flex flex-col gap-6">
+      <div><Button icon="plus" onClick={() => setEditing("new")}>{t("orgs.new_university")}</Button></div>
       <ErrorBox error={list.error ?? toggleUni.error ?? toggleCollege.error} />
       {(list.data ?? []).map((u) => (
-        <Card key={u.id} title={nameOf(u, i18n.language)}
-          actions={<>
-            <StatusChip status={u.is_active ? "active" : "inactive"} label={t(u.is_active ? "team.active" : "team.inactive")} />
-            <Button tone="ghost" onClick={() => setEditing(u)}>{t("common.edit")}</Button>
-            <Button tone="ghost" onClick={() => toggleUni.mutate(u)}>{t(u.is_active ? "team.deactivate" : "team.reactivate")}</Button>
-          </>}>
-          <p className="mb-3 text-sm text-ink-muted"><span dir="ltr">{u.email_domains.join(", ") || "—"}</span> · {t("orgs.gpa_scale")} {u.gpa_scale}</p>
+        <section key={u.id} className="overflow-hidden rounded-card border border-line bg-white shadow-card">
+          <Cover src={u.cover_url} name={u.name_en} className="h-24 sm:h-28" />
+          <div className="relative p-5 sm:p-6">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div className="flex min-w-0 items-end gap-4">
+              <OrgLogo name={nameOf(u, i18n.language)} src={u.logo_url} size="xl" icon="landmark" className="-mt-14 shadow-lift ring-4 ring-white" />
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold text-ink">{nameOf(u, i18n.language)}</h2>
+                <p className="text-sm text-ink-muted"><span dir="ltr">{u.email_domains.join(", ") || "—"}</span> · {t("orgs.gpa_scale")} {u.gpa_scale}</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusChip status={u.is_active ? "active" : "inactive"} label={t(u.is_active ? "team.active" : "team.inactive")} />
+              <Button tone="ghost" size="sm" icon="image" offlineOk onClick={() => setPictures({ kind: "universities", id: u.id, name: nameOf(u, i18n.language), logo: u.logo_url, cover: u.cover_url })}>{t("orgs.pictures")}</Button>
+              <Button tone="ghost" size="sm" icon="pencil" offlineOk onClick={() => setEditing(u)}>{t("common.edit")}</Button>
+              <Button tone="ghost" size="sm" icon={u.is_active ? "lock" : "check"} onClick={() => toggleUni.mutate(u)}>{t(u.is_active ? "team.deactivate" : "team.reactivate")}</Button>
+            </div>
+          </div>
           <Table head={[t("field.college"), t("report.status"), ""]}>
             {u.colleges.map((c) => (
               <tr key={c.id}>
                 <Td>{nameOf(c, i18n.language)}</Td>
                 <Td><StatusChip status={c.is_active ? "active" : "inactive"} label={t(c.is_active ? "team.active" : "team.inactive")} /></Td>
                 <Td>
-                  <Button tone="ghost" onClick={() => toggleCollege.mutate(c)}>{t(c.is_active ? "team.deactivate" : "team.reactivate")}</Button>
-                  <Button tone="ghost" onClick={() => setTransferring({ kind: "college", id: c.id, name: nameOf(c, i18n.language) })}>
-                    {t("orgs.transfer_coordinator")}</Button>
+                  <div className="flex flex-wrap gap-1">
+                    <Button tone="ghost" size="sm" onClick={() => toggleCollege.mutate(c)}>{t(c.is_active ? "team.deactivate" : "team.reactivate")}</Button>
+                    <Button tone="ghost" size="sm" icon="userCheck" onClick={() => setTransferring({ kind: "college", id: c.id, name: nameOf(c, i18n.language) })}>
+                      {t("orgs.transfer_coordinator")}</Button>
+                  </div>
                 </Td>
               </tr>
             ))}
           </Table>
-          <Button tone="secondary" className="mt-3" onClick={() => setCollege({ uni: u.id, name_ar: "", name_en: "" })}>{t("orgs.add_college")}</Button>
-        </Card>
+          <Button tone="secondary" icon="plus" className="mt-4" offlineOk onClick={() => setCollege({ uni: u.id, name_ar: "", name_en: "" })}>{t("orgs.add_college")}</Button>
+          </div>
+        </section>
       ))}
       <TransferDialog target={transferring} onClose={() => setTransferring(null)} />
+      <PicturesDialog target={pictures} onClose={() => setPictures(null)} />
       <Dialog open={!!editing} title={editing === "new" ? t("orgs.new_university") : t("common.edit")} onClose={() => setEditing(null)}>
         {editing && <UniversityForm uni={editing === "new" ? undefined : editing} onDone={refresh} />}
       </Dialog>
@@ -164,6 +214,7 @@ function Companies() {
     unwrap(api.GET("/api/v1/companies", { params: { query: { ...(status ? { status } : {}), page_size: 100 } } })) });
   const [suspending, setSuspending] = useState<S<"CompanyOut"> | null>(null);
   const [transferring, setTransferring] = useState<{ kind: "company"; id: string; name: string } | null>(null);
+  const [pictures, setPictures] = useState<PictureTarget | null>(null);
   const [reason, setReason] = useState("");
   const refresh = () => {
     setSuspending(null);
@@ -180,27 +231,31 @@ function Companies() {
           options={["pending", "verified", "rejected", "suspended"].map((s) => ({ value: s, label: t(`status.${s}`) }))} />
       </div>
       <ErrorBox error={list.error ?? reactivate.error} />
-      {list.isLoading ? <Loading /> : (list.data?.items ?? []).length === 0 ? <Empty /> : (
+      {list.isLoading ? <Loading /> : (list.data?.items ?? []).length === 0 ? <Empty icon="building" /> : (
         <Table head={[t("field.company_name"), t("field.commercial_reg_no"), t("field.city"), t("team.company_admin"), t("orgs.verified_at"), t("report.status"), ""]}>
           {(list.data?.items ?? []).map((c) => (
             <tr key={c.id}>
-              <Td className="font-semibold">{c.name}<p className="text-xs font-normal text-ink-muted">{t("orgs.supervisors_n", { n: c.supervisors })}</p></Td>
+              <Td><OrgName name={c.name} src={c.logo_url} detail={[c.industry ? t(`industry.${c.industry}`) : null, t("orgs.supervisors_n", { n: c.supervisors })].filter(Boolean).join(" · ")} /></Td>
               <Td><span dir="ltr">{c.commercial_reg_no}</span></Td>
               <Td>{c.city}</Td>
               <Td>{c.admin ? <span dir="ltr">{c.admin.email}</span> : "—"}</Td>
               <Td>{formatDate(c.verified_at)}</Td>
               <Td><StatusChip status={c.status} /></Td>
               <Td>
-                {c.status === "verified" && <Button tone="ghost" onClick={() => { setSuspending(c); setReason(""); }}>{t("orgs.suspend")}</Button>}
-                {c.status === "verified" && c.supervisors > 1 &&
-                  <Button tone="ghost" onClick={() => setTransferring({ kind: "company", id: c.id, name: c.name })}>{t("orgs.transfer_admin")}</Button>}
-                {c.status === "suspended" && <Button tone="ghost" onClick={() => reactivate.mutate(c.id)}>{t("team.reactivate")}</Button>}
+                <div className="flex flex-wrap gap-1">
+                  <Button tone="ghost" size="sm" icon="image" offlineOk onClick={() => setPictures({ kind: "companies", id: c.id, name: c.name, logo: c.logo_url, cover: c.cover_url })}>{t("orgs.pictures")}</Button>
+                  {c.status === "verified" && <Button tone="ghost" size="sm" onClick={() => { setSuspending(c); setReason(""); }}>{t("orgs.suspend")}</Button>}
+                  {c.status === "verified" && c.supervisors > 1 &&
+                    <Button tone="ghost" size="sm" onClick={() => setTransferring({ kind: "company", id: c.id, name: c.name })}>{t("orgs.transfer_admin")}</Button>}
+                  {c.status === "suspended" && <Button tone="ghost" size="sm" onClick={() => reactivate.mutate(c.id)}>{t("team.reactivate")}</Button>}
+                </div>
               </Td>
             </tr>
           ))}
         </Table>
       )}
       <TransferDialog target={transferring} onClose={() => setTransferring(null)} />
+      <PicturesDialog target={pictures} onClose={() => setPictures(null)} />
       <Dialog open={!!suspending} title={t("orgs.suspend")} onClose={() => setSuspending(null)}>
         <TextArea label={t("common.reason")} value={reason} onChange={(e) => setReason(e.target.value)} />
         <ErrorBox error={suspend.error} />
@@ -218,8 +273,9 @@ export default function Organizations() {
   const [tab, setTab] = useState<"universities" | "companies">("universities");
   return (
     <>
-      <PageHeader title={t("menu.organizations")} />
-      <Tabs value={tab} onChange={setTab} items={[{ value: "universities", label: t("orgs.universities") }, { value: "companies", label: t("orgs.companies") }]} />
+      <PageHeader icon="landmark" title={t("menu.organizations")} subtitle={t("menu_hint.organizations")} />
+      <Tabs value={tab} onChange={setTab} items={[{ value: "universities", label: t("orgs.universities"), icon: "landmark" },
+        { value: "companies", label: t("orgs.companies"), icon: "building" }]} />
       {tab === "universities" ? <Universities /> : <Companies />}
     </>
   );

@@ -1,6 +1,6 @@
 # InternSync – Deployment
 
-**Version 1.4 · December 7, 2026 · Increments 2 to 4 (decision RQ-8 of Increment 2), CR-14**
+**Version 1.5 · December 7, 2026 · Increments 2 to 4 (decision RQ-8 of Increment 2), CR-14, CR-15**
 
 > **The hosted system is live** at https://internsync.tech since Nov 3, 2026, on one self-hosted AWS Lightsail server with Docker Compose and Caddy (CR-14). Its setup, updates, backups, and restore are in [deploy/README.md](../deploy/README.md). HTTPS on it was checked on Dec 7, 2026 (NFR-SEC-01, [Increment 5 test report](Increments/Increment_5/04_Test_Report.md), Section 7). The zero-cost reference deployment below has not been switched on and stays prepared as the alternative.
 
@@ -33,7 +33,7 @@ The design of this deployment is in the [Increment 2 design, Section 10](Increme
 | `.github/workflows/keepalive.yml` | Calls `/api/v1/health?deep=true` every 6 hours: the Space sleeps after 48 hours without visits, and the free database pauses after 7 days without use. |
 | `.github/workflows/backup.yml` | Nightly at 02:00 Riyadh time: a `pg_dump` of the database and a copy of the bucket (`backend/scripts/backup_files.py`), each encrypted with a passphrase and kept as an artifact of the private repository: the database for 30 days, the files for 7 days. |
 | `.github/workflows/security-scan.yml` | Weekly and on request: the OWASP ZAP baseline of the web app and the API scan in safe mode, against the Docker stack with `docker-compose.check.yml` (NFR-SEC-05). A high-risk alert fails it; the reports are kept for 30 days. |
-| `frontend/vercel.json` headers | Content-Security-Policy (scripts, styles, and fonts from the app only, small fonts inlined by the build as `data:`; API calls to `*.hf.space`), `frame-ancestors 'none'`, `X-Frame-Options`, `nosniff`, Referrer and Permissions policies. If the API moves to another host, add it to `connect-src` |
+| `frontend/vercel.json` headers | Content-Security-Policy (scripts, styles, and fonts from the app only, small fonts inlined by the build as `data:`; API calls to `*.hf.space`; pictures from the app, `data:`, `blob:`, and the API at `*.hf.space`, CR-15), `frame-ancestors 'none'`, `X-Frame-Options`, `nosniff`, Referrer and Permissions policies. If the API moves to another host, add it to `connect-src` |
 
 ## 3. Owner Steps (Once)
 
@@ -116,6 +116,7 @@ The settings the script sets on the Space, which are not secret, are `ENV=produc
 ## 5. Updates
 
 - **API:** a merge to `main` that changes `backend/` deploys it. Migrations run when the new image starts.
+- **Showcase data (CR-15):** once, from `backend/` on the owner's computer, with the Space's database and storage settings so that the pictures go to the bucket: `DATABASE_URL="<session pooler string>" STORAGE_BACKEND=supabase SUPABASE_URL="<project URL>" SUPABASE_SERVICE_KEY="<service key>" python -m app.seed --showcase`. It adds only what is missing and gives its Company Admins no password.
 - **Web app:** Vercel builds every push to `main` and shows a preview for each pull request.
 - **Secrets:** change the GitHub secret and run Deploy API.
 
@@ -162,3 +163,4 @@ The database procedure was rehearsed on October 26, 2026 with the local demo dat
 | 1.2 | Oct 28, 2026 | Increment 4: the weekly ZAP scan workflow, the Content-Security-Policy in `vercel.json`, and the Actions minutes of the browser tests and the scan |
 | 1.3 | Nov 1, 2026 | The domain `internsync.tech`: Vercel domain, DNS records, `WEB_URL`, and what changes for calls to the API, email links, and certificate QR codes |
 | 1.4 | Dec 7, 2026 | CR-14: the hosted system runs on one self-hosted server at `internsync.tech` since Nov 3 ([deploy/README.md](../deploy/README.md)); this reference deployment stays prepared |
+| 1.5 | Dec 7, 2026 | CR-15: pictures in the Content-Security-Policy of `vercel.json` (Section 2), and loading the showcase data once after the update (Section 5) |

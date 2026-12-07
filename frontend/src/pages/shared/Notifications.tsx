@@ -59,7 +59,7 @@ export default function Notifications() {
   const items = list.data?.items ?? [];
   return (
     <>
-      <PageHeader title={t("notifications.title")}
+      <PageHeader icon="bell" title={t("notifications.title")}
         subtitle={t("notifications.unread_n", { n: list.data?.unread_count ?? 0 })}
         actions={(list.data?.unread_count ?? 0) > 0 &&
           <Button tone="secondary" busy={readAll.isPending} onClick={() => readAll.mutate()}>{t("notifications.read_all")}</Button>} />

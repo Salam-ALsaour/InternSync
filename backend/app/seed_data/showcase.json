@@ -1,0 +1,200 @@
+{
+  "universities": {
+    "Imam Abdulrahman Bin Faisal University": {"logo": "logos/iau.svg", "cover": "covers/iau.webp"},
+    "King Fahd University of Petroleum and Minerals": {"logo": "logos/kfupm.svg", "cover": "covers/kfupm.webp"}
+  },
+  "companies": [
+    {
+      "name": "Nakheel Digital Solutions", "cr": "2050123456", "city": "Dammam", "website": "https://nakheel.example",
+      "industry": "technology", "logo": "logos/nakheel.svg", "cover": "covers/nakheel.webp",
+      "about": "A Dammam software house that builds web and mobile products for retailers and public entities in the Eastern Province. Trainees join a real product squad, with weekly mentoring and code review from day one."
+    },
+    {
+      "name": "Gulf Logistics", "cr": "2050765432", "city": "Jubail", "website": "https://gulf-logistics.example",
+      "industry": "logistics", "logo": "logos/gulf.svg", "cover": "covers/gulf.webp",
+      "about": "Port and inland logistics for Jubail Industrial City: warehousing, customs clearance, and a fleet of 400 trucks, all run from one digital control tower.",
+      "vacancies": [
+        {"title": "Supply Chain Analyst Trainee", "type": "coop", "days": 27, "seats": 2,
+         "majors": ["Industrial Engineering", "Management Information Systems", "Business Administration"],
+         "required": ["Data Analysis", "Microsoft Excel"], "preferred": ["Power BI", "ERP Systems"],
+         "description": "Analyse warehouse and fleet data, find the bottlenecks between the port and our customers, and present weekly improvement ideas to the operations manager."}
+      ]
+    },
+    {
+      "name": "Qimam Cloud Systems", "cr": "1010554433", "city": "Riyadh", "website": "https://qimam.example",
+      "industry": "technology", "logo": "logos/qimam.svg", "cover": "covers/qimam.webp",
+      "admin": {"email": "rana@qimam.example", "name_en": "Rana Al-Subaie", "name_ar": "رنا السبيعي"},
+      "about": "A Saudi cloud provider that hosts and runs critical systems for banks and ministries from its data centres in Riyadh and Dammam.",
+      "vacancies": [
+        {"title": "Cloud Engineering Trainee", "type": "coop", "days": 28, "seats": 4, "min_gpa": "3.25",
+         "majors": ["Computer Science", "Software Engineering", "Computer Engineering", "Computer Networks and Communications"],
+         "required": ["Linux", "Cloud Computing"], "preferred": ["Docker", "Kubernetes", "AWS"],
+         "description": "Work with the platform team on the infrastructure behind our cloud: provision servers with code, monitor clusters, and automate the routine work of the operations centre."},
+        {"title": "Backend Developer Trainee", "type": "coop", "days": 35, "seats": 3, "min_gpa": "3.00",
+         "majors": ["Computer Science", "Software Engineering"],
+         "required": ["Python", "REST APIs", "SQL"], "preferred": ["Docker", "Git", "PostgreSQL"],
+         "description": "Build and test the services of our customer portal in Python, from the database schema to the API, in a squad that ships every two weeks."},
+        {"title": "DevOps Summer Trainee", "type": "summer", "days": 60, "seats": 5,
+         "majors": ["Computer Science", "Software Engineering", "Computer Engineering"],
+         "required": ["Linux", "Git"], "preferred": ["CI/CD", "Docker"],
+         "description": "Eight weeks in the delivery team: write build pipelines, containerise internal tools, and learn how a cloud provider releases changes safely."}
+      ]
+    },
+    {
+      "name": "Bayan Analytics", "cr": "2051887766", "city": "Khobar", "website": "https://bayan.example",
+      "industry": "data_ai", "logo": "logos/bayan.svg", "cover": "covers/bayan.webp",
+      "admin": {"email": "abdulaziz@bayan.example", "name_en": "Abdulaziz Al-Harthi", "name_ar": "عبدالعزيز الحارثي"},
+      "about": "A data and AI consultancy that helps hospitals, retailers, and utilities turn their data into decisions, from dashboards to machine learning models in production.",
+      "vacancies": [
+        {"title": "Machine Learning Trainee", "type": "coop", "days": 30, "seats": 2, "min_gpa": "3.50",
+         "majors": ["Artificial Intelligence", "Data Science", "Computer Science"],
+         "required": ["Python", "Machine Learning"], "preferred": ["scikit-learn", "Pandas", "Deep Learning"],
+         "description": "Prepare data, train and evaluate models for demand forecasting and customer churn, and help the team put the best model into production."},
+        {"title": "Business Intelligence Trainee", "type": "coop", "days": 21, "seats": 3,
+         "majors": ["Computer Information Systems", "Management Information Systems", "Data Science"],
+         "required": ["SQL", "Power BI"], "preferred": ["Data Visualization", "Microsoft Excel"],
+         "description": "Turn business questions into SQL and Power BI dashboards for our retail clients, and present the findings to their managers every week."},
+        {"title": "NLP Research Summer Intern", "type": "summer", "days": 55, "seats": 2, "min_gpa": "3.60",
+         "majors": ["Artificial Intelligence", "Computer Science", "Data Science"],
+         "required": ["Python", "Natural Language Processing"], "preferred": ["Large Language Models", "PyTorch"],
+         "description": "Experiment with Arabic language models for classifying customer messages, compare them on our labelled data, and write up the results."}
+      ]
+    },
+    {
+      "name": "Aman Cyber Defense", "cr": "1010998877", "city": "Riyadh", "website": "https://aman-cyber.example",
+      "industry": "cybersecurity", "logo": "logos/aman.svg", "cover": "covers/aman.webp",
+      "admin": {"email": "bandar@aman-cyber.example", "name_en": "Bandar Al-Malki", "name_ar": "بندر المالكي"},
+      "about": "A managed security provider that watches over government and private networks around the clock from its security operations centre in Riyadh.",
+      "vacancies": [
+        {"title": "Penetration Testing Trainee", "type": "coop", "days": 26, "seats": 2, "min_gpa": "3.00",
+         "majors": ["Cybersecurity and Digital Forensics", "Computer Science", "Computer Networks and Communications"],
+         "required": ["Penetration Testing", "Linux", "Networking"], "preferred": ["Network Security", "Python"],
+         "description": "Join authorised security assessments of web applications and networks, document the findings, and help clients fix them."},
+        {"title": "SOC Analyst Trainee", "type": "coop", "days": 32, "seats": 3,
+         "majors": ["Cybersecurity and Digital Forensics", "Computer Networks and Communications", "Computer Information Systems"],
+         "required": ["SOC Operations", "Cybersecurity"], "preferred": ["Incident Response", "Linux"],
+         "description": "Triage alerts with the analysts on shift, investigate suspicious activity, and write the incident notes that our clients receive."}
+      ]
+    },
+    {
+      "name": "Sawt Telecom Labs", "cr": "1010223344", "city": "Riyadh", "website": "https://sawt.example",
+      "industry": "telecom", "logo": "logos/sawt.svg", "cover": "covers/sawt.webp",
+      "admin": {"email": "lujain@sawt.example", "name_en": "Lujain Al-Saeed", "name_ar": "لجين السعيد"},
+      "about": "The innovation lab of a regional carrier, building 5G, Internet of Things, and network automation products in Riyadh.",
+      "vacancies": [
+        {"title": "Network Engineering Trainee", "type": "coop", "days": 24, "seats": 4,
+         "majors": ["Computer Networks and Communications", "Computer Engineering", "Electrical Engineering"],
+         "required": ["Networking", "Routing and Switching"], "preferred": ["Cisco", "Linux"],
+         "description": "Configure and test routers and switches in our lab, automate network changes with scripts, and support the rollout of new sites."},
+        {"title": "IoT Solutions Summer Trainee", "type": "summer", "days": 50, "seats": 3,
+         "majors": ["Computer Engineering", "Electrical Engineering", "Computer Science"],
+         "required": ["Internet of Things", "Embedded Systems"], "preferred": ["Python", "Arduino"],
+         "description": "Build a working prototype of a smart-building sensor with the IoT team, from the device to the dashboard."}
+      ]
+    },
+    {
+      "name": "Wahat Energy Services", "cr": "2052334455", "city": "Dhahran", "website": "https://wahat-energy.example",
+      "industry": "energy", "logo": "logos/wahat.svg", "cover": "covers/wahat.webp",
+      "admin": {"email": "yazeed@wahat-energy.example", "name_en": "Yazeed Al-Hajri", "name_ar": "يزيد الهاجري"},
+      "about": "An engineering services company that keeps oil, gas, and solar facilities in the Eastern Province running, with digital maintenance and automation.",
+      "vacancies": [
+        {"title": "Industrial Automation Trainee", "type": "coop", "days": 30, "seats": 3,
+         "majors": ["Electrical Engineering", "Computer Engineering", "Mechanical Engineering"],
+         "required": ["Embedded Systems", "Problem Solving"], "preferred": ["MATLAB", "Internet of Things"],
+         "description": "Support the automation engineers on site: read control diagrams, test sensors and controllers, and help commission a new solar plant."},
+        {"title": "Maintenance Planning Trainee", "type": "coop", "days": 33, "seats": 2,
+         "majors": ["Mechanical Engineering", "Industrial Engineering"],
+         "required": ["Microsoft Excel", "Project Management"], "preferred": ["SAP", "Data Analysis"],
+         "description": "Plan preventive maintenance for rotating equipment, track work orders, and analyse failure data to cut downtime."},
+        {"title": "Data Engineering Summer Trainee", "type": "summer", "days": 58, "seats": 2,
+         "majors": ["Computer Science", "Data Science", "Computer Information Systems"],
+         "required": ["SQL", "Python"], "preferred": ["ETL", "Big Data"],
+         "description": "Build the pipelines that bring sensor readings from our plants into one data platform, ready for reporting and forecasting."}
+      ]
+    },
+    {
+      "name": "Shifa Health Systems", "cr": "2051445566", "city": "Khobar", "website": "https://shifa-health.example",
+      "industry": "healthcare", "logo": "logos/shifa.svg", "cover": "covers/shifa.webp",
+      "admin": {"email": "maha@shifa-health.example", "name_en": "Maha Al-Juhani", "name_ar": "مها الجهني"},
+      "about": "Makes the hospital information system used by clinics across the Kingdom: patient records, appointments, and pharmacy, in Arabic and English.",
+      "vacancies": [
+        {"title": "Health Informatics Trainee", "type": "coop", "days": 27, "seats": 2,
+         "majors": ["Computer Information Systems", "Management Information Systems", "Computer Science"],
+         "required": ["SQL", "Systems Analysis"], "preferred": ["Requirements Analysis", "Database Design"],
+         "description": "Sit with doctors and nurses to understand their workflows, write the requirements of new screens, and check the data behind the reports."},
+        {"title": "Software Quality Assurance Trainee", "type": "coop", "days": 29, "seats": 2,
+         "majors": ["Software Engineering", "Computer Science", "Computer Information Systems"],
+         "required": ["Software Testing", "Test Automation"], "preferred": ["Python", "Agile"],
+         "description": "Write test cases and automated tests for our patient portal, report defects clearly, and take part in every release review."}
+      ]
+    },
+    {
+      "name": "Sanabel Finance", "cr": "1010667788", "city": "Riyadh", "website": "https://sanabel.example",
+      "industry": "finance", "logo": "logos/sanabel.svg", "cover": "covers/sanabel.webp",
+      "admin": {"email": "faris@sanabel.example", "name_en": "Faris Al-Sulami", "name_ar": "فارس السلمي"},
+      "about": "A digital-first finance company offering consumer and small-business financing through its own mobile app, with risk models built in house.",
+      "vacancies": [
+        {"title": "Financial Analyst Trainee", "type": "coop", "days": 31, "seats": 2, "min_gpa": "3.25",
+         "majors": ["Finance", "Accounting", "Business Administration"],
+         "required": ["Microsoft Excel", "Statistics"], "preferred": ["Power BI", "Data Analysis"],
+         "description": "Build the monthly portfolio report, model the cost of new financing products, and present the numbers to the finance team."},
+        {"title": "Mobile App Developer Trainee", "type": "coop", "days": 25, "seats": 2,
+         "majors": ["Software Engineering", "Computer Science"],
+         "required": ["Flutter", "REST APIs"], "preferred": ["Firebase", "Git", "UI Design"],
+         "description": "Add features to our customer app in Flutter with the mobile squad, from design review to release in the app stores."},
+        {"title": "Digital Banking Product Summer Intern", "type": "summer", "days": 52, "seats": 3,
+         "majors": ["Business Administration", "Management Information Systems", "Marketing"],
+         "required": ["Communication Skills", "Project Management"], "preferred": ["UX Design", "Agile"],
+         "description": "Interview customers, map their journey in the app, and propose one improvement to the product team at the end of the summer."}
+      ]
+    },
+    {
+      "name": "Mizan Consulting Partners", "cr": "2051223344", "city": "Khobar", "website": "https://mizan.example",
+      "industry": "consulting", "logo": "logos/mizan.svg", "cover": "covers/mizan.webp",
+      "admin": {"email": "abeer@mizan.example", "name_en": "Abeer Al-Mansour", "name_ar": "عبير المنصور"},
+      "about": "An audit, tax, and advisory firm serving family businesses and listed companies in the Eastern Province since 2009.",
+      "vacancies": [
+        {"title": "Audit and Assurance Trainee", "type": "coop", "days": 34, "seats": 4, "min_gpa": "3.00",
+         "majors": ["Accounting", "Finance"],
+         "required": ["Microsoft Excel", "Communication Skills"], "preferred": ["ERP Systems", "Data Analysis"],
+         "description": "Join audit teams at client sites: test transactions, prepare working papers, and learn how an audit opinion is formed."},
+        {"title": "Digital Marketing Trainee", "type": "coop", "days": 22, "seats": 2,
+         "majors": ["Marketing", "Business Administration"],
+         "required": ["SEO", "Communication Skills"], "preferred": ["Data Analysis", "Adobe Photoshop"],
+         "description": "Plan and run the firm's campaigns on social media and search, measure what works, and grow our newsletter audience."}
+      ]
+    }
+  ],
+  "students": [
+    {"email": "s4@iau.edu.sa", "name_en": "Noura Al-Shammari", "name_ar": "نورة الشمري", "number": "2210004",
+     "major": "Artificial Intelligence", "gpa": "4.60", "skills": ["Python", "Machine Learning", "Pandas", "Deep Learning"],
+     "apply": [["Bayan Analytics", "Machine Learning Trainee"]]},
+    {"email": "s5@iau.edu.sa", "name_en": "Faisal Al-Mutairi", "name_ar": "فيصل المطيري", "number": "2210005",
+     "major": "Software Engineering", "gpa": "4.10", "skills": ["Python", "REST APIs", "SQL", "Docker", "Git"],
+     "apply": [["Nakheel Digital Solutions", "Software Developer Trainee"], ["Qimam Cloud Systems", "Backend Developer Trainee"]]},
+    {"email": "s6@iau.edu.sa", "name_en": "Shahad Al-Dossary", "name_ar": "شهد الدوسري", "number": "2210006",
+     "major": "Data Science", "gpa": "4.35", "skills": ["SQL", "Power BI", "Python", "Data Visualization"],
+     "apply": [["Nakheel Digital Solutions", "Data Analyst Trainee"], ["Bayan Analytics", "Business Intelligence Trainee"]]},
+    {"email": "s7@iau.edu.sa", "name_en": "Ali Al-Zahrani", "name_ar": "علي الزهراني", "number": "2210007",
+     "major": "Computer Networks and Communications", "gpa": "3.70", "skills": ["Networking", "Linux", "Cisco", "Routing and Switching"],
+     "apply": [["Nakheel Digital Solutions", "Security Operations Trainee"], ["Sawt Telecom Labs", "Network Engineering Trainee"]]},
+    {"email": "s8@iau.edu.sa", "name_en": "Hind Al-Otaibi", "name_ar": "هند العتيبي", "number": "2210008",
+     "major": "Computer Information Systems", "gpa": "3.95", "skills": ["SQL", "Systems Analysis", "Requirements Analysis", "Microsoft Excel"],
+     "apply": [["Shifa Health Systems", "Health Informatics Trainee"], ["Nakheel Digital Solutions", "Software Developer Trainee"]]}
+  ],
+  "photos": {
+    "s0@iau.edu.sa": "people/s0.webp", "s1@iau.edu.sa": "people/s1.webp", "s2@iau.edu.sa": "people/s2.webp",
+    "s3@iau.edu.sa": "people/s3.webp", "s4@iau.edu.sa": "people/s4.webp", "s5@iau.edu.sa": "people/s5.webp",
+    "s6@iau.edu.sa": "people/s6.webp", "s7@iau.edu.sa": "people/s7.webp", "s8@iau.edu.sa": "people/s8.webp",
+    "s10@iau.edu.sa": "people/s10.webp", "s11@iau.edu.sa": "people/s11.webp", "s12@iau.edu.sa": "people/s12.webp",
+    "s13@iau.edu.sa": "people/s13.webp", "s14@iau.edu.sa": "people/s14.webp", "s15@iau.edu.sa": "people/s15.webp",
+    "s16@iau.edu.sa": "people/s16.webp", "s17@iau.edu.sa": "people/s17.webp",
+    "coordinator@iau.edu.sa": "people/coordinator.webp", "f.alharbi@iau.edu.sa": "people/f.alharbi.webp",
+    "n.aldossary@iau.edu.sa": "people/n.aldossary.webp", "sara@nakheel.example": "people/sara.webp",
+    "omar@nakheel.example": "people/omar.webp", "majed@gulf-logistics.example": "people/majed.webp",
+    "rana@qimam.example": "people/rana.webp", "abdulaziz@bayan.example": "people/abdulaziz.webp",
+    "bandar@aman-cyber.example": "people/bandar.webp", "lujain@sawt.example": "people/lujain.webp",
+    "yazeed@wahat-energy.example": "people/yazeed.webp", "maha@shifa-health.example": "people/maha.webp",
+    "faris@sanabel.example": "people/faris.webp", "abeer@mizan.example": "people/abeer.webp"
+  }
+}

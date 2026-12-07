@@ -1,6 +1,6 @@
 # InternSync – Key Results
 
-**Updated Dec 7, 2026 (CR-13, CR-14); first written at the end of Increment 4** · Author: Salam Alsaour
+**Updated Dec 7, 2026 (CR-13 to CR-15); first written at the end of Increment 4** · Author: Salam Alsaour
 
 Every measured result of the project in one place, for the final presentation. Each number is copied from a test report or a run of a script in the repository, with its target and the way to repeat it. Numbers measured on the local Docker stack (a laptop) say so; they are to be repeated on the hosted system at https://internsync.tech, live since Nov 3, 2026 ([Deployment](Deployment.md)).
 
@@ -8,9 +8,9 @@ Every measured result of the project in one place, for the final presentation. E
 
 | **What** | **Result** | **Target** |
 |:---|:---|:---|
-| Automated tests | **202 backend tests**, **23 frontend unit tests**, **34 browser tests** on four browser engines and sizes, all passing | All pass |
+| Automated tests | **214 backend tests**, **24 frontend unit tests**, **34 browser tests** on four browser engines and sizes, all passing | All pass |
 | Code covered by the backend tests | **95%** | 70% |
-| Permission checks | **810** calls by users who must be refused, over **163** endpoints: **0** got through | 0 (O1) |
+| Permission checks | **864** calls by users who must be refused, over **175** endpoints: **0** got through | 0 (O1) |
 | Matching: a relevant vacancy in the top 5 | **100%** of profiles on the tuning set and **100%** on the held-out set (a random order: 80% and 36%) | 80% (O2) |
 | Skills found in CVs | **97.2%** (English 97.4%, Arabic 96.9%) | 70% |
 | Copied reports flagged | **10 of 10** on the tuning set; **7 of 10** on the held-out set: all 7 copied word for word, none of the 3 reworded | 9 of 10 (O5) |
@@ -27,14 +27,14 @@ Every measured result of the project in one place, for the final presentation. E
 
 | **Check** | **Result** | **Repeat with** | **Source** |
 |:---|:---|:---|:---|
-| Backend tests on a real PostgreSQL | 108 → 158 → 187 → 201 → **202** passing at the end of Increments 1 to 5 | `pytest --cov=app` in `backend/` | Test reports 1–4, Section 1 |
+| Backend tests on a real PostgreSQL | 108 → 158 → 187 → 201 → 202 passing at the end of Increments 1 to 5; **214** after CR-15 | `pytest --cov=app` in `backend/` | Test reports 1–4, Section 1 |
 | Backend line coverage | 95% at the end of every increment | same | same |
-| Permission matrix | 107 → 129 → 145 → **163** endpoints; **810** refused calls checked, none allowed | same (`tests/permissions`) | same |
+| Permission matrix | 107 → 129 → 145 → 163 endpoints at the end of Increments 1 to 4; **175** after CR-15; **864** refused calls checked, none allowed | same (`tests/permissions`) | same |
 | Requirements traced | 125 requirements of the SRS: 90 with an automated test named after them, 33 with a recorded result, 2 open (user acceptance testing and uptime), none untraced | `python docs/tools/trace.py --check` | [Requirements_Status.md](Requirements_Status.md) |
 | Acceptance tests | Increment 1: 43 of 43 · Increment 2: 27 of 27 · Increment 3: 21 of 21 · Increment 4: 12 of 13; AT-AI-03 is met for matching and not for reworded copies (7 of 10 flagged, target 9) | same | Test reports, Section 3 |
 | Demo scenarios automated end to end | M4, M5, and M6 scenarios run through the API in the test suite | `pytest tests/test_demo_m*.py` | `backend/tests` |
 | Browser tests | **34 passed** on Chromium, WebKit (the Safari engine), an Android phone size, and an iPhone size, including a keyboard-only task; Firefox runs in CI | `npx playwright test` in `frontend/` | Test report 4, Section 4 |
-| Frontend | TypeScript strict build clean; 23 unit tests; production build succeeds | `npx tsc -b && npx vitest run && npx vite build` | same |
+| Frontend | TypeScript strict build clean; 24 unit tests; production build succeeds | `npx tsc -b && npx vitest run && npx vite build` | same |
 
 ## 3. AI Accuracy
 
@@ -86,8 +86,8 @@ backend/.venv/Scripts/python ai-eval/evaluate.py --heldout   # held-out sets
 
 | **Check** | **Result** |
 |:---|:---|
-| Two languages | 839 texts in each of Arabic and English, checked equal by a test; Arabic right to left; Arabic PDFs with joined letters |
-| Screen widths | No horizontal scrolling at 360, 768, 1366, and 1920 px on the main pages of the student and the coordinator (browser tests) |
+| Two languages | 1,016 texts in each of Arabic and English, checked equal by a test; Arabic right to left; Arabic PDFs with joined letters |
+| Screen widths | No horizontal scrolling at 360, 768, 1366, and 1920 px on the landing page and the main pages of the student and the coordinator (browser tests). After CR-15, every page of every role was also checked at 360 px, and text and icons grow with the screen, 20% larger on a 2K screen (2560 px) |
 | Contrast | No text below 4.5:1 on the main pages (automated axe check); one dev-only failure fixed |
 | Installable app and offline mode | Installs as an app; offline, pages opened earlier stay readable and drafts typed offline are saved after reconnecting (browser test on four engines) |
 
@@ -116,3 +116,4 @@ backend/.venv/Scripts/python ai-eval/evaluate.py --heldout   # held-out sets
 | Oct 28, 2026 | First version, at the end of Increment 4 |
 | Oct 29, 2026 | Increment 5: 202 backend tests; the UAT postponed; requirements status in Section 2 |
 | Dec 7, 2026 | 23 frontend unit tests (CR-13); HTTPS on the hosted system checked (CR-14); two requirements open |
+| Dec 7, 2026 | CR-15 (pictures, company profile, landing page): 214 backend tests, 24 frontend unit tests, 175 endpoints and 864 refused calls in the permission matrix, 1,016 texts per language |

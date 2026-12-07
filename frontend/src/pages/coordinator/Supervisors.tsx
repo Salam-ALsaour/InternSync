@@ -2,6 +2,7 @@
 import { type QueryKey, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { api, type S, unwrap } from "../../api/client";
+import { Person } from "../../components/media";
 import { Button, Card, Empty, ErrorBox, Loading, PageHeader, StatusChip, Table, Td } from "../../components/ui";
 import { useMe } from "../../lib/auth";
 import { nameOf } from "../../lib/format";
@@ -20,14 +21,14 @@ export function MemberTable({ rows, queryKey, selfId }: { rows: S<"MemberOut">[]
     },
     onSuccess: () => void queryClient.invalidateQueries({ queryKey }),
   });
-  if (rows.length === 0) return <Empty />;
+  if (rows.length === 0) return <Empty icon="users" />;
   return (
     <>
       <ErrorBox error={action.error} />
       <Table head={[t("field.name"), t("field.email"), t("team.students"), t("report.status"), ""]}>
         {rows.map((m) => (
           <tr key={m.id}>
-            <Td className="font-semibold">{nameOf(m, i18n.language)}{m.is_company_admin && <p className="text-xs font-normal text-ink-muted">{t("team.company_admin")}</p>}</Td>
+            <Td><Person name={nameOf(m, i18n.language)} src={m.photo_url} detail={m.is_company_admin ? t("team.company_admin") : undefined} /></Td>
             <Td><span dir="ltr">{m.email}</span></Td>
             <Td>{m.active_students}</Td>
             <Td>{m.invitation_pending ? <StatusChip status="pending" label={t("team.invitation_pending")} />
@@ -35,10 +36,10 @@ export function MemberTable({ rows, queryKey, selfId }: { rows: S<"MemberOut">[]
             <Td>
               {m.id !== selfId && (
                 <div className="flex flex-wrap gap-2">
-                  {m.invitation_pending && <Button tone="ghost" onClick={() => action.mutate({ id: m.id, kind: "resend" })}>{t("team.resend")}</Button>}
+                  {m.invitation_pending && <Button tone="ghost" size="sm" icon="send" onClick={() => action.mutate({ id: m.id, kind: "resend" })}>{t("team.resend")}</Button>}
                   {m.is_active
-                    ? <Button tone="ghost" onClick={() => action.mutate({ id: m.id, kind: "deactivate" })}>{t("team.deactivate")}</Button>
-                    : <Button tone="ghost" onClick={() => action.mutate({ id: m.id, kind: "reactivate" })}>{t("team.reactivate")}</Button>}
+                    ? <Button tone="ghost" size="sm" icon="lock" onClick={() => action.mutate({ id: m.id, kind: "deactivate" })}>{t("team.deactivate")}</Button>
+                    : <Button tone="ghost" size="sm" icon="check" onClick={() => action.mutate({ id: m.id, kind: "reactivate" })}>{t("team.reactivate")}</Button>}
                 </div>
               )}
             </Td>
@@ -68,13 +69,13 @@ export default function Supervisors() {
   if (list.isLoading) return <Loading />;
   return (
     <>
-      <PageHeader title={t("menu.supervisors")} />
-      <div className="flex flex-col gap-4">
-        <Card title={t("supervisors.list")}>
+      <PageHeader icon="userCheck" title={t("menu.supervisors")} subtitle={t("menu_hint.supervisors")} />
+      <div className="flex flex-col gap-6">
+        <Card icon="users" title={t("supervisors.list")}>
           <ErrorBox error={list.error} />
           <MemberTable rows={list.data ?? []} queryKey={["supervisors", collegeId]} selfId={me.id} />
         </Card>
-        <Card title={t("supervisors.invite")}>
+        <Card icon="mail" title={t("supervisors.invite")}>
           <InviteForm onInvite={(b) => invite.mutate(b)} busy={invite.isPending} error={invite.error} done={invite.isSuccess} />
         </Card>
       </div>

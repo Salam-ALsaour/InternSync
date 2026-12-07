@@ -19,6 +19,7 @@ from app.models import StoredFile, User
 PDF, DOCX, PNG, JPEG = ("application/pdf",
                         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         "image/png", "image/jpeg")
+WEBP, SVG = "image/webp", "image/svg+xml"
 DOCUMENTS = {PDF, DOCX}
 DOCUMENTS_AND_IMAGES = {PDF, DOCX, PNG, JPEG}
 VERIFICATION_TYPES = {PDF, PNG, JPEG}
@@ -28,7 +29,7 @@ def detect_type(data: bytes) -> str | None:
     if data.startswith(b"%PDF-"):
         return PDF
     kind = filetype.guess(data[:8192])
-    if kind and kind.mime in (PNG, JPEG):
+    if kind and kind.mime in (PNG, JPEG, WEBP):
         return kind.mime
     if data.startswith(b"PK"):
         try:
@@ -98,6 +99,12 @@ def store(db: Session, data: bytes, original_name: str, purpose: str, allowed: s
     mime = detect_type(data)
     if mime is None or mime not in allowed:
         raise ApiError(415, "UNSUPPORTED_FILE_TYPE")
+    return save_bytes(db, data, mime, original_name, purpose, uploader)
+
+
+def save_bytes(db: Session, data: bytes, mime: str, original_name: str, purpose: str,
+               uploader: User | None) -> StoredFile:
+    """Keep bytes whose type the caller already knows (a checked upload, or a picture the app made itself)."""
     prefix = "verification" if purpose == "verification_document" else purpose
     key = f"{prefix}/{clock.now():%Y}/{uuid.uuid4()}"
     storage().save(key, data)
