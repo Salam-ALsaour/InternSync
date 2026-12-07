@@ -51,6 +51,9 @@ services:
     build:
       context: ../frontend
       dockerfile: ../deploy/web.Dockerfile
+      args:
+        DEMO_LOGIN: ${DEMO_LOGIN:-0}
+        DEMO_PASSWORDS: ${DEMO_PASSWORDS:-}
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN}

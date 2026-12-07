@@ -5,7 +5,10 @@ import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Card, ErrorBox, Input, Notice } from "../../components/ui";
 import { landing, useAuth } from "../../lib/auth";
+import { demoAccounts } from "../../lib/demo";
 import { useOnline } from "../../lib/online";
+
+const DEMO = demoAccounts();
 
 export default function Login() {
   const { t } = useTranslation();
@@ -16,7 +19,7 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const action = useMutation({
-    mutationFn: () => login(email.trim(), password),
+    mutationFn: (creds: { email: string; password: string }) => login(creds.email.trim(), creds.password),
     onSuccess: (user) => navigate(landing(user), { replace: true }),
   });
 
@@ -24,10 +27,18 @@ export default function Login() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    action.mutate();
+    action.mutate({ email, password });
+  };
+
+  /** CR-13: fill in a demo account and sign in with one click. */
+  const quick = (account: { email: string; password: string }) => {
+    setEmail(account.email);
+    setPassword(account.password);
+    action.mutate(account);
   };
 
   return (
+    <div className="flex flex-col gap-4">
     <Card title={t("login.title")}>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         {params.get("expired") && <Notice tone="warning">{t("login.expired")}</Notice>}
@@ -44,5 +55,21 @@ export default function Login() {
         </div>
       </form>
     </Card>
+    {DEMO.length > 0 && (
+      <Card title={t("demo.title")}>
+        <p className="mb-3 text-sm text-ink-muted">{t("demo.hint")}</p>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" data-testid="demo-login">
+          {DEMO.map((a) => (
+            <Button key={a.email} tone="secondary" disabled={action.isPending} onClick={() => quick(a)}
+              className="flex-col !items-start py-2 text-start" title={a.email}
+              aria-label={`${t(`demo.account.${a.label}`)} – ${a.email}`}>
+              <span>{t(`demo.account.${a.label}`)}</span>
+              <span className="text-xs font-normal opacity-70" dir="ltr">{a.email}</span>
+            </Button>
+          ))}
+        </div>
+      </Card>
+    )}
+    </div>
   );
 }

@@ -961,5 +961,21 @@
     "anonymize": "Anonymize personal data",
     "confirm_title": "Anonymize this cycle?",
     "confirm_note": "The names, contact details, CVs, report texts, comments, and certificate files of these students are removed for good. The statistics stay. This cannot be undone."
+  },
+  "demo": {
+    "title": "Quick demo sign-in",
+    "hint": "For the demonstration only: choose an account to sign in as that role.",
+    "account": {
+      "platform_admin": "Platform Admin",
+      "coordinator": "Coordinator",
+      "academic_supervisor": "Academic supervisor",
+      "company_admin": "Company Admin",
+      "company_supervisor": "Company supervisor",
+      "student_placed": "Student – placed",
+      "student_accepted": "Student – accepted, waiting",
+      "student_new": "Student – not applied yet",
+      "student_former": "Former student – earlier cycle",
+      "student_summer": "Former student – summer 2025"
+    }
   }
 }

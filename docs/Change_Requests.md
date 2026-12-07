@@ -16,6 +16,7 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 | CR-10 | Oct 28, 2026 | Offline mode: a saved copy of the pages opened in the session, and drafts kept on the device until saved | Approved |
 | CR-11 | Oct 28, 2026 | Increment 4 implementation adjustments: retention and anonymization endpoints, certificate details, idle limit on the device | Approved |
 | CR-12 | Nov 14, 2026 | Software Design Description on the official 2026 template; design documents aligned with the built system | Approved |
+| CR-13 | Dec 7, 2026 | Quick demo sign-in on the login page: one button per demo account, for the demonstrations only | Approved |
 
 ## CR-01 – Zero-cost reference deployment
 
@@ -243,3 +244,19 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
   - Diagram pack figures 5, 8, 12, 13a, 13b, and 14 (version 1.3).
 - **Effect on schedule:** none.
 - **Decision:** approved. SDD 1.1, design 1.8, API specification 1.6, diagram pack 1.3.
+
+## CR-13 – Quick demo sign-in
+
+- **Requested by:** Salam Alsaour, Dec 7, 2026 (preparing the final demonstration, where every role is shown in turn).
+- **Change:** no requirement changes; sign-in (FR-AUT-01) works as before.
+  - The login page gets a second card, "Quick demo sign-in", with one button per demo account of the README (Platform Admin, coordinator, academic supervisor, Company Admin, company supervisor, and the five students). A button fills in the account and signs in with one click, through the same login call as the form; the account's landing page then opens.
+  - **Where it shows:** always in development, where every demo account of `python -m app.seed --demo` has the password `Demo-2026-pass`. A production build hides it unless it is built with `VITE_DEMO_LOGIN=1`. For the hosted site, `deploy/.env` sets `DEMO_LOGIN=1` and `DEMO_PASSWORDS` (a JSON object of email to password), because the hosted demo accounts have their own passwords; they are kept on the server and never committed.
+  - Code: `frontend/src/lib/demo.ts` (the accounts and the switch), `frontend/src/pages/public/Login.tsx`, the texts in Arabic and English, the build arguments in `deploy/web.Dockerfile` and `deploy/docker-compose.prod.yml`; unit tests in `frontend/src/lib/demo.test.ts`.
+- **Reason:** signing in by typing an email and a password for each of the five roles takes time during a 15-minute demonstration.
+- **Risk:** while it is on, anyone who opens the hosted login page can use the demo accounts. It is off by default in production, and the hosted site turns it on only for a demonstration and off again afterwards ([deploy/README.md](../deploy/README.md)). No account other than the listed demo accounts is affected.
+- **Affected:**
+  - [README](../README.md), Run Locally.
+  - [Demonstration script](Demo_Script.md) (version 1.1).
+  - [deploy/README.md](../deploy/README.md) and `deploy/.env.example`.
+- **Effect on schedule:** none.
+- **Decision:** approved.

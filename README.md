@@ -49,6 +49,10 @@ The demo command adds one account per role, all with the password `Demo-2026-pas
 
 The summer 2025 cycle (closed 13 months ago) holds eight former students with Final grades, one certificate, answers to the evaluation of the company and the survey, and five generous final evaluations at one company. Its statistics page shows the leniency alert and the job-offer rate, and its retention period has ended, so the coordinator can show the anonymization. The certificate can be checked at http://localhost:5173/verify.
 
+The login page also has a **Quick demo sign-in** card with one button per account above: one click signs in as that role (CR-13). It shows in development; a production build shows it only when built with `VITE_DEMO_LOGIN=1` ([deploy/README.md](deploy/README.md)).
+
+The hosted site, https://internsync.tech, has the same demo accounts with their own passwords. The team keeps that list outside the repository, because the repository is public.
+
 In development the sidebar shows a demo clock that moves the server's time forward by a day or a week, to show late and missing reports.
 
 To show a similarity flag, sign in as `s1@iau.edu.sa` and submit a weekly report whose "tasks performed" begins with the former student's paragraph:
