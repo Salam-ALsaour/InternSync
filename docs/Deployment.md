@@ -1,6 +1,8 @@
 # InternSync – Deployment
 
-**Version 1.3 · November 1, 2026 · Increments 2 to 4 (decision RQ-8 of Increment 2)**
+**Version 1.4 · December 7, 2026 · Increments 2 to 4 (decision RQ-8 of Increment 2), CR-14**
+
+> **The hosted system is live** at https://internsync.tech since Nov 3, 2026, on one self-hosted AWS Lightsail server with Docker Compose and Caddy (CR-14). Its setup, updates, backups, and restore are in [deploy/README.md](../deploy/README.md). HTTPS on it was checked on Dec 7, 2026 (NFR-SEC-01, [Increment 5 test report](Increments/Increment_5/04_Test_Report.md), Section 7). The zero-cost reference deployment below has not been switched on and stays prepared as the alternative.
 
 This document describes the zero-cost reference deployment of System Design Section 3 and how to switch it on. Everything in the repository is ready. The deployment is switched on once the owner has done the steps in Section 3, which need accounts only the owner can create. Until then, the deployment workflows run and report that there is nothing to do.
 
@@ -159,3 +161,4 @@ The database procedure was rehearsed on October 26, 2026 with the local demo dat
 | 1.1 | Oct 27, 2026 | Web push keys (Increment 3, FR-PWA-02): one secret and two variables, copied to the Space by the deploy script |
 | 1.2 | Oct 28, 2026 | Increment 4: the weekly ZAP scan workflow, the Content-Security-Policy in `vercel.json`, and the Actions minutes of the browser tests and the scan |
 | 1.3 | Nov 1, 2026 | The domain `internsync.tech`: Vercel domain, DNS records, `WEB_URL`, and what changes for calls to the API, email links, and certificate QR codes |
+| 1.4 | Dec 7, 2026 | CR-14: the hosted system runs on one self-hosted server at `internsync.tech` since Nov 3 ([deploy/README.md](../deploy/README.md)); this reference deployment stays prepared |

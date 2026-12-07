@@ -12,10 +12,10 @@ Each requirement of the [SRS](Project_4_SRS/InternSync_SRS.md) with the incremen
 
 | **Priority** | **Requirements** | **Tested (automated, by ID)** | **Checked (result recorded)** | **Open** | **Not traced** |
 |:---|:--:|:--:|:--:|:--:|:--:|
-| Must | 82 | 54 | 25 | 3 | 0 |
+| Must | 82 | 54 | 26 | 2 | 0 |
 | Should | 36 | 29 | 7 | 0 | 0 |
 | Could | 7 | 7 | 0 | 0 | 0 |
-| **All** | **125** | **90** | **32** | **3** | **0** |
+| **All** | **125** | **90** | **33** | **2** | **0** |
 
 ## All Requirements
 
@@ -116,12 +116,12 @@ Each requirement of the [SRS](Project_4_SRS/InternSync_SRS.md) with the incremen
 | NFR-PER-03 | Extracted skills shall be shown within 30 seconds after uploading a CV of up to 5 MB | Must | Increment 2 | — | Met (Inc. 2) | **Checked** |
 | NFR-PER-04 | The similarity result of a submitted report shall be available within 2 minutes with up to 10,000 stored repo… | Should | Increment 3 | 1: `test_at_per_04_result_within_2_minutes_with_10000_stored_reports` | Pass (Inc. 3) | **Tested** |
 | NFR-PER-05 | Grade sheets for a 100-student cohort shall be exported to PDF and to Excel in under 60 seconds each (O6) | Should | Increment 3 | 1: `test_at_per_05_grade_sheet_of_100_students_under_60_seconds` | Pass (Inc. 3) | **Tested** |
-| NFR-SEC-01 | All traffic shall use HTTPS (TLS 1.2 or later); HTTP requests are redirected to HTTPS | Must | — | — | — | **Open** HTTPS only: Vercel and Hugging Face Spaces serve HTTPS only; checked on the reference deployment once it is switched on (the local stack is plain HTTP on localhost) |
+| NFR-SEC-01 | All traffic shall use HTTPS (TLS 1.2 or later); HTTP requests are redirected to HTTPS | Must | — | — | Pass (Inc. 5) | **Checked** |
 | NFR-SEC-02 | Passwords shall be stored only as salted hashes with an adaptive algorithm (bcrypt or Argon2) and must have a… | Must | Increment 1 | — | Met (Inc. 1) | **Checked** |
 | NFR-SEC-03 | After 5 consecutive failed login attempts, the account shall be locked for 15 minutes | Must | Increment 1 | — | Met (Inc. 1) | **Checked** |
 | NFR-SEC-04 | Uploaded files shall be checked by content type and size, stored outside the public web root, and served only… | Must | Increment 1 | — | Met (Inc. 1) | **Checked** |
 | NFR-SEC-05 | At release, an OWASP ZAP baseline scan shall report no high-risk findings, and dependency audits (pip-audit,… | Should | Increment 3 | — | Pass (Inc. 4) | **Checked** |
-| NFR-REL-01 | During the testing phase, unplanned downtime of the demo server shall not exceed 1 hour per week, and the sys… | Must | — | — | — | **Open** Uptime of the demo server during the testing phase: measured on the reference deployment once it is switched on; the demonstrations run on the local Docker stack |
+| NFR-REL-01 | During the testing phase, unplanned downtime of the demo server shall not exceed 1 hour per week, and the sys… | Must | — | — | — | **Open** Uptime of the hosted server (internsync.tech, live since Nov 3, 2026, CR-14) during the testing phase: not measured yet; the demonstrations run on the local Docker stack |
 | NFR-REL-02 | The database and uploaded files shall be backed up automatically every day; a restore shall be tested at leas… | Should | Increment 4 | — | Met (Inc. 4) | **Checked** |
 | NFR-REL-03 | Scheduled jobs shall run at least every 15 minutes, shall not send the same reminder or escalation twice, and… | Should | Increment 3 | — | Pass (Inc. 3) | **Checked** |
 | NFR-REL-04 | A submission shall be saved completely or not at all: if any attachment fails, the report is not marked Submi… | Must | Increment 1 | — | Met (Inc. 1) | **Checked** |

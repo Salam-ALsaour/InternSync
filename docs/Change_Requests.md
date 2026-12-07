@@ -17,6 +17,7 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 | CR-11 | Oct 28, 2026 | Increment 4 implementation adjustments: retention and anonymization endpoints, certificate details, idle limit on the device | Approved |
 | CR-12 | Nov 14, 2026 | Software Design Description on the official 2026 template; design documents aligned with the built system | Approved |
 | CR-13 | Dec 7, 2026 | Quick demo sign-in on the login page: one button per demo account, for the demonstrations only | Approved |
+| CR-14 | Dec 7, 2026 | The hosted system runs on one self-hosted server (AWS Lightsail) at `internsync.tech`; the zero-cost reference deployment stays prepared | Approved |
 
 ## CR-01 – Zero-cost reference deployment
 
@@ -260,3 +261,23 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
   - [deploy/README.md](../deploy/README.md) and `deploy/.env.example`.
 - **Effect on schedule:** none.
 - **Decision:** approved.
+
+## CR-14 – Hosted system on one self-hosted server
+
+- **Requested by:** Ahmed Kanaan, Nov 3, 2026 (pull request #9, `deploy/`); recorded in the documents by Salam Alsaour on Dec 7, 2026.
+- **Change:** no requirement changes.
+  - Since Nov 3, 2026, the hosted system at https://internsync.tech runs on one AWS Lightsail server with Docker Compose (`deploy/docker-compose.prod.yml`): Caddy serves the web app, forwards `/api` to the API, gets and renews the Let's Encrypt certificates, redirects HTTP and `www` to `https://internsync.tech`, and sends the security headers of `frontend/vercel.json`; the API image with the embedding model; PostgreSQL 16 with pgvector and no port open to the internet; uploaded files in a Docker volume; a nightly backup on the server. This is the self-hosted option of NFR-PRT-02 and Design 3.3.
+  - The zero-cost reference deployment of CR-01 (Vercel, a Hugging Face Space, Supabase, Gmail SMTP) stays prepared as the alternative and has not been switched on.
+  - The hosted demo accounts are the seed accounts with their own passwords, kept by the team outside the repository, which is public. Search engines are asked to stay away (`robots.txt`, `X-Robots-Tag`).
+  - **NFR-SEC-01 checked on Dec 7, 2026** ([Increment 5 test report](Increments/Increment_5/04_Test_Report.md), Section 7): HTTP is redirected to HTTPS, TLS 1.2 and 1.3 are accepted and TLS 1.1 is refused, the certificate is valid, and HSTS is sent. NFR-REL-01 (uptime) stays open until uptime is measured on this server.
+- **Reason:** the owner's accounts for the reference deployment were not created, and one server runs the whole system, the embedding model included, without the sleep and pause limits of the free tiers.
+- **Cost:** the server is outside the zero-cost reference deployment (C-04), which stays ready, so the system can still run at no cost.
+- **Affected:**
+  - [Deployment](Deployment.md) (version 1.4) and [deploy/README.md](../deploy/README.md).
+  - Design document 3.3 (version 1.9).
+  - [Final report](Final_Report.md) (version 1.1), [Key results](Key_Results.md), [Requirements status](Requirements_Status.md) (NFR-SEC-01 checked; `docs/tools/trace.py`).
+  - [Increment 5 test report](Increments/Increment_5/04_Test_Report.md), Section 7.
+  - [README](../README.md), Status.
+  - Not changed: the submitted course documents (Mid Status Report 1.1, SDD 1.1). The SDD already shows the self-hosted option in Figure 4.3.
+- **Effect on schedule:** none; the "switch on the hosted system" item of the Mid Status Report is done.
+- **Decision:** approved. Deployment 1.4, design 1.9, final report 1.1.

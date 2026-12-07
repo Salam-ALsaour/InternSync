@@ -1,7 +1,7 @@
 # InternSync – System Design Document
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Section 5MA1 · Group 3  
-Tasks T2 (System design) and T3 (UI design) · Milestone M2 · Version 1.8 · November 14, 2026
+Tasks T2 (System design) and T3 (UI design) · Milestone M2 · Version 1.9 · December 7, 2026
 
 | **Version** | **Date** | **Description** | **Author** |
 |:--:|:--:|:---|:--:|
@@ -14,6 +14,7 @@ Tasks T2 (System design) and T3 (UI design) · Milestone M2 · Version 1.8 · No
 | 1.6 | Oct 28, 2026 | CR-10: offline mode with a saved copy of the session and drafts kept on the device (Sections 7.3 and 8.3). CR-11 (Increment 4 implementation): retention period per college, anonymization as built, `anonymized_at` on cycles and users, `purged_at` on files, the certificate page and public answer as built, the idle limit applied on the device. Sections 4.3.1, 4.3.2, 4.3.8, 4.5, 5.6, 5.7, 7.1, 7.3, and 8.3 updated. | Salam Alsaour |
 | 1.7 | Oct 29, 2026 | Increment 5: on phones the menu folds behind a button (Section 8.2), found while taking the user guide's screenshots. | Salam Alsaour |
 | 1.8 | Nov 14, 2026 | CR-12: aligned with the build while writing the SDD: Python 3.11 and the hand-written service worker (1.3), the module layout (2.2), the `embed_missing` job (5.3), and the skill extraction scan (6.1). SDD 1.1 ([Project 6](../Project_6_SDD/InternSync_SDD.md)) presents this design on the official 2026 course template. | Salam Alsaour |
+| 1.9 | Dec 7, 2026 | CR-14: the hosted system at `internsync.tech` runs on the self-hosted option on one AWS Lightsail server since Nov 3, 2026 (Section 3.3); the reference deployment stays prepared. | Salam Alsaour |
 
 **Related documents**
 
@@ -174,8 +175,8 @@ The SRS v1.0 assumed one Linux VM, and the first diagram pack recommended Railwa
 |:---|:---|:---|
 | Local development | `db` (pgvector/pgvector, PostgreSQL 17), `api` (FastAPI with hot reload), `web` (Vite dev server), `mailpit` (catches all email) | `docker compose up` |
 | CI | PostgreSQL service container, backend tests with coverage, frontend lint, tests, and build, OpenAPI client check | GitHub Actions on every pull request |
-| Reference (demo) | Vercel + Hugging Face Space + Supabase + Gmail SMTP | Deployed on merge to `main` |
-| Self-hosted (NFR-PRT-02) | `caddy` (automatic HTTPS, serves the PWA, proxies `/api`), `api`, `db`, a file volume | `docker compose -f compose.prod.yml up -d` on any Linux server with at least 2 vCPU and 4 GB RAM |
+| Reference (demo) | Vercel + Hugging Face Space + Supabase + Gmail SMTP | Prepared, not switched on; deployed on merge to `main` once switched on |
+| Self-hosted (NFR-PRT-02); **the hosted system** at `https://internsync.tech` since Nov 3, 2026 (CR-14) | `web` (Caddy: automatic HTTPS, redirect from HTTP and `www`, the security headers, serves the PWA, proxies `/api`), `api`, `db`, a file volume, a nightly backup | `docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build` on one AWS Lightsail server ([deploy/README.md](../../deploy/README.md)); any Linux server with at least 2 vCPU and 4 GB RAM works |
 
 The storage adapter is chosen by `STORAGE_BACKEND=supabase|local`. Locally and when self-hosted, files live in a Docker volume outside any web root (NFR-SEC-04).
 

@@ -12,7 +12,7 @@ CSC 305 – Software Engineering, Imam Abdulrahman Bin Faisal University, Semest
 - **Increment 4** is built and tested ([test report](docs/Increments/Increment_4/04_Test_Report.md)): completion certificates with a QR code and a public check page, the student's evaluation of the company and the job-offer survey, the leniency alert, anonymization of closed cycles after the retention period, and an offline mode (pages opened earlier stay readable, drafts typed offline are saved when the connection returns). The release checks ran: browser tests on three engines, the ZAP scan, a load test, and held-out AI sets. User acceptance testing is prepared ([plan](docs/Increments/Increment_4/05_UAT_Plan.md)).
 - **Increment 5** prepares the final delivery: the [final report](docs/Final_Report.md), the [requirements status](docs/Requirements_Status.md), the [user guide](docs/User_Guide.md), the [demonstration script](docs/Demo_Script.md), the [presentation](https://claude.ai/artifact/3KnHXL8q7QgWXN1xwaynKp), and the submission files in `docs/Final_Submission/`. On phones the menu now folds behind a button.
 - **Results:** every measured result of the project is in [docs/Key_Results.md](docs/Key_Results.md).
-- **Deployment:** the zero-cost reference deployment is prepared and is switched on from a checklist ([docs/Deployment.md](docs/Deployment.md)).
+- **Deployment:** the system is live at https://internsync.tech, on one self-hosted server (AWS Lightsail) with HTTPS ([deploy/README.md](deploy/README.md), CR-14). The zero-cost reference deployment stays prepared as the alternative ([docs/Deployment.md](docs/Deployment.md)).
 
 ## Run Locally
 
