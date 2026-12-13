@@ -1,7 +1,7 @@
 # InternSync – Final Report
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam Abdulrahman Bin Faisal University  
-**Version 1.3 · Dec 13, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
+**Version 1.4 · Dec 13, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
 
 ## 1. Summary
 
@@ -18,7 +18,7 @@ CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam 
 | Size | 175 API endpoints, 49 database tables, 47 screens, 1,016 texts in each language |
 | Architecture | React web app (installable, with an offline mode) → FastAPI API with scheduled jobs and an on-server embedding model → PostgreSQL with pgvector; files in private storage ([Design](Design/InternSync_Design.md), Section 2) |
 | AI | Skill extraction from CVs; matching with a multilingual model (multilingual-e5-small) plus rules; similarity between reports. Every AI result is advisory and explained |
-| Hosting | Live at https://internsync.tech on one self-hosted server (AWS Lightsail, Docker Compose, Caddy with HTTPS) since Nov 3, 2026 (CR-14); the zero-cost reference deployment (Vercel, Hugging Face Spaces, Supabase, Gmail) prepared as the alternative; local Docker Compose for development and demonstrations ([Deployment](Deployment.md)) |
+| Hosting | Live at https://internsync.tech on one self-hosted server (AWS Lightsail, Docker Compose, Caddy with HTTPS) since Nov 3, 2026 (CR-14), updating itself from `main` (CR-17); the zero-cost reference deployment (Vercel, Hugging Face Spaces, Supabase, Gmail) prepared as the alternative; local Docker Compose for development and demonstrations ([Deployment](Deployment.md)) |
 
 ## 3. How It Was Built
 
@@ -67,6 +67,7 @@ Design took longer than planned because CR-05 widened the scope from one college
 | CR-14 | The hosted system on one self-hosted server at `internsync.tech` |
 | CR-15 | Interface refresh: a public landing page, pictures of people, companies, and universities, a company profile page, and layouts that grow with the screen |
 | CR-16 | Team of five members: Khalid Alajmi left the team, and his tasks moved to the other members |
+| CR-17 | The hosted server updates itself from `main` within 5 minutes of a merge |
 
 Details and the documents each change affected are in [Change_Requests.md](Change_Requests.md).
 
@@ -184,3 +185,4 @@ The SPMP (Section 2) planned the roles of the five members of Group 3. This tabl
 | 1.1 | Dec 7, 2026 | CR-12 to CR-14 in the changes; the hosted system at `internsync.tech` (CR-14); NFR-SEC-01 checked, two requirements open |
 | 1.2 | Dec 7, 2026 | CR-15 and CR-16 in the changes (pictures, company profile, public landing page); test, permission, and size figures updated |
 | 1.3 | Dec 13, 2026 | Section 12, team contributions; the presentation as PDF and PowerPoint in `Final_Submission/`; the [final package](Final_Package.md) |
+| 1.4 | Dec 13, 2026 | CR-17 in the changes and in the hosting row: the hosted server updates itself |

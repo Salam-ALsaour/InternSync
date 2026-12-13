@@ -13,7 +13,7 @@ CSC 305 – Software Engineering, Imam Abdulrahman Bin Faisal University, Semest
 - **Increment 5** prepares the final delivery: the [final report](docs/Final_Report.md), the [requirements status](docs/Requirements_Status.md), the [user guide](docs/User_Guide.md), the [demonstration script](docs/Demo_Script.md), the [presentation](docs/Presentation/README.md), and the submission files in `docs/Final_Submission/`, listed item by item in the [final package](docs/Final_Package.md). On phones the menu now folds behind a button.
 - **Interface refresh (CR-15):** a public landing page with the training companies, their open opportunities, and the universities; photos of people, and logos and cover pictures of companies and universities; a company profile page; every page restyled for phones and for large screens up to 2K.
 - **Results:** every measured result of the project is in [docs/Key_Results.md](docs/Key_Results.md).
-- **Deployment:** the system is live at https://internsync.tech, on one self-hosted server (AWS Lightsail) with HTTPS ([deploy/README.md](deploy/README.md), CR-14). The zero-cost reference deployment stays prepared as the alternative ([docs/Deployment.md](docs/Deployment.md)).
+- **Deployment:** the system is live at https://internsync.tech, on one self-hosted server (AWS Lightsail) with HTTPS ([deploy/README.md](deploy/README.md), CR-14). It updates itself within 5 minutes of a merge to `main` (CR-17). The zero-cost reference deployment stays prepared as the alternative ([docs/Deployment.md](docs/Deployment.md)).
 
 ## Run Locally
 

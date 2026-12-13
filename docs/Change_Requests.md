@@ -20,6 +20,7 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 | CR-14 | Dec 7, 2026 | The hosted system runs on one self-hosted server (AWS Lightsail) at `internsync.tech`; the zero-cost reference deployment stays prepared | Approved |
 | CR-15 | Dec 7, 2026 | Interface refresh: a public landing page, pictures of people, companies, and universities, a company profile page, and layouts that grow with the screen | Approved |
 | CR-16 | Dec 7, 2026 | Team of five: Khalid Alajmi left the team; his tasks and test cases moved to Salam Alsaour and Ali Alghafly | Approved |
+| CR-17 | Dec 13, 2026 | The hosted server updates itself from `main` within 5 minutes of a merge | Approved |
 
 ## CR-01 – Zero-cost reference deployment
 
@@ -328,3 +329,22 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
   - Not changed: the documents as submitted earlier (Proposal, SPMP 1.0, SRS 1.3, and the `old/` folders), which keep the team of their date.
 - **Effect on schedule:** none.
 - **Decision:** approved.
+
+## CR-17 – The hosted server updates itself
+
+- **Requested by:** Salam Alsaour, Dec 13, 2026, after finding that https://internsync.tech still ran the web app built on Nov 8, 2026, without the quick demo sign-in (CR-13) and the landing page (CR-15), because nobody had pulled and rebuilt it since.
+- **Change:** no requirement changes.
+  - `deploy/auto_update.sh` runs every 5 minutes from cron on the server. When `main` on GitHub has new commits, it pulls them (fast-forward only, so a file changed on the server is never overwritten), rebuilds and restarts what changed, restarts Caddy when its `Caddyfile` changed, waits for the API's health check, loads any new showcase data (`python -m app.seed --showcase`, which adds only what is missing), and removes the images the rebuild replaced.
+  - A change that does not touch the site (documents, Markdown files, GitHub workflows) is only pulled. One run at a time. If a build fails, the site keeps running the previous version and that commit is not tried again; the next commit is.
+  - The commit that went live is kept in `deploy/backups/deployed-commit`, and each update writes a few lines to `deploy/backups/update.log`.
+  - Tested on a copy of the repository with stand-ins for Docker: the first run, nothing new, documents only, a code change, a `Caddyfile` change, a failed build and the commit after it, a file changed on the server, an API that does not start, and an update that changes the script itself. The health check was run against the API container, and the lock on Linux.
+- **Reason:** a merge to `main` should reach the hosted site without waiting for someone to sign in to the server. The repository is public, so the server pulls without a password and no key to the server is kept on GitHub.
+- **Setup on the running server (once, by Ahmed Kanaan):** `git pull`, then add the cron line of [deploy/README.md](../deploy/README.md), First Setup, step 7. The first run then rebuilds the site and loads the showcase data.
+- **Cost:** none.
+- **Affected:**
+  - [deploy/README.md](../deploy/README.md): First Setup, step 7, and Updates.
+  - [Deployment](Deployment.md) (version 1.6) and design document 3.3 (version 1.11).
+  - [Final report](Final_Report.md) (version 1.4), [Final package](Final_Package.md), [Demonstration script](Demo_Script.md) (version 1.4), and the [README](../README.md), Status.
+  - Not changed: the submitted course documents (SDD 1.1, STS 1.1, Mid Status Report 1.1).
+- **Effect on schedule:** none.
+- **Decision:** approved. Deployment 1.6, design 1.11.

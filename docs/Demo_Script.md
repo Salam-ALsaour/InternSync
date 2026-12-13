@@ -1,6 +1,6 @@
 # InternSync – Final Demonstration Script
 
-**Version 1.3 · Dec 13, 2026 · Milestone M7 (Dec 15, 2026)**
+**Version 1.4 · Dec 13, 2026 · Milestone M7 (Dec 15, 2026)**
 
 A 15-minute demonstration that shows one function of each increment, on the local Docker stack with fresh demo data. All demo accounts use the password `Demo-2026-pass`.
 
@@ -63,7 +63,7 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 | What does the similarity check miss? | Reworded copies: Key Results, Section 3; [Increment 4 test report](Increments/Increment_4/04_Test_Report.md), Section 5 |
 | How is access controlled? | Design 7.2 and the permission matrix (175 endpoints × every role) |
 | What does it cost to run? | Nothing: [Deployment](Deployment.md), Section 7 |
-| What changed from the plan? | [Change requests](Change_Requests.md) CR-01 to CR-16; [Final report](Final_Report.md), Section 5 |
+| What changed from the plan? | [Change requests](Change_Requests.md) CR-01 to CR-17; [Final report](Final_Report.md), Section 5 |
 | Which requirements are tested? | [Requirements status](Requirements_Status.md) |
 
 ## 5. Recording the Demonstration Video
@@ -83,3 +83,4 @@ If a video of the demonstration is asked for, record Section 2 from 2:00 to 12:3
 | 1.1 | Dec 7, 2026 | Quick demo sign-in on the login page (CR-13); rehearsed on fresh demo data on Dec 7 |
 | 1.2 | Dec 7, 2026 | The demonstration opens on the landing page (CR-15); figures updated |
 | 1.3 | Dec 13, 2026 | The slides from `Final_Submission/`; Section 5, recording the demonstration video |
+| 1.4 | Dec 13, 2026 | Change requests up to CR-17 in the questions table |
