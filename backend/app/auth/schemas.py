@@ -31,6 +31,7 @@ class MeOut(BaseModel):
     idle_timeout_minutes: int = 30
     organization: OrganizationOut
     photo_url: str | None = None  # CR-15
+    student_stage: str | None = None  # CR-18: where a student is in the journey (app.dashboard.journey)
 
 
 class LoginIn(BaseModel):

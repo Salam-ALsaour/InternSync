@@ -1,6 +1,6 @@
-# InternSync – Diagram Pack (v1.3)
+# InternSync – Diagram Pack (v1.4)
 
-Requirements and design diagrams, consistent with [SRS v1.6](../Project_4_SRS/InternSync_SRS.md), [SPMP v1.7](../Project_3_SPMP/InternSync_SPMP.md), the [design document](../Design/InternSync_Design.md), and the [SDD](../Project_6_SDD/InternSync_SDD.md).
+Requirements and design diagrams, consistent with [SRS v1.8](../Project_4_SRS/InternSync_SRS.md), [SPMP v1.7](../Project_3_SPMP/InternSync_SPMP.md), the [design document](../Design/InternSync_Design.md), and the [SDD](../Project_6_SDD/InternSync_SDD.md).
 
 - `png/` and `svg/` hold the figures; `source/` holds their editable sources.
 - `InternSync_Diagrams.pdf` is the printable pack, built by `source/build_pack.py`.

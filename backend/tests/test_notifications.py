@@ -44,15 +44,16 @@ def test_at_not_05_application_and_placement_events(client, w, f, db):
     st, cs, co = f.headers(w.stA), f.headers(w.cs1), f.headers(w.coA1)
     application = ok(client.post(f"{API}/vacancies/{w.vac.id}/applications", headers=st), 201)
     assert events(db, w.cs1) == ["application.received"]
-    ok(client.post(f"{API}/applications/{application['id']}/accept", headers=cs))
-    assert events(db, w.stA) == ["application.decided.accepted"]
-    assert events(db, w.coA1) == ["application.accepted"]
     other = f.vacancy(w.cs1, [w.cs_major], title="Second vacancy")
     f.commit()
     ok(client.post(f"{API}/vacancies/{other.id}/applications", headers=st), 201)
+    ok(client.post(f"{API}/applications/{application['id']}/accept", headers=cs))
+    # CR-18: the acceptance withdraws the student's other applications at once
+    assert events(db, w.stA) == ["application.decided.accepted", "application.withdrawn_auto"]
+    assert events(db, w.coA1) == ["application.accepted"]
     ok(client.post(f"{API}/placements", headers=co, json={"application_id": application["id"],
                                                          "academic_supervisor_id": str(w.asA1.id)}), 201)
-    assert events(db, w.stA)[-2:] == ["application.withdrawn_auto", "placement.confirmed"]
+    assert events(db, w.stA)[-1] == "placement.confirmed"
     assert events(db, w.asA1) == ["placement.confirmed"]
     assert events(db, w.cs1)[-1] == "placement.confirmed"
 

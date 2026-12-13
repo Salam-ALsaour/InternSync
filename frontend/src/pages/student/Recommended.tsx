@@ -9,6 +9,7 @@ import { Icon } from "../../components/icons";
 import { OrgLogo } from "../../components/media";
 import { Advisory, Button, Card, Chip, Empty, ErrorBox, Loading, Notice } from "../../components/ui";
 import { formatDateTime, nameOf } from "../../lib/format";
+import { RatingLine } from "./Rating";
 
 type Item = S<"MatchItem">;
 
@@ -67,6 +68,7 @@ function MatchCard({ item, rank }: { item: Item; rank: number }) {
               <span className="inline-flex items-center gap-1"><Icon name="mapPin" className="h-4 w-4" />{v.city}</span>
               {v.company_industry && <span className="inline-flex items-center gap-1"><Icon name="layers" className="h-4 w-4" />{t(`industry.${v.company_industry}`)}</span>}
               <span className="inline-flex items-center gap-1"><Icon name="calendar" className="h-4 w-4" />{t("vacancy.deadline")} <span dir="ltr">{formatDateTime(v.application_deadline)}</span></span>
+              <RatingLine r={v.company_rating} />
             </p>
           </div>
         </div>

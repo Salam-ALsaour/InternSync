@@ -1,7 +1,7 @@
 # InternSync – System Design Document
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Section 5MA1 · Group 3  
-Tasks T2 (System design) and T3 (UI design) · Milestone M2 · Version 1.11 · December 13, 2026
+Tasks T2 (System design) and T3 (UI design) · Milestone M2 · Version 1.12 · December 14, 2026
 
 | **Version** | **Date** | **Description** | **Author** |
 |:--:|:--:|:---|:--:|
@@ -17,6 +17,7 @@ Tasks T2 (System design) and T3 (UI design) · Milestone M2 · Version 1.11 · D
 | 1.9 | Dec 7, 2026 | CR-14: the hosted system at `internsync.tech` runs on the self-hosted option on one AWS Lightsail server since Nov 3, 2026 (Section 3.3); the reference deployment stays prepared. | Salam Alsaour |
 | 1.10 | Dec 7, 2026 | CR-15: pictures and the company profile (modules `media` and `showcase` in 2.2, the new columns in 4.2 and 4.3.1, profile photos in the anonymization of 4.5, pictures in 5.5 and 7.3); the landing page and the company profile page, the refreshed design system, and the routes (8.1 – 8.3); traceability (9). | Salam Alsaour |
 | 1.11 | Dec 13, 2026 | CR-17: the hosted server updates itself from `main` every 5 minutes (Section 3.3). | Salam Alsaour |
+| 1.12 | Dec 14, 2026 | CR-18: one acceptance at a time (the withdrawal reason `accepted_elsewhere`, migration 0008, Table 5.2, Figure 4d); the setting `feedback.public_min_answers` and the anonymous company rating shown to students (Tables 4.1 and 4.4, 4.3.6); the student's journey on the dashboard and the menu by stage (2.2, 5.7, 8.3); the account page opened from the header (8.3). | Salam Alsaour |
 
 **Related documents**
 
@@ -113,9 +114,9 @@ Each module is a Python package under `backend/app/` with the same files: `route
 | `reports` | Report slots, versions, attachments, reviews, comments | `report_slots`, `report_versions`, `report_attachments`, `report_reviews`, `report_comments` | FR-REP-01 – 07, FR-WFL-01 |
 | `similarity` | Passages, similarity checks, supervisor decisions | `report_passages`, `similarity_checks`, `similarity_matches` | FR-SIM-01 – 03 |
 | `attendance` | Weekly attendance, unlocks | `attendance_weeks` | FR-ATT-01 – 04 |
-| `evaluations` | Periodic and final evaluations, student evaluation of the company, outcome survey | `evaluations`, `evaluation_scores`, `company_evaluations`, `outcome_surveys` | FR-EVL-01 – 05, FR-DSH-03 |
+| `evaluations` | Periodic and final evaluations, student evaluation of the company and its anonymous averages for students (CR-18), outcome survey | `evaluations`, `evaluation_scores`, `company_evaluations`, `outcome_surveys` | FR-EVL-01 – 05, FR-DSH-03 |
 | `grades` | Grade entry, computation, approval workflow | `grades`, `grade_component_scores` | FR-WFL-02 – 07 |
-| `dashboards` | Pending actions, cycle and platform statistics, leniency alerts | (read-only queries) | FR-DSH-01 – 05 |
+| `dashboards` | Pending actions, cycle and platform statistics, leniency alerts; the student's journey (`dashboard/journey.py`, CR-18) | (read-only queries) | FR-DSH-01 – 05 |
 | `exports` | Grade sheet, term summary, training record | `files` | FR-EXP-01 – 03 |
 | `certificates` | Issue, revoke, public verification | `certificates` | FR-CER-01 – 03 |
 | `notifications` | In-app list, email and push delivery, push subscriptions | `notifications`, `push_subscriptions` | FR-NOT-01 – 06, FR-PWA-02 |
@@ -236,6 +237,8 @@ The data model has 49 tables in four diagrams. Crow's-foot notation; orange colu
 ![Figure 6c – ERD: reports, similarity, attendance, evaluations, grades, and certificates](../InternSync_Diagrams/png/06c_erd_training_grading.png)
 
 ![Figure 6d – ERD: verification and platform services (tokens, sessions, files, notifications, audit, settings, jobs)](../InternSync_Diagrams/png/06d_erd_platform.png)
+
+**Changes in version 1.12 (CR-18):** `applications.withdraw_reason` gained `accepted_elsewhere` (migration 0008); no table or column was added.
 
 **Changes in version 1.10 (CR-15):** `users` gained `photo_file_id`; `companies` gained `industry`, `about`, `logo_file_id`, and `cover_file_id`; `universities` gained `logo_file_id` and `cover_file_id`; `files.purpose` gained `photo`, `logo`, and `cover` (migration 0007). Figures 6a and 6d do not show these optional columns.
 
@@ -492,6 +495,7 @@ Partial UQ (college_id) where role = `coordinator`, verification_status = `verif
 | `similarity.threshold` | 0.30 | FR-SIM-02 |
 | `similarity.passage_cosine` / `similarity.ngram_size` / `similarity.ngram_containment` | 0.90 / 5 / 0.5 | Section 6.3 |
 | `dashboard.leniency_min_evaluations` / `dashboard.leniency_delta` | 5 / 0.8 | FR-DSH-04 |
+| `feedback.public_min_answers` | 3 | FR-EVL-05 (answers needed before students see a company's averages, CR-18) |
 | `verification.document_retention_days` | 30 | FR-ORG-08 |
 | `auth.registrations_per_ip_hour` | 5 | Section 7.1 |
 
@@ -605,7 +609,7 @@ Partial UQ (college_id) where role = `coordinator`, verification_status = `verif
 | vacancy_id | uuid | NN, FK; UQ (vacancy_id, student_id) | No duplicates (FR-VAC-04) |
 | student_id | uuid | NN, FK `users` | |
 | status | text | NN, CHECK in (`submitted`, `accepted`, `declined`, `withdrawn`, `placed`, `placement_cancelled`) | Active = `submitted` or `accepted` |
-| withdraw_reason | text | CHECK in (`student`, `placed_elsewhere`, `vacancy_closed`) | |
+| withdraw_reason | text | CHECK in (`student`, `placed_elsewhere`, `vacancy_closed`, `accepted_elsewhere`) | `accepted_elsewhere`: another company accepted the student (CR-18, migration 0008) |
 | fit_score | numeric(5,2) | | Snapshot at application time |
 | match_mode | text | CHECK in (`semantic`, `basic`) | |
 | model_version | text | | NFR-AI-02 |
@@ -793,7 +797,7 @@ Partial UQ (college_id) where role = `coordinator`, verification_status = `verif
 | criterion_id | uuid | PK, FK `rubric_criteria` | Must belong to the placement's cycle (FR-EVL-02) |
 | score | smallint | NN, CHECK 1–5 | |
 
-**`company_evaluations`**: the student's evaluation of the training entity (FR-EVL-05). Never visible to company supervisors.
+**`company_evaluations`**: the student's evaluation of the training entity (FR-EVL-05). Never visible to company supervisors. Students see only the anonymous averages of a company over all its non-cancelled placements, once `feedback.public_min_answers` students have answered, and never a comment (Section 4.4, CR-18).
 
 | **Column** | **Type** | **Constraints** | **Notes** |
 |:---|:---|:---|:---|
@@ -918,6 +922,10 @@ A trigger raises an error on `UPDATE` and `DELETE`, and the application's databa
 | **Value** | **Computed from** | **SRS** |
 |:---|:---|:---|
 | Active applications of a student | `applications` with status `submitted` or `accepted` | FR-VAC-04 |
+| Whether a student may apply (CR-18) | No `accepted` application and no non-cancelled placement in the cycle | FR-VAC-04, FR-VAC-06 |
+| Rating of a company shown to students (CR-18) | Means of the four ratings of `company_evaluations` over the company's non-cancelled placements, their overall mean, and the share who would recommend it; only from `feedback.public_min_answers` answers | FR-EVL-05 |
+| Stage of a student's journey (CR-18) | `verification_status`, the enrolment in an open cycle, an `accepted` application, and the placement with its grade and certificate: pending, rejected, not enrolled, searching, accepted, in training, or completed | FR-DSH-01 |
+| Whether a college has a Coordinator (CR-18) | A verified, active Coordinator of the college; returned with the colleges at registration | FR-ORG-02 |
 | Eligibility and its reason | Student verified and enrolled in an open cycle; vacancy published, before its deadline, and open to the student's university (`vacancy_universities`); `vacancy_majors`; `min_gpa`; `training_type` equal to the type of the student's cycle (CR-06) | FR-MAT-03, FR-VAC-02, FR-VAC-04 |
 | Attendance percentage | Σ attended_days ÷ Σ scheduled_days over recorded weeks | FR-ATT-03 |
 | Dashboard counts and cycle statistics | Live queries (Section 5.7) | FR-DSH-01, FR-DSH-02 |
@@ -963,9 +971,10 @@ When a vacancy closes, its remaining active applications become `withdrawn` with
 
 | **From** | **Action** | **Actor** | **Guard** | **To** | **Notifications** |
 |:---|:---|:---|:---|:---|:---|
-| – | apply | ST | Verified and enrolled in an open cycle; vacancy published, open to the student's university, and before its deadline; eligible; no earlier application; fewer than `applications.max_active` active | `submitted` | CS: new applicant |
+| – | apply | ST | Verified and enrolled in an open cycle; vacancy published, open to the student's university, and before its deadline; eligible; no earlier application; fewer than `applications.max_active` active; no `accepted` application and no placement in the cycle (CR-18) | `submitted` | CS: new applicant |
 | `submitted` | withdraw | ST | – | `withdrawn` | – |
-| `submitted` | accept / decline | CS (own vacancy) or Company Admin | – | `accepted` / `declined` | ST: application decided; CO of the student: applicant accepted |
+| `submitted` | accept / decline | CS (own vacancy) or Company Admin | Accept: the student has no other `accepted` application (CR-18) | `accepted` / `declined` | ST: application decided; CO of the student: applicant accepted |
+| `submitted` | (automatic) | system | Another application of the student accepted; reason `accepted_elsewhere` (CR-18) | `withdrawn` | ST, with the reason |
 | `accepted` | confirm placement | CO of the student's college | No other non-cancelled placement for the student in the cycle; free seat; AS of the same college; CS of the vacancy's company | `placed` | ST, CS, AS: placement confirmed |
 | `submitted`, `accepted` | (automatic) | system | Another placement of the student confirmed, or vacancy closed | `withdrawn` | ST |
 | `placed` | cancel placement | CO | Reason required | `placement_cancelled` | ST, CS, AS |
@@ -1083,7 +1092,7 @@ Counts are live queries, so they always equal the database (FR-DSH-01 acceptance
 
 | **Role** | **Pending actions** |
 |:---|:---|
-| ST | Reports due in the next 7 days or overdue and not closed; revisions requested; applications by status; evaluation of the company and survey (from the training end date or the Final grade, whichever comes first) |
+| ST | The journey (CR-18): the stage (Section 4.4), who acts next (the Coordinator of the college by name while the account is pending), and the card of the stage: the confirmed placement with both supervisors and dates, or, once completed, the certificate and the final grade first. Only the counts of the stage are shown: applications by status (searching, accepted); reports due in the next 7 days or overdue and not closed, and revisions requested (in training); evaluation of the company and survey (from the training end date or the Final grade, whichever comes first) |
 | CS | Applicants to review on own vacancies (the Company Admin: on all the company's vacancies); ended weeks without attendance (overdue after `attendance.pending_after_days`); evaluations due within 7 days or overdue |
 | AS | Submitted reports not yet reviewed; flagged similarity checks without a decision; grades in `draft` whose preconditions are met |
 | CO | Student verification requests of the college; accepted applications of the college's students without a placement; grades `submitted`; escalations (items overdue 3 days or more) |
@@ -1211,7 +1220,7 @@ The wireframes are a clickable prototype made in Claude Design: [InternSync Wire
 
 Not yet drawn: the student's evaluation of the company and the outcome survey (FR-EVL-05, FR-DSH-03, both Could), the notification list, and the Platform Admin's audit view (the same layout as `CO_Audit`, limited to accounts, organizations, and verification).
 
-The landing page and the company profile page (CR-15) have no wireframe; they were designed in code on the design system of Section 8.2.
+The landing page and the company profile page (CR-15), and the student's journey on the dashboard and the account page (CR-18), have no wireframe; they were designed in code on the design system of Section 8.2.
 
 ### 8.2 Design System
 
@@ -1241,7 +1250,9 @@ The landing page and the company profile page (CR-15) have no wireframe; they we
   - CO: `/coordinator` (dashboard), `/coordinator/students` (verification), `/coordinator/supervisors`, `/coordinator/cycles`, `/coordinator/placements`, `/coordinator/grades`, `/coordinator/exports`, `/coordinator/audit`.
   - PA: `/platform` (dashboard), `/platform/verifications`, `/platform/organizations`, `/platform/settings`, `/platform/audit`.
   - Public: `/` (the landing page, CR-15; a signed-in user goes to their dashboard), `/register`, `/verify/:code`.
-  - Shared: `/login`, `/confirm/:token`, `/invite/:token`, `/reset/:token`, `/verification` (own request status), `/notifications`.
+  - Shared: `/login`, `/confirm/:token`, `/invite/:token`, `/reset/:token`, `/verification` (own request status), `/notifications`, `/account` (own photo and details for every role except the student, CR-18).
+- **The user in the header (CR-18):** the user's photo, name, and role sit only in the header, and a click opens `/student/profile` for a student or `/account` for the other roles; the sidebar holds the menu and the logout button.
+- **Student menu by stage (CR-18):** the menu shows the pages of the journey's current stage: Vacancies before and during the search, My applications while searching or accepted, My training (reports and grade) and the evaluation of the company during and after the training. The vacancies page stays open by its address; once the student is accepted it shows why applying is closed and hides the Apply button and the ranked list.
 - **Layout:** `dir` and `lang` on `<html>` follow the selected language. Spacing uses logical properties (`ms-`, `me-`, `ps-`, `pe-`), and directional icons are mirrored in Arabic.
 - **Status chips:** text plus colour, never colour alone. AI results sit in a panel labelled "Advisory" (4.1 of the SRS).
 - **Task length:** report submission, attendance, and evaluation each fit in at most 3 screens (NFR-USA-02); "Full attendance" is one button.

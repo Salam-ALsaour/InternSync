@@ -14,6 +14,7 @@ class CollegeOut(BaseModel):
     name_en: str
     name_ar: str
     is_active: bool
+    has_coordinator: bool = False  # CR-18: a verified coordinator verifies the college's students
 
 
 class UniversityOut(BaseModel):

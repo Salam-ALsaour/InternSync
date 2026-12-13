@@ -9820,6 +9820,11 @@
      "is_active": {
       "type": "boolean",
       "title": "Is Active"
+     },
+     "has_coordinator": {
+      "type": "boolean",
+      "title": "Has Coordinator",
+      "default": false
      }
     },
     "type": "object",
@@ -10475,6 +10480,96 @@
     },
     "type": "object",
     "title": "CompanyPatch"
+   },
+   "CompanyRating": {
+    "properties": {
+     "answers": {
+      "type": "integer",
+      "title": "Answers"
+     },
+     "min_answers": {
+      "type": "integer",
+      "title": "Min Answers"
+     },
+     "shown": {
+      "type": "boolean",
+      "title": "Shown"
+     },
+     "overall": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Overall"
+     },
+     "learning_opportunities": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Learning Opportunities"
+     },
+     "supervision_quality": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Supervision Quality"
+     },
+     "work_environment": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Work Environment"
+     },
+     "relevance_to_major": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Relevance To Major"
+     },
+     "recommend_rate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Recommend Rate"
+     }
+    },
+    "type": "object",
+    "required": [
+     "answers",
+     "min_answers",
+     "shown"
+    ],
+    "title": "CompanyRating",
+    "description": "CR-18: the anonymous averages (1 – 5) of the students' evaluations of the company; only the count below\n`min_answers` answers."
    },
    "CompanyRatingFigures": {
     "properties": {
@@ -11465,6 +11560,16 @@
       },
       "type": "array",
       "title": "Items"
+     },
+     "journey": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Journey"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "type": "object",
@@ -12623,6 +12728,333 @@
     ],
     "title": "InviteIn"
    },
+   "Journey": {
+    "properties": {
+     "stage": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "rejected",
+       "not_enrolled",
+       "searching",
+       "accepted",
+       "in_training",
+       "completed"
+      ],
+      "title": "Stage"
+     },
+     "college_en": {
+      "type": "string",
+      "title": "College En"
+     },
+     "college_ar": {
+      "type": "string",
+      "title": "College Ar"
+     },
+     "university_en": {
+      "type": "string",
+      "title": "University En"
+     },
+     "university_ar": {
+      "type": "string",
+      "title": "University Ar"
+     },
+     "coordinator": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Ref"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "cycle": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JourneyCycle"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "submitted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Submitted At"
+     },
+     "no_open_cycle": {
+      "type": "boolean",
+      "title": "No Open Cycle",
+      "default": false
+     },
+     "accepted": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JourneyAccepted"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "placement": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JourneyPlacement"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "certificate": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JourneyCertificate"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "stage",
+     "college_en",
+     "college_ar",
+     "university_en",
+     "university_ar"
+    ],
+    "title": "Journey",
+    "description": "CR-18: the student's stage and what the home page shows for it."
+   },
+   "JourneyAccepted": {
+    "properties": {
+     "application_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Application Id"
+     },
+     "vacancy_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Vacancy Id"
+     },
+     "vacancy_title": {
+      "type": "string",
+      "title": "Vacancy Title"
+     },
+     "company_name": {
+      "type": "string",
+      "title": "Company Name"
+     },
+     "company_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Logo Url"
+     },
+     "decided_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decided At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "application_id",
+     "vacancy_id",
+     "vacancy_title",
+     "company_name"
+    ],
+    "title": "JourneyAccepted"
+   },
+   "JourneyCertificate": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Issued At"
+     },
+     "file_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "File Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "code",
+     "status",
+     "issued_at",
+     "file_id"
+    ],
+    "title": "JourneyCertificate"
+   },
+   "JourneyCycle": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "type": {
+      "type": "string",
+      "title": "Type"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "type"
+    ],
+    "title": "JourneyCycle"
+   },
+   "JourneyPlacement": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "vacancy_title": {
+      "type": "string",
+      "title": "Vacancy Title"
+     },
+     "company_name": {
+      "type": "string",
+      "title": "Company Name"
+     },
+     "company_logo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Company Logo Url"
+     },
+     "cycle_name": {
+      "type": "string",
+      "title": "Cycle Name"
+     },
+     "training_start": {
+      "type": "string",
+      "format": "date",
+      "title": "Training Start"
+     },
+     "training_end": {
+      "type": "string",
+      "format": "date",
+      "title": "Training End"
+     },
+     "training_over": {
+      "type": "boolean",
+      "title": "Training Over",
+      "default": false
+     },
+     "company_supervisor": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Ref"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "academic_supervisor": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Ref"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "grade_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grade Status"
+     },
+     "grade_total": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grade Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "vacancy_title",
+     "company_name",
+     "cycle_name",
+     "training_start",
+     "training_end"
+    ],
+    "title": "JourneyPlacement"
+   },
    "Leniency": {
     "properties": {
      "cycle_id": {
@@ -12993,6 +13425,17 @@
        }
       ],
       "title": "Photo Url"
+     },
+     "student_stage": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Student Stage"
      }
     },
     "type": "object",
@@ -16570,6 +17013,16 @@
        }
       ],
       "title": "Company Industry"
+     },
+     "company_rating": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CompanyRating"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "type": "object",
@@ -16929,6 +17382,16 @@
        }
       ],
       "title": "Already Applied"
+     },
+     "company_rating": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CompanyRating"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "type": "object",

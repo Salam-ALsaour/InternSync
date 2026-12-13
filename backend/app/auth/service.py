@@ -21,6 +21,7 @@ from app.core.security import (
     password_is_strong,
     verify_password,
 )
+from app.dashboard import journey
 from app.models import (
     AccountToken,
     College,
@@ -349,6 +350,7 @@ def me(db: Session, user: User) -> dict:
             "language": user.language, "consent_required": user.consent_at is None,
             "verification_status": user.verification_status, "is_company_admin": user.is_company_admin,
             "organization": organization(db, user), "photo_url": images.url(user.photo_file_id),
+            "student_stage": journey.stage(db, user),
             # the app applies the same idle limit while offline (Increment 4, RQ-2)
             "idle_timeout_minutes": settings.get(db, "auth.idle_timeout_minutes")}
 

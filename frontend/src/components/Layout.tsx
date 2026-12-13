@@ -1,5 +1,6 @@
-/** The frames of the app (Design 8.2, refreshed by CR-15). Signed in: a sidebar with each role's menu and icons, a
- *  top bar with the organization, the bell, the language, and the user; on phones and tablets the menu slides in
+/** The frames of the app (Design 8.2, refreshed by CR-15 and CR-18). Signed in: a sidebar with each role's menu and
+ *  icons, a top bar with the organization, the bell, the language, and the user, whose photo and name open their own
+ *  page (the one place for the photo, CR-18); on phones and tablets the menu slides in
  *  from the side behind a button. Signed out: the public site (landing page, certificate check) and the sign-in
  *  frame (login, registration, links from emails). */
 import { type QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -12,8 +13,7 @@ import { formatDateTime, nameOf } from "../lib/format";
 import { NEVER_SAVED } from "../lib/offline";
 import { useOnline } from "../lib/online";
 import { Icon, type IconName, MENU_ICONS } from "./icons";
-import { Avatar, OrgLogo, PictureInput } from "./media";
-import { Dialog } from "./ui";
+import { Avatar, OrgLogo } from "./media";
 
 export interface MenuItem {
   to: string;
@@ -21,14 +21,26 @@ export interface MenuItem {
   end?: boolean;
 }
 
+/** What a student's menu shows at each stage of the journey (CR-18): a step that is over leaves the menu. The profile
+ *  is not in the menu: the photo and name in the top bar open it. */
+const STUDENT_MENU: Record<string, string[]> = {
+  pending: ["vacancies"], rejected: ["vacancies"], not_enrolled: ["vacancies"],
+  searching: ["vacancies", "applications"], accepted: ["applications"],
+  in_training: ["reports", "feedback"], completed: ["reports", "feedback"],
+};
+const STUDENT_PAGES: Record<string, string> = {
+  vacancies: "/student/vacancies", applications: "/student/applications", reports: "/student/reports",
+  feedback: "/student/feedback",
+};
+
 /** Each role's menu (FR-AUT-01); the Company Admin also gets the company profile and the team (CR-15). */
-export function menuFor(role: string, isCompanyAdmin: boolean, verified: boolean): MenuItem[] {
+export function menuFor(role: string, isCompanyAdmin: boolean, verified: boolean, stage?: string | null): MenuItem[] {
   const own = verified ? [] : [{ to: "/verification", key: "verification" }];
   switch (role) {
     case "student":
-      return [{ to: "/student", key: "home", end: true }, { to: "/student/profile", key: "profile" },
-        { to: "/student/vacancies", key: "vacancies" }, { to: "/student/applications", key: "applications" },
-        { to: "/student/reports", key: "reports" }, { to: "/student/feedback", key: "feedback" }, ...own];
+      return [{ to: "/student", key: "home", end: true },
+        ...(STUDENT_MENU[stage ?? "searching"] ?? STUDENT_MENU.searching).map((key) => ({ to: STUDENT_PAGES[key], key })),
+        ...own];
     case "company_supervisor":
       return [{ to: "/company", key: "home", end: true }, { to: "/company/vacancies", key: "company_vacancies" },
         { to: "/company/trainees", key: "trainees" },
@@ -193,11 +205,11 @@ function SkipLink() {
 export function AppLayout() {
   const { t, i18n } = useTranslation();
   const me = useMe();
-  const { logout, refresh } = useAuth();
-  const queryClient = useQueryClient();
-  const [photoOpen, setPhotoOpen] = useState(false);
+  const { logout } = useAuth();
   const verified = !["pending", "rejected"].includes(me.verification_status);
-  const items = menuFor(me.role, me.is_company_admin, verified);
+  const items = menuFor(me.role, me.is_company_admin, verified, me.student_stage);
+  // CR-18: the photo and the name are in one place, the top bar, and open the user's own page
+  const profile = me.role === "student" ? "/student/profile" : "/account";
   const org = me.organization;
   const university = i18n.language === "en" ? org.university_en : org.university_ar;
   const college = i18n.language === "en" ? org.college_en : org.college_ar;
@@ -255,23 +267,8 @@ export function AppLayout() {
         </nav>
         <div className="border-t border-white/10 p-4">
           {import.meta.env.DEV && <DemoClock />}
-          <div className="flex items-center gap-3">
-            {/* every user sets their own photo here; the student also on the profile page (CR-15) */}
-            <button type="button" aria-label={t("picture.my_photo")} title={t("picture.my_photo")}
-              onClick={() => { setMenuOpen(false); setPhotoOpen(true); }}
-              className="relative shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <Avatar name={name} src={me.photo_url} size="sm" />
-              <span aria-hidden="true" className="absolute -bottom-1 -end-1 flex h-5 w-5 items-center justify-center rounded-full bg-white text-primary shadow ring-2 ring-primary-900">
-                <Icon name="pencil" className="h-3 w-3" />
-              </span>
-            </button>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">{name}</p>
-              <p className="truncate text-xs text-white/70" dir="ltr">{me.email}</p>
-            </div>
-          </div>
           <button type="button" onClick={() => void logout()}
-            className="mt-3 flex min-h-11 w-full items-center gap-3 rounded-ctl px-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white">
+            className="flex min-h-11 w-full items-center gap-3 rounded-ctl px-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white">
             <Icon name="logout" className="h-5 w-5 rtl:rotate-180" />
             {t("common.logout")}
           </button>
@@ -301,13 +298,14 @@ export function AppLayout() {
             <div className="flex items-center gap-2">
               <Bell />
               <LanguageSwitch />
-              <div className="hidden items-center gap-3 border-s border-line ps-3 md:flex">
+              <Link to={profile} title={t("account.open")} aria-label={`${name} – ${t("account.open")}`}
+                className="flex min-h-11 items-center gap-3 rounded-ctl border-s border-line ps-3 pe-2 text-start no-underline transition-colors hover:bg-primary-50">
                 <Avatar name={name} src={me.photo_url} size="sm" />
-                <div className="hidden min-w-0 xl:block">
-                  <p className="max-w-[12rem] truncate text-sm font-semibold text-ink">{name}</p>
-                  <p className="text-xs text-ink-muted">{me.is_company_admin ? t("team.company_admin") : t(`role.${me.role}`)}</p>
-                </div>
-              </div>
+                <span className="hidden min-w-0 sm:block">
+                  <span className="block max-w-[12rem] truncate text-sm font-semibold text-ink">{name}</span>
+                  <span className="block text-xs text-ink-muted">{me.is_company_admin ? t("team.company_admin") : t(`role.${me.role}`)}</span>
+                </span>
+              </Link>
             </div>
           </div>
         </header>
@@ -316,14 +314,6 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
-      <Dialog open={photoOpen} title={t("picture.my_photo")} onClose={() => setPhotoOpen(false)}>
-        <PictureInput label={t("picture.photo")} hint={t("picture.my_photo_hint")} path="/api/v1/me/photo"
-          current={me.photo_url} render={<Avatar name={name} src={me.photo_url} size="xl" />}
-          onSaved={() => {
-            void refresh();
-            void queryClient.invalidateQueries({ queryKey: ["profile"] });
-          }} />
-      </Dialog>
     </div>
   );
 }

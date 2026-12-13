@@ -46,6 +46,20 @@ class VacancyPatch(BaseModel):
     company_supervisor_id: uuid.UUID | None = None
 
 
+class CompanyRating(BaseModel):
+    """CR-18: the anonymous averages (1 – 5) of the students' evaluations of the company; only the count below
+    `min_answers` answers."""
+    answers: int
+    min_answers: int
+    shown: bool
+    overall: Decimal | None = None
+    learning_opportunities: Decimal | None = None
+    supervision_quality: Decimal | None = None
+    work_environment: Decimal | None = None
+    relevance_to_major: Decimal | None = None
+    recommend_rate: float | None = None
+
+
 class VacancyOut(BaseModel):
     id: uuid.UUID
     company_id: uuid.UUID
@@ -77,6 +91,7 @@ class VacancyOut(BaseModel):
     eligible: bool | None = None
     ineligible_reason: str | None = None
     already_applied: bool | None = None
+    company_rating: CompanyRating | None = None  # students and coordinators only (CR-18)
 
 
 class ApplicationOut(BaseModel):

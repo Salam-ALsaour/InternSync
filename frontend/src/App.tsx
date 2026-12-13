@@ -31,6 +31,7 @@ import { AcceptInvite, ConfirmEmail, ForgotPassword, ResetPassword } from "./pag
 import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
 import Verify from "./pages/public/Verify";
+import Account from "./pages/shared/Account";
 import Consent from "./pages/shared/Consent";
 import Home from "./pages/shared/Home";
 import Notifications from "./pages/shared/Notifications";
@@ -102,6 +103,7 @@ export default function App() {
       </Route>
       <Route element={<Guard unverified><AppLayout /></Guard>}>
         <Route path="/verification" element={<Verification />} />
+        <Route path="/account" element={<Account />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/student" element={<Guard roles={ST} unverified><Home /></Guard>} />
         <Route path="/student/profile" element={<Guard roles={ST} unverified><Profile /></Guard>} />

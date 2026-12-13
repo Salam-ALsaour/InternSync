@@ -1,8 +1,10 @@
 /** Browse, filter, and apply (wireframe `ST_Vacancies`, browse tab; FR-VAC-03, FR-VAC-04), with the company's logo
- *  and description on every vacancy (CR-15). The Recommended tab ranks them by fit. */
+ *  and description on every vacancy (CR-15). The Recommended tab ranks them by fit. CR-18: each opportunity shows
+ *  what former trainees thought of the company, and applying closes once a company accepts the student. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { api, type S, unwrap } from "../../api/client";
 import { Icon } from "../../components/icons";
 import { OrgLogo, OrgName } from "../../components/media";
@@ -10,7 +12,12 @@ import { Button, Card, Chip, DefList, Empty, ErrorBox, Input, Loading, Notice, P
 import { useAuth } from "../../lib/auth";
 import { formatDate, formatDateTime, nameOf } from "../../lib/format";
 import { useMajors } from "../public/Register";
+import { RatingDetails, RatingLine } from "./Rating";
 import Recommended from "./Recommended";
+
+/** Applying is open only while the student looks for training (CR-18). */
+const canApply = (stage?: string | null) => !stage || stage === "searching";
+const COMMITTED = ["accepted", "in_training", "completed"];
 
 type Vacancy = S<"VacancyOut">;
 
@@ -52,6 +59,7 @@ export function VacancyDetails({ v }: { v: Vacancy }) {
             <Icon name="external" className="h-4 w-4" />{v.company_website.replace(/^https?:\/\//, "")}
           </a>
         )}
+        <RatingDetails r={v.company_rating} />
       </aside>
     </div>
   );
@@ -70,6 +78,7 @@ function VacancyCard({ v }: { v: Vacancy }) {
     },
   });
   const verified = me?.verification_status === "verified";
+  const open_ = canApply(me?.student_stage);
   const left = v.seats - v.seats_taken;
   return (
     <article className={`rounded-card border bg-white p-5 shadow-card transition-shadow hover:shadow-lift sm:p-6 ${open ? "border-primary-200 xl:col-span-2" : "border-line"}`}>
@@ -81,13 +90,15 @@ function VacancyCard({ v }: { v: Vacancy }) {
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
             <span className="inline-flex items-center gap-1"><Icon name="mapPin" className="h-4 w-4" />{v.city}</span>
             {v.company_industry && <span className="inline-flex items-center gap-1"><Icon name="layers" className="h-4 w-4" />{t(`industry.${v.company_industry}`)}</span>}
+            <RatingLine r={v.company_rating} />
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Chip tone="accent">{t(`training.${v.training_type}`)}</Chip>
           {v.already_applied ? <Chip tone="success" icon="check">{t("vacancy.applied")}</Chip>
-            : v.eligible ? <Chip tone="success">{t("vacancy.eligible")}</Chip>
-              : <Chip tone="warning">{t(`ineligible.${v.ineligible_reason ?? "not_enrolled"}`)}</Chip>}
+            : !open_ ? null
+              : v.eligible ? <Chip tone="success">{t("vacancy.eligible")}</Chip>
+                : <Chip tone="warning">{t(`ineligible.${v.ineligible_reason ?? "not_enrolled"}`)}</Chip>}
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
@@ -99,7 +110,7 @@ function VacancyCard({ v }: { v: Vacancy }) {
       <ErrorBox error={apply.error} />
       {apply.isSuccess && <div className="mt-3"><Notice tone="success">{t("vacancy.applied_note")}</Notice></div>}
       <div className="mt-5 flex flex-wrap gap-2">
-        {verified && !v.already_applied && (
+        {verified && open_ && !v.already_applied && (
           <Button icon="send" busy={apply.isPending} disabled={!v.eligible} onClick={() => apply.mutate()}>{t("vacancy.apply")}</Button>
         )}
         <Button tone="secondary" offlineOk icon={open ? "chevronDown" : "eye"} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -128,7 +139,7 @@ function Browse() {
   const pages = list.data ? Math.max(1, Math.ceil(list.data.total / 10)) : 1;
   return (
     <>
-      {me?.verification_status !== "verified" && <div className="mb-4"><Notice tone="warning">{t("vacancy.pending_note")}</Notice></div>}
+      <StageNotice stage={me?.student_stage} verified={me?.verification_status === "verified"} />
       <Card className="mb-5" bodyClassName="flex flex-col gap-3">
         <p className="flex items-center gap-2 text-sm font-bold text-ink"><Icon name="filter" className="h-4 w-4" />{t("vacancy.filters")}</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -158,17 +169,38 @@ function Browse() {
   );
 }
 
+/** Why the student cannot apply now, and who acts next (CR-18). */
+function StageNotice({ stage, verified }: { stage?: string | null; verified: boolean }) {
+  const { t } = useTranslation();
+  if (!verified) return <div className="mb-4"><Notice tone="warning">{t("vacancy.pending_note")}</Notice></div>;
+  if (stage === "not_enrolled") return <div className="mb-4"><Notice tone="warning">{t("vacancy.not_enrolled_note")}</Notice></div>;
+  if (stage && COMMITTED.includes(stage)) {
+    return (
+      <div className="mb-4">
+        <Notice tone="info">
+          {t(`vacancy.closed_${stage}`)}{" "}
+          <Link to={stage === "accepted" ? "/student/applications" : "/student"} className="font-semibold">
+            {t(stage === "accepted" ? "menu.applications" : "menu.home")}
+          </Link>
+        </Notice>
+      </div>
+    );
+  }
+  return null;
+}
+
 export default function Vacancies() {
   const { t } = useTranslation();
   const { me } = useAuth();
-  const verified = me?.verification_status === "verified";
-  const [tab, setTab] = useState<"recommended" | "browse">(verified ? "recommended" : "browse");
+  // the ranked list is for a student who looks for training; the others browse (CR-18)
+  const ranked = me?.verification_status === "verified" && me.student_stage === "searching";
+  const [tab, setTab] = useState<"recommended" | "browse">(ranked ? "recommended" : "browse");
   return (
     <>
       <PageHeader icon="briefcase" title={t("vacancy.browse_title")} subtitle={t("vacancy.browse_subtitle")} />
-      {verified && <Tabs value={tab} onChange={setTab} items={[{ value: "recommended", label: t("match.tab"), icon: "sparkles" },
+      {ranked && <Tabs value={tab} onChange={setTab} items={[{ value: "recommended", label: t("match.tab"), icon: "sparkles" },
         { value: "browse", label: t("match.tab_browse"), icon: "search" }]} />}
-      {tab === "recommended" && verified ? <Recommended /> : <Browse />}
+      {tab === "recommended" && ranked ? <Recommended /> : <Browse />}
     </>
   );
 }

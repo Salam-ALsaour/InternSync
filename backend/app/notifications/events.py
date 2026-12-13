@@ -21,6 +21,7 @@ KIND = {"student": ("student", "طالب"), "coordinator": ("coordinator", "من
         "company": ("training company", "جهة تدريب")}
 EVALUATION = {"periodic": ("periodic evaluation", "التقييم الدوري"), "final": ("final evaluation", "التقييم النهائي")}
 WHY = {"placed_elsewhere": ("you were placed in another vacancy", "تم توزيعك على فرصة أخرى"),
+       "accepted_elsewhere": ("another company accepted you", "قبلتك جهة أخرى"),
        "vacancy_closed": ("the vacancy was closed", "الفرصة أُغلقت")}
 ROLE = {"coordinator": ("the training coordinator", "منسق التدريب"),
         "company_admin": ("the Company Admin", "مسؤول الجهة")}

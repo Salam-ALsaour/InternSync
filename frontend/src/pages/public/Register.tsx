@@ -1,5 +1,6 @@
 /** Registration for students, coordinators, and companies with the verification documents (wireframe `Register`,
- *  FR-AUT-02, FR-ORG-03 – 05). */
+ *  FR-AUT-02, FR-ORG-03 – 05). CR-18: the form says who approves each kind of account, and warns a student whose
+ *  college has no training coordinator on the platform yet. */
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -36,6 +37,7 @@ export default function Register() {
   const colleges = useColleges();
   const majors = useMajors();
   const set = (k: string) => (e: { target: { value: string } }) => setValues((v) => ({ ...v, [k]: e.target.value }));
+  const college = (colleges.universities.data ?? []).flatMap((u) => u.colleges).find((c) => c.id === values.college_id);
 
   const action = useMutation({
     mutationFn: () => {
@@ -56,9 +58,12 @@ export default function Register() {
     return (
       <Card title={t("register.done_title")}>
         <Notice tone="success">{t("register.done_text", { email: values.email })}</Notice>
-        <p className="mt-4 text-sm text-ink-muted">
+        <p className="mt-4 text-sm text-ink">
           {t(action.data.verification.reviewer === "coordinator" ? "register.reviewer_coordinator" : "register.reviewer_platform")}
         </p>
+        {action.data.verification.reviewer === "coordinator" && college && !college.has_coordinator && (
+          <div className="mt-3"><Notice tone="warning">{t("register.no_coordinator")}</Notice></div>
+        )}
         <Link to="/login" className="mt-4 inline-block font-semibold">{t("register.to_login")}</Link>
       </Card>
     );
@@ -76,6 +81,7 @@ export default function Register() {
           { value: "coordinator", label: t("register.kind_coordinator") },
           { value: "company", label: t("register.kind_company") }]} />
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+        <Notice>{t(`register.approver_${kind}`)}</Notice>
         <ErrorBox error={action.error} />
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label={t("field.name_ar")} value={values.name_ar ?? ""} onChange={set("name_ar")} required
@@ -91,6 +97,7 @@ export default function Register() {
           <Select label={t("field.college")} value={values.college_id ?? ""} onChange={set("college_id")}
             options={colleges.options} placeholder={t("common.choose")} error={fieldError("college_id")} />
         )}
+        {kind === "student" && college && !college.has_coordinator && <Notice tone="warning">{t("register.no_coordinator")}</Notice>}
         {kind === "student" && (
           <div className="grid gap-4 sm:grid-cols-2">
             <Input label={t("field.student_number")} dir="ltr" value={values.student_number ?? ""}

@@ -3,7 +3,7 @@ import html
 
 import pymupdf
 
-VERSION = "v1.3"
+VERSION = "v1.4"
 NAVY, GREY = "#1F3864", "#595959"
 
 # (number, title, what it shows, where to use it, [png files])
@@ -89,11 +89,13 @@ def main():
                     f"<td>{html.escape(where)}</td></tr>")
         pno += 1
     body = (f"<h1>InternSync — Diagram pack</h1><div class='sub'>Requirements and design diagrams · {VERSION} · "
-            "consistent with SRS v1.6, the SPMP v1.7, the design document v1.8, and the SDD v1.1</div>"
+            "consistent with SRS v1.8, the SPMP v1.7, the design document v1.12, and the SDD v1.1</div>"
             "<table><tr><th>No.</th><th>Diagram</th><th>What it shows</th><th>Where to use it</th></tr>"
             + "".join(rows) + "</table>"
             "<div class='note'>Colour key: blue = system behaviour or people; orange = AI-supported (advisory) behaviour; "
             "green = an approved / final state or the chosen option; grey dashed = external service.<br/>"
+            "v1.4 (Dec 14, 2026, CR-18): figure 4d shows one acceptance at a time: applying needs no acceptance "
+            "elsewhere, and an acceptance withdraws the student's other submitted applications.<br/>"
             "v1.3 (Nov 14, 2026, CR-12): figures 12 (layered architecture), 13a and 13b (class diagrams), and 14 "
             "(sign-in sequence) for the SDD; figure 5 says that files are streamed after the permission check; figure 8 "
             "shows the training type in the eligibility filter, passages of about one sentence, and the measured result.<br/>"

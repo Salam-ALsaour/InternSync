@@ -1,7 +1,7 @@
 # InternSync – Final Report
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam Abdulrahman Bin Faisal University  
-**Version 1.4 · Dec 13, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
+**Version 1.5 · Dec 14, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
 
 ## 1. Summary
 
@@ -15,7 +15,7 @@ CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam 
 |:---|:---|
 | Users | Student, company supervisor (and Company Admin), academic supervisor, coordinator, Platform Admin; public certificate check |
 | Functions | F1–F19 of the Proposal: 125 requirements in the SRS (82 Must, 36 Should, 7 Could) |
-| Size | 175 API endpoints, 49 database tables, 47 screens, 1,016 texts in each language |
+| Size | 175 API endpoints, 49 database tables, 48 screens, 1,081 texts in each language |
 | Architecture | React web app (installable, with an offline mode) → FastAPI API with scheduled jobs and an on-server embedding model → PostgreSQL with pgvector; files in private storage ([Design](Design/InternSync_Design.md), Section 2) |
 | AI | Skill extraction from CVs; matching with a multilingual model (multilingual-e5-small) plus rules; similarity between reports. Every AI result is advisory and explained |
 | Hosting | Live at https://internsync.tech on one self-hosted server (AWS Lightsail, Docker Compose, Caddy with HTTPS) since Nov 3, 2026 (CR-14), updating itself from `main` (CR-17); the zero-cost reference deployment (Vercel, Hugging Face Spaces, Supabase, Gmail) prepared as the alternative; local Docker Compose for development and demonstrations ([Deployment](Deployment.md)) |
@@ -68,6 +68,7 @@ Design took longer than planned because CR-05 widened the scope from one college
 | CR-15 | Interface refresh: a public landing page, pictures of people, companies, and universities, a company profile page, and layouts that grow with the screen |
 | CR-16 | Team of five members: Khalid Alajmi left the team, and his tasks moved to the other members |
 | CR-17 | The hosted server updates itself from `main` within 5 minutes of a merge |
+| CR-18 | A clearer site: the student's home page and menu follow the training journey, with the certificate first at the end; one acceptance at a time; anonymous company ratings for students; who approves an account; the user's photo in one place; a grouped demo sign-in |
 
 Details and the documents each change affected are in [Change_Requests.md](Change_Requests.md).
 
@@ -77,7 +78,7 @@ The numbers below are copied from [Key_Results.md](Key_Results.md), which gives 
 
 | **What** | **Result** | **Target** |
 |:---|:---|:---|
-| Automated tests | 214 backend tests (95% of the code covered), 24 frontend unit tests, 34 browser tests on four engines and sizes | All pass |
+| Automated tests | 224 backend tests (96% of the code covered), 27 frontend unit tests, 34 browser tests on four engines and sizes | All pass |
 | Permission checks | 864 refused calls over 175 endpoints, none allowed | 0 (O1) |
 | Matching, relevant vacancy in the top 5 | 100% on the tuning set and on the held-out set | 80% (O2) |
 | Skills found in CVs | 97.2% | 70% |
@@ -137,7 +138,7 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 3. **Measure on data you did not tune on.** The similarity check scored 10 of 10 on its tuning set and 7 of 10 on new data; only the held-out set showed the limit.
 4. **Automated scans find what reviews miss.** The security scan showed that the hosted app had no Content-Security-Policy, although the design said it had one.
 5. **Check time, not only results.** A timed test found a CV that took 94 s to read, and looking at what the app does while idle found that a session never expired while a window stayed open.
-6. **Keep the documents next to the code and change them in the same pull request.** With a change request per decision and a generated requirements status, the documents stayed consistent through 15 changes.
+6. **Keep the documents next to the code and change them in the same pull request.** With a change request per decision and a generated requirements status, the documents stayed consistent through 18 changes.
 7. **Book people early.** User acceptance testing needs volunteers and dates; it was the only planned activity not completed.
 
 ## 11. Future Work
@@ -146,6 +147,7 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 - Detect reworded copies with an embedding-only rule, evaluated on its own held-out set before use.
 - Sign-in with the university's accounts (single sign-on) and import of enrolment lists.
 - Statistics across universities for the Platform Admin; more languages.
+- Let a student turn down an acceptance; today the coordinator cancels the placement instead (CR-18).
 
 ## 12. Team Contributions
 
@@ -163,7 +165,7 @@ The SPMP (Section 2) planned the roles of the five members of Group 3. This tabl
 
 | **Document** | **Purpose** |
 |:---|:---|
-| [SRS](Project_4_SRS/InternSync_SRS.md) | What the system must do (version 1.7) |
+| [SRS](Project_4_SRS/InternSync_SRS.md) | What the system must do (version 1.8) |
 | [SPMP](Project_3_SPMP/InternSync_SPMP.md) | How the project was planned and run |
 | [System design](Design/InternSync_Design.md) and [API specification](Design/InternSync_API_Spec.md) | How the system is built |
 | [Increment documents](README.md) | Requirements, design, and test report of each increment |
@@ -186,3 +188,4 @@ The SPMP (Section 2) planned the roles of the five members of Group 3. This tabl
 | 1.2 | Dec 7, 2026 | CR-15 and CR-16 in the changes (pictures, company profile, public landing page); test, permission, and size figures updated |
 | 1.3 | Dec 13, 2026 | Section 12, team contributions; the presentation as PDF and PowerPoint in `Final_Submission/`; the [final package](Final_Package.md) |
 | 1.4 | Dec 13, 2026 | CR-17 in the changes and in the hosting row: the hosted server updates itself |
+| 1.5 | Dec 14, 2026 | CR-18 in the changes and in future work; test and size figures updated |

@@ -10,6 +10,7 @@ from app.core import audit, clock, images, settings
 from app.core.deps import Actor
 from app.core.errors import ApiError, conflict, field_error, forbidden, not_found
 from app.cycles.service import ensure_open, student_open_enrollment
+from app.evaluations import feedback
 from app.matching import service as matching
 from app.models import (
     Application,
@@ -55,11 +56,26 @@ def open_to_university(db: Session, vacancy_id: uuid.UUID, university_id: uuid.U
     return not targets or university_id in targets
 
 
+def committed(db: Session, student_id: uuid.UUID, cycle_id: uuid.UUID) -> str | None:
+    """CR-18: "already_placed" or "already_accepted" when the student holds a placement in the cycle or an accepted
+    application; such a student cannot apply again."""
+    if db.scalar(select(Placement.id).where(Placement.student_id == student_id, Placement.cycle_id == cycle_id,
+                                            Placement.status != "cancelled")):
+        return "already_placed"
+    if db.scalar(select(Application.id).where(Application.student_id == student_id,
+                                              Application.status == "accepted")):
+        return "already_accepted"
+    return None
+
+
 def eligibility(db: Session, student: User, vacancy: Vacancy) -> str | None:
     """Return None when eligible, otherwise the reason (FR-MAT-03, FR-VAC-04, CR-06)."""
     cycle = student_open_enrollment(db, student.id)
     if student.verification_status != "verified" or cycle is None:
         return "not_enrolled"
+    taken = committed(db, student.id, cycle.id)
+    if taken:
+        return taken
     profile = db.get(StudentProfile, student.id)
     majors = set(db.scalars(select(VacancyMajor.major_id).where(VacancyMajor.vacancy_id == vacancy.id)))
     if profile.major_id not in majors:
@@ -95,6 +111,8 @@ def vacancy_out(db: Session, v: Vacancy, actor: Actor | None = None) -> dict:
     if actor is not None and actor.code == "cs":
         out["applicants"] = db.scalar(select(func.count()).select_from(Application)
                                       .where(Application.vacancy_id == v.id))
+    if actor is not None and actor.code in ("st", "co"):  # never for a company (FR-EVL-05, CR-18)
+        out["company_rating"] = feedback.company_rating(db, v.company_id)
     if actor is not None and actor.code == "st":
         reason = eligibility(db, actor.user, v)
         out["eligible"], out["ineligible_reason"] = reason is None, reason
@@ -280,17 +298,17 @@ def apply(db: Session, actor: Actor, v: Vacancy) -> Application:
         raise forbidden()
     cycle = student_open_enrollment(db, student.id)
     if cycle is None:
-        raise ApiError(403, "VERIFICATION_REQUIRED")
+        raise ApiError(403, "VERIFICATION_REQUIRED" if student.verification_status != "verified" else "NOT_ENROLLED")
     if v.application_deadline <= clock.now():
         raise conflict("DEADLINE_PASSED")
     if db.scalar(select(Application.id).where(Application.vacancy_id == v.id, Application.student_id == student.id)):
         raise conflict("DUPLICATE_APPLICATION")
+    taken = committed(db, student.id, cycle.id)
+    if taken:  # CR-18: one acceptance at a time
+        raise conflict("ALREADY_PLACED" if taken == "already_placed" else "ALREADY_ACCEPTED")
     reason = eligibility(db, student, v)
     if reason:
         raise conflict("NOT_ELIGIBLE", reason=reason)
-    if db.scalar(select(Placement.id).where(Placement.student_id == student.id, Placement.cycle_id == cycle.id,
-                                            Placement.status != "cancelled")):
-        raise conflict("ALREADY_PLACED")
     active = db.scalar(select(func.count()).select_from(Application)
                        .where(Application.student_id == student.id, Application.status.in_(ACTIVE)))
     if active >= settings.get(db, "applications.max_active"):
@@ -354,13 +372,22 @@ def decide(db: Session, actor: Actor, a: Application, accept: bool) -> None:
         raise forbidden()
     if a.status != "submitted":
         raise conflict("INVALID_TRANSITION")
-    a.status = "accepted" if accept else "declined"
-    a.decided_by, a.decided_at = actor.id, clock.now()
     student = db.get(User, a.student_id)
+    if accept and db.scalar(select(Application.id).where(Application.student_id == student.id,
+                                                         Application.status == "accepted")):
+        raise conflict("STUDENT_ALREADY_ACCEPTED")  # another company was quicker (CR-18)
+    now = clock.now()
+    a.status = "accepted" if accept else "declined"
+    a.decided_by, a.decided_at = actor.id, now
     audit.record(db, actor.user, "accept" if accept else "decline", "application", a.id, student_id=student.id,
                  college_id=student.college_id, company_id=v.company_id, old={"status": "submitted"},
                  new={"status": a.status})
     events.application_decided(db, a, v)
+    if accept:  # CR-18: the student holds one acceptance at a time; the other applications are withdrawn
+        for other in db.scalars(select(Application).where(Application.student_id == student.id,
+                                                          Application.id != a.id, Application.status == "submitted")):
+            other.status, other.withdraw_reason, other.withdrawn_at = "withdrawn", "accepted_elsewhere", now
+            events.application_withdrawn(db, other, db.get(Vacancy, other.vacancy_id), "accepted_elsewhere")
 
 
 def withdraw(db: Session, actor: Actor, a: Application) -> None:

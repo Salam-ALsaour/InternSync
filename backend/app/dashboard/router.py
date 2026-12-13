@@ -1,6 +1,6 @@
 """API 3.14 – Dashboards, statistics, and escalations (FR-DSH-01 – 05, FR-NOT-04)."""
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 
@@ -29,9 +29,71 @@ class DashboardItem(BaseModel):
     oldest_days: int | None = None
 
 
+class Ref(BaseModel):
+    id: uuid.UUID
+    name_en: str
+    name_ar: str
+
+
+class JourneyAccepted(BaseModel):
+    application_id: uuid.UUID
+    vacancy_id: uuid.UUID
+    vacancy_title: str
+    company_name: str
+    company_logo_url: str | None = None
+    decided_at: datetime | None = None
+
+
+class JourneyPlacement(BaseModel):
+    id: uuid.UUID
+    status: str
+    vacancy_title: str
+    company_name: str
+    company_logo_url: str | None = None
+    cycle_name: str
+    training_start: date
+    training_end: date
+    training_over: bool = False
+    company_supervisor: Ref | None = None
+    academic_supervisor: Ref | None = None
+    grade_status: str | None = None
+    grade_total: Decimal | None = None
+
+
+class JourneyCertificate(BaseModel):
+    id: uuid.UUID
+    code: str
+    status: str
+    issued_at: datetime
+    file_id: uuid.UUID
+
+
+class JourneyCycle(BaseModel):
+    id: uuid.UUID
+    name: str
+    type: str
+
+
+class Journey(BaseModel):
+    """CR-18: the student's stage and what the home page shows for it."""
+    stage: Literal["pending", "rejected", "not_enrolled", "searching", "accepted", "in_training", "completed"]
+    college_en: str
+    college_ar: str
+    university_en: str
+    university_ar: str
+    coordinator: Ref | None = None
+    cycle: JourneyCycle | None = None
+    submitted_at: datetime | None = None
+    no_open_cycle: bool = False
+    accepted: JourneyAccepted | None = None
+    placement: JourneyPlacement | None = None
+    certificate: JourneyCertificate | None = None
+
+
 class Dashboard(BaseModel):
     role: str
     items: list[DashboardItem]
+    journey: Journey | None = None
 
 
 class Figures(BaseModel):

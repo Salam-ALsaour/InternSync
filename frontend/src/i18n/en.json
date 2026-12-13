@@ -391,19 +391,20 @@
     "system": "System (scheduled job)"
   },
   "home": {
-    "student_pending": "Your documents are under review. Meanwhile you can complete your profile and browse opportunities.",
-    "student_rejected": "Your verification request was rejected. Open it to see the reason and resubmit.",
     "welcome": "Welcome, {{name}}",
     "waiting": "{{n}} items need your attention",
     "all_clear": "You are all caught up",
-    "shortcuts": "Shortcuts"
+    "shortcuts": "Shortcuts",
+    "waiting_one": "1 item needs your attention"
   },
   "ineligible": {
     "deadline_passed": "Deadline passed",
     "gpa_below_minimum": "GPA below the minimum",
     "major_not_eligible": "Your major is not eligible",
     "not_enrolled": "Not enrolled in an open cycle",
-    "training_type_mismatch": "Different training type from your cycle"
+    "training_type_mismatch": "Different training type from your cycle",
+    "already_accepted": "A company already accepted you",
+    "already_placed": "You already have a placement in this cycle"
   },
   "invite": {
     "done": "Your account is ready. You can log in now.",
@@ -461,7 +462,7 @@
     "organizations": "Universities and companies",
     "placements": "Placements",
     "profile": "Profile and CV",
-    "reports": "My reports",
+    "reports": "My training",
     "similarity": "Similarity",
     "students": "Students and verification",
     "supervisors": "Academic supervisors",
@@ -487,7 +488,7 @@
     "organizations": "Universities, colleges, and companies.",
     "placements": "Confirm placements and assign supervisors.",
     "profile": "Your academic data, CV, and confirmed skills.",
-    "reports": "Write and submit your weekly and final reports.",
+    "reports": "Your weekly and final reports, attendance, evaluations, grade, and certificate.",
     "similarity": "Reports flagged by the similarity check, with the matching passages.",
     "students": "Approve students and enrol them in a cycle.",
     "supervisors": "Invite academic supervisors and manage their accounts.",
@@ -619,11 +620,15 @@
     "kind_coordinator": "Training coordinator",
     "kind_student": "Student",
     "password_hint": "At least 8 characters with letters and digits.",
-    "reviewer_coordinator": "Then your college's training coordinator reviews your documents.",
-    "reviewer_platform": "Then the platform administration reviews your documents.",
+    "reviewer_coordinator": "Next, the training coordinator of your college reviews your document. Sign in at any time to follow your request on your home page.",
+    "reviewer_platform": "Next, the InternSync platform administration reviews your documents. You receive an email when it decides.",
     "submit": "Register",
     "title": "Create an account",
-    "to_login": "Go to log in"
+    "to_login": "Go to log in",
+    "approver_student": "Who approves: the training coordinator of your college checks your course registration document, verifies your account, and enrolls you in a training cycle. The platform administration does not approve student accounts.",
+    "approver_coordinator": "Who approves: the InternSync platform administration checks your appointment letter and verifies your account.",
+    "approver_company": "Who approves: the InternSync platform administration checks the commercial registration and the authorization letter and verifies the company. You become its Company Admin.",
+    "no_coordinator": "This college has no training coordinator on InternSync yet, and only the college's coordinator verifies its students. You can register, but your account stays pending until the coordinator joins."
   },
   "report": {
     "accept": "Accept the report",
@@ -854,7 +859,11 @@
     "universities": "Target universities",
     "about_company": "About the company",
     "filters": "Filter opportunities",
-    "found": "{{n}} opportunities found"
+    "found": "{{n}} opportunities found",
+    "not_enrolled_note": "You can browse, but you are not in an open training cycle, so you cannot apply yet. Your college's training coordinator enrolls students when a cycle opens.",
+    "closed_accepted": "A company accepted you, so applying to other opportunities is closed and your other applications were withdrawn. Next, your training coordinator confirms your placement.",
+    "closed_in_training": "You are in training now, so applying is closed. You can still browse.",
+    "closed_completed": "You completed your training, so applying is closed. If your college opens a new training cycle for you, the coordinator enrolls you in it."
   },
   "verification": {
     "approved": "Your account is verified.",
@@ -862,9 +871,9 @@
     "documents": "Documents",
     "kind": "Request type",
     "none": "You have no verification request.",
-    "pending_company": "The platform administration is reviewing your company's documents.",
-    "pending_coordinator": "The platform administration is reviewing your appointment letter.",
-    "pending_student": "Your college's coordinator is reviewing your documents.",
+    "pending_company": "The InternSync platform administration is reviewing your company's documents.",
+    "pending_coordinator": "The InternSync platform administration is reviewing your appointment letter.",
+    "pending_student": "Your request is waiting for your college's training coordinator.",
     "purged": "deleted after the retention period",
     "reason": "Reason",
     "resubmit": "Submit a new request",
@@ -884,7 +893,8 @@
   "withdraw_reason": {
     "placed_elsewhere": "Withdrawn: placed in another opportunity",
     "student": "Withdrawn by you",
-    "vacancy_closed": "Withdrawn: the opportunity was closed"
+    "vacancy_closed": "Withdrawn: the opportunity was closed",
+    "accepted_elsewhere": "Withdrawn: another company accepted you"
   },
   "draft": {
     "on_device": "Your text is kept on this device. It is saved as a draft when you are online, or press Save draft.",
@@ -926,7 +936,7 @@
   },
   "feedback": {
     "title": "Evaluate your training",
-    "subtitle": "Only your training coordinator sees your answers. The company never sees them.",
+    "subtitle": "Your ratings join the anonymous averages that students see when they apply to this company, once enough trainees have answered. Your name and comment are seen only by your training coordinator; the company never sees your answers.",
     "opens": "Opens on {{date}}, when your training ends, or earlier when your grade is final.",
     "evaluation": "Evaluation of the training company",
     "learning_opportunities": "Learning opportunities",
@@ -988,18 +998,27 @@
   },
   "demo": {
     "title": "Quick demo sign-in",
-    "hint": "For the demonstration only: choose an account to sign in as that role.",
-    "account": {
+    "hint": "For the demonstration only: every account is synthetic. Choose a person to sign in as them.",
+    "group": {
+      "students": "Students",
+      "companies": "Companies",
+      "university": "University",
+      "platform": "Platform"
+    },
+    "role": {
       "platform_admin": "Platform Admin",
-      "coordinator": "Coordinator",
+      "coordinator": "Training coordinator of the college",
       "academic_supervisor": "Academic supervisor",
-      "company_admin": "Company Admin",
-      "company_supervisor": "Company supervisor",
-      "student_placed": "Student – placed",
-      "student_accepted": "Student – accepted, waiting",
-      "student_new": "Student – not applied yet",
-      "student_former": "Former student – earlier cycle",
-      "student_summer": "Former student – summer 2025"
+      "company_admin": "Company Admin (manager)",
+      "company_supervisor": "Company training supervisor",
+      "student": "Student"
+    },
+    "stage": {
+      "placed": "In training now",
+      "accepted": "Accepted, waiting for the coordinator to confirm",
+      "applied": "Applied, waiting for the company",
+      "new": "Verified, has not applied yet",
+      "former": "Completed the training"
     }
   },
   "site": {
@@ -1154,5 +1173,71 @@
     "upload": "Upload",
     "remove": "Remove",
     "saved": "The picture was saved."
+  },
+  "journey": {
+    "title": "My training journey",
+    "steps": "The steps of the training journey",
+    "step": {
+      "verified": "Account verified",
+      "applying": "Applying",
+      "accepted": "Accepted",
+      "training": "Training",
+      "completed": "Completed, certificate"
+    },
+    "now": {
+      "pending": "Your registration is waiting for verification.",
+      "rejected": "Your verification request was rejected. Open it to see the reason, correct it, and send a new request.",
+      "not_enrolled": "Your account is verified, but you are not in an open training cycle yet.",
+      "searching": "Find your training: apply to the opportunities that fit you.",
+      "accepted": "A company accepted you. Applying to other opportunities is now closed.",
+      "in_training": "You are in training. Submit your report every week.",
+      "completed": "You completed your training.",
+      "finishing": "Your training period is over. Submit your final report and evaluate the company; your academic supervisor then submits your grade for the coordinator's approval."
+    },
+    "who": {
+      "coordinator": "Your college's training coordinator, {{name}} ({{college}}, {{university}}), reviews your registration document and enrolls you in a training cycle. The platform administration does not verify students.",
+      "no_coordinator": "{{college}} ({{university}}) has no training coordinator on InternSync yet, and only the college's coordinator verifies its students. Your request waits until the coordinator joins."
+    },
+    "pending_no_cycle": "Your college has no open training cycle at the moment; the coordinator verifies you when one opens.",
+    "searching": "You are enrolled in {{cycle}}. You can have up to 5 applications at a time; once a company accepts you, your other applications are withdrawn.",
+    "accepted_next": "Next, the training coordinator ({{name}}) confirms your placement and assigns your supervisors.",
+    "accepted_next_any": "Next, your college's training coordinator confirms your placement.",
+    "company_supervisor": "Company supervisor",
+    "academic_supervisor": "Academic supervisor",
+    "feedback_due": "One step left: evaluate the training company and tell us about any job offer.",
+    "completed": {
+      "title": "Certificate of completion",
+      "grade": "Final grade:",
+      "share": "Anyone can check the certificate on the verification page or with its QR code, without signing in.",
+      "no_certificate": "Your grade is Final. The training coordinator issues your certificate, and it will appear here.",
+      "grade_pending": "Your grade is not Final yet."
+    },
+    "action": {
+      "verification": "Verification status",
+      "resubmit": "See the reason and resubmit",
+      "browse": "Browse opportunities",
+      "find": "Opportunities that fit me",
+      "applications": "My applications",
+      "training": "My training",
+      "certificate": "My grade and certificate",
+      "feedback": "Evaluate the company"
+    }
+  },
+  "account": {
+    "title": "My account",
+    "open": "Open my account",
+    "details": "Account details",
+    "role": "Role",
+    "organization": "Organization",
+    "verification": "Verification"
+  },
+  "rating": {
+    "title": "Ratings by former trainees",
+    "none": "Not enough ratings yet",
+    "not_enough": "Shown once {{n}} trainees have evaluated the company.",
+    "count": "{{n}} ratings",
+    "recommend": "{{n}}% recommend it",
+    "recommend_long": "{{n}}% of the trainees who rated it would recommend this company.",
+    "note": "Averages of the anonymous evaluations by trainees who finished their training here. Their names and comments are not shown; only the training coordinator reads them."
   }
 }

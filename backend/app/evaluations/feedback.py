@@ -1,12 +1,14 @@
 """The student's evaluation of the training entity and the job-offer survey (FR-EVL-05, FR-DSH-03; Increment 4
-design, Section 5). Only the student and the coordinator of the student's college ever see them."""
+design, Section 5). Only the student and the coordinator of the student's college ever see an answer. Students who
+look for a training see a company's anonymous averages, once enough students answered (CR-18); companies see none."""
+import uuid
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core import audit, clock
+from app.core import audit, clock, settings
 from app.core.errors import ApiError, conflict, forbidden
 from app.models import Company, CompanyEvaluation, Grade, OutcomeSurvey, Placement, TrainingCycle, User, Vacancy
 from app.models.tracking import RATINGS
@@ -147,3 +149,20 @@ def outcomes(db: Session, cycle: TrainingCycle) -> dict:
                  for cid, items in groups.items()]
     return {"cycle_id": cycle.id, "overall": _outcome_figures(everything),
             "companies": sorted(companies, key=lambda c: c["company_name"])}
+
+
+# ---------------------------------------------------------------- what applicants see (CR-18)
+def company_rating(db: Session, company_id: uuid.UUID) -> dict:
+    """The anonymous averages of every evaluation of the company, from every cycle and university. Below
+    `feedback.public_min_answers` answers only the count is given, so no single answer can be read from them; the
+    comments are never shown."""
+    rows = list(db.scalars(select(CompanyEvaluation).join(Placement, Placement.id == CompanyEvaluation.placement_id)
+                           .join(Vacancy, Vacancy.id == Placement.vacancy_id)
+                           .where(Vacancy.company_id == company_id, Placement.status != "cancelled")))
+    minimum = settings.get(db, "feedback.public_min_answers")
+    out: dict = {"answers": len(rows), "min_answers": minimum, "shown": len(rows) >= minimum}
+    if out["shown"]:
+        means = {r: _mean([getattr(e, r) for e in rows]) for r in RATINGS}
+        out.update(means, overall=_mean([getattr(e, r) for e in rows for r in RATINGS]),
+                   recommend_rate=_rate(sum(e.would_recommend for e in rows), len(rows)))
+    return out
