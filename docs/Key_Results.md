@@ -20,7 +20,7 @@ Every measured result of the project in one place, for the final presentation. E
 | Similarity result with 10,000 stored reports | **0.35–0.42 s** | Within 2 minutes |
 | Security scan (OWASP ZAP) | **0** high-risk findings; the API scan clean after two fixes | 0 high (NFR-SEC-05) |
 | Known vulnerable dependencies | **0** (pip-audit, npm audit) | 0 critical |
-| Screens in both languages | **100%**: 839 texts in Arabic and in English, right to left and left to right | 100% (O7) |
+| Screens in both languages | **100%**: 1,016 texts in Arabic and in English, right to left and left to right | 100% (O7) |
 | Running cost | **0** (free tiers only) | 0 (CR-01) |
 
 ## 2. Quality and Testing
@@ -117,3 +117,4 @@ backend/.venv/Scripts/python ai-eval/evaluate.py --heldout   # held-out sets
 | Oct 29, 2026 | Increment 5: 202 backend tests; the UAT postponed; requirements status in Section 2 |
 | Dec 7, 2026 | 23 frontend unit tests (CR-13); HTTPS on the hosted system checked (CR-14); two requirements open |
 | Dec 7, 2026 | CR-15 (pictures, company profile, landing page): 214 backend tests, 24 frontend unit tests, 175 endpoints and 864 refused calls in the permission matrix, 1,016 texts per language |
+| Dec 13, 2026 | Section 1 gives the 1,016 texts per language of Section 6 |

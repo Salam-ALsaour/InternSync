@@ -1,0 +1,15 @@
+<section id="accuracy" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#C55A11">AI accuracy</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:72px;font-weight:600;line-height:1.1">Measured again on data we never tuned on</h2>
+</div>
+<table style="font-size:28px;color:#14213D">
+<tr><th style="width:40%">Measure</th><th style="width:20%">Tuning set</th><th style="width:22%">Held-out set</th><th style="width:18%">Target</th></tr>
+<tr><td>Relevant vacancy in the top 5</td><td>100%</td><td>100%</td><td>80%</td></tr>
+<tr><td>Skills found in CVs</td><td>97.2%</td><td>–</td><td>70%</td></tr>
+<tr><td>Copied reports flagged</td><td>10 of 10</td><td>7 of 10 · below target</td><td>9 of 10</td></tr>
+<tr><td>Original reports flagged</td><td>0 of 10</td><td>0 of 10</td><td>at most 1</td></tr>
+</table>
+<p style="font-size:30px;line-height:1.4;color:#3F4A5C;width:1600px">All 7 reports copied word for word were caught; the 3 reworded ones were not. We kept the settings and reported the limit: the flag is advisory, and a supervisor decides.</p>
+<aside>This is the slide where we are honest. On the sets we used to choose the settings everything looked perfect. So we wrote new sets after freezing the settings and ran them once. Matching held: the right vacancy was in the top five for every profile, where a random order gets about a third. Similarity caught every report copied word for word but none that was reworded sentence by sentence; it never accused an original report. We did not retune on the new set, because that would make it a tuning set again.</aside>
+</section>

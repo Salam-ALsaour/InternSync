@@ -1,0 +1,20 @@
+{
+  "v": 4,
+  "createdOnFiles": { "v": 1, "at": "2026-10-29T05:10:00Z" },
+  "lists": "css",
+  "title": "InternSync – Final Presentation",
+  "cover": "cover",
+  "order": ["cover", "problem", "users", "solution", "process", "architecture", "ai", "demo", "quality", "accuracy", "speed", "security", "lessons", "thanks"],
+  "sections": {
+    "s1": { "description": "The problem, the users, and the solution", "start": "cover" },
+    "s2": { "description": "How the system was built", "start": "process" },
+    "s3": { "description": "The demonstration", "start": "demo" },
+    "s4": { "description": "Measured results", "start": "quality" },
+    "s5": { "description": "Lessons, open items, and questions", "start": "lessons" }
+  },
+  "faces": {
+    "source-serif-4": { "family": "Source Serif 4", "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&display=swap" },
+    "ibm-plex-sans": { "family": "IBM Plex Sans", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" }
+  },
+  "designSystems": []
+}

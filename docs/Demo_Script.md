@@ -1,6 +1,6 @@
 # InternSync – Final Demonstration Script
 
-**Version 1.2 · Dec 7, 2026 · Milestone M7 (Dec 15, 2026)**
+**Version 1.3 · Dec 13, 2026 · Milestone M7 (Dec 15, 2026)**
 
 A 15-minute demonstration that shows one function of each increment, on the local Docker stack with fresh demo data. All demo accounts use the password `Demo-2026-pass`.
 
@@ -26,7 +26,7 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 5. **Copy to the clipboard** the former student's paragraph (README, "To show a similarity flag").
 6. **Open beside the demo:**
    - [Key_Results.md](Key_Results.md) for the numbers;
-   - the [slides](https://claude.ai/artifact/3KnHXL8q7QgWXN1xwaynKp) (or their PowerPoint download, if there may be no internet).
+   - the slides: `Final_Submission/InternSync_Final_Presentation.pptx` (with the speaker notes) or the PDF beside it, which need no internet.
 
 ## 2. The Demonstration (15 minutes)
 
@@ -63,8 +63,17 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 | What does the similarity check miss? | Reworded copies: Key Results, Section 3; [Increment 4 test report](Increments/Increment_4/04_Test_Report.md), Section 5 |
 | How is access controlled? | Design 7.2 and the permission matrix (175 endpoints × every role) |
 | What does it cost to run? | Nothing: [Deployment](Deployment.md), Section 7 |
-| What changed from the plan? | [Change requests](Change_Requests.md) CR-01 to CR-13; [Final report](Final_Report.md), Section 5 |
+| What changed from the plan? | [Change requests](Change_Requests.md) CR-01 to CR-16; [Final report](Final_Report.md), Section 5 |
 | Which requirements are tested? | [Requirements status](Requirements_Status.md) |
+
+## 5. Recording the Demonstration Video
+
+If a video of the demonstration is asked for, record Section 2 from 2:00 to 12:30 (the system, without the slides), about 10 minutes:
+
+1. **Prepare** as in Section 1, with fresh demo data, the screen at 1920 × 1080, and notifications turned off (Windows: Focus).
+2. **Record the screen with the voice.** On Windows: the Snipping Tool's video mode (Windows + Shift + R) or the Xbox Game Bar (Windows + Alt + R, one window at a time); OBS Studio (free) records the whole screen with the microphone.
+3. **Follow the rows of Section 2** and say the "What to say" column. Show the phone step by holding the phone to a webcam, or check the certificate at `/verify` in a browser.
+4. **Save** as MP4, named `InternSync_Demo_Video.mp4`. If it is too large for the submission system, upload it as unlisted to a video site or to a shared drive and put the link in the submission.
 
 ## Revision History
 
@@ -73,3 +82,4 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 | 1.0 | Oct 29, 2026 | First version |
 | 1.1 | Dec 7, 2026 | Quick demo sign-in on the login page (CR-13); rehearsed on fresh demo data on Dec 7 |
 | 1.2 | Dec 7, 2026 | The demonstration opens on the landing page (CR-15); figures updated |
+| 1.3 | Dec 13, 2026 | The slides from `Final_Submission/`; Section 5, recording the demonstration video |
