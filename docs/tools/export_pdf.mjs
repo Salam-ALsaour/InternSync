@@ -21,6 +21,7 @@ const { chromium } = require("@playwright/test");
 
 const SPMP = "Project_3_SPMP/InternSync_SPMP.md";
 const FILES = [
+  ["InternSync_Final_Package.pdf", "Final Package", ["Final_Package.md"]],
   ["InternSync_Final_Report.pdf", "Final Report", ["Final_Report.md"]],
   ["InternSync_SPMP_v1.7.pdf", "Software Project Management Plan", [SPMP]],
   ["InternSync_Design_v1.10.pdf", "System Design Document", ["Design/InternSync_Design.md"]],

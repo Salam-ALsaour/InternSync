@@ -1,7 +1,7 @@
 # InternSync – Final Report
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam Abdulrahman Bin Faisal University  
-**Version 1.2 · Dec 7, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
+**Version 1.3 · Dec 13, 2026 · Milestone M7 (final delivery, Dec 15, 2026)** · Author: Salam Alsaour
 
 ## 1. Summary
 
@@ -45,7 +45,7 @@ CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Group 3 · Imam 
 | M4 Increment 2 (all Must) | Nov 15 | Built and tested Oct 26 |
 | M5 Increment 3 (Should) | Nov 25 | Built and tested Oct 27 |
 | M6 Testing complete | Dec 10 | Could functions and release checks done Oct 28; user acceptance testing not yet run |
-| M7 Final delivery | Dec 15 | Documents, guide, demo script, and presentation ready Oct 29 |
+| M7 Final delivery | Dec 15 | Documents, guide, demo script, and presentation ready Oct 29; updated to the final system and packaged Dec 13 ([final package](Final_Package.md)) |
 
 Design took longer than planned because CR-05 widened the scope from one college to many universities and companies. The increments then finished ahead of plan, which left time for all the Could functions and for release checks the plan had not required (browser tests, a load test, a security scan, and held-out AI sets).
 
@@ -146,7 +146,19 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 - Sign-in with the university's accounts (single sign-on) and import of enrolment lists.
 - Statistics across universities for the Platform Admin; more languages.
 
-## 12. Documents
+## 12. Team Contributions
+
+The SPMP (Section 2) planned the roles of the five members of Group 3. This table records what each member contributed to the delivered system. The [repository history](https://github.com/Salam-ALsaour/InternSync/commits/main) and the change requests are the evidence for the code and the documents.
+
+| **Member** | **Planned role (SPMP)** | **Contribution to the delivered system** |
+|:---|:---|:---|
+| Salam Alsaour (Team Leader) | Team leader; backend and AI services | Developed most of the system: requirements, design, backend, web app, AI services, and tests, in all five increments. Wrote and maintained the documents (SPMP, SRS, SDD, STS, system design, API specification, increment documents, test reports, final report, user guide, demonstration script, presentation) and recorded every change request. |
+| Ahmed Kanaan | AI services; deployment lead | Set up and runs the hosted system at https://internsync.tech: one AWS Lightsail server with Docker Compose, Caddy with HTTPS, and a nightly backup (`deploy/`, pull request #9, Nov 3, 2026; CR-14). Kept the demonstration site out of search results (Nov 18, 2026). |
+| Ali Alghafly | Frontend developer | Reviewed the interface designs for correctness. |
+| Abdullah Abalhareth | QA and documentation lead | Checked the workflow between the roles. |
+| Rakan Alzahrani | UI/UX designer | Helped with the backend development. |
+
+## 13. Documents
 
 | **Document** | **Purpose** |
 |:---|:---|
@@ -160,7 +172,8 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 | [User guide](User_Guide.md) | How each role uses the system |
 | [Demo script](Demo_Script.md) | The final demonstration |
 | [Deployment](Deployment.md) | The hosted system at `internsync.tech` and the zero-cost reference deployment |
-| [Final presentation](https://claude.ai/artifact/3KnHXL8q7QgWXN1xwaynKp) | 14 slides with speaker notes; downloadable as PowerPoint or PDF from the deck's page |
+| [Final presentation](Presentation/README.md) | 14 slides: `Final_Submission/InternSync_Final_Presentation.pdf`, and the PowerPoint file with the speaker notes |
+| [Final package](Final_Package.md) | Where each item of the final submission is |
 | `Final_Submission/` | PDF of each document, and the SRS in Word and PDF on the course template |
 
 ## Revision History
@@ -170,3 +183,4 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 | 1.0 | Oct 29, 2026 | First version, at the end of Increment 5 |
 | 1.1 | Dec 7, 2026 | CR-12 to CR-14 in the changes; the hosted system at `internsync.tech` (CR-14); NFR-SEC-01 checked, two requirements open |
 | 1.2 | Dec 7, 2026 | CR-15 and CR-16 in the changes (pictures, company profile, public landing page); test, permission, and size figures updated |
+| 1.3 | Dec 13, 2026 | Section 12, team contributions; the presentation as PDF and PowerPoint in `Final_Submission/`; the [final package](Final_Package.md) |
