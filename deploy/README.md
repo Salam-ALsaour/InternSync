@@ -31,26 +31,40 @@ Uploaded files are kept in the `file-data` volume and the database in `db-data`.
      python -m app.cli create-platform-admin --email "<email>" --name-en "<name>" --name-ar "<name>"
    ```
 
-7. Add the nightly backup to the ubuntu user's crontab (`crontab -e`):
+7. Add the nightly backup and the automatic update (next section) to the ubuntu user's crontab (`crontab -e`):
 
    ```
    30 23 * * * /home/ubuntu/InternSync/deploy/backup.sh >> /home/ubuntu/InternSync/deploy/backups/backup.log 2>&1
+   */5 * * * * /home/ubuntu/InternSync/deploy/auto_update.sh >> /home/ubuntu/InternSync/deploy/backups/update.log 2>&1
    ```
 
 ## Updates
 
+**Automatic (CR-17).** `deploy/auto_update.sh` runs every 5 minutes from cron (First Setup, step 7). When `main` on GitHub has new commits, it:
+
+1. pulls them (`git merge --ff-only`, so it never overwrites a file changed on the server);
+2. rebuilds and restarts what changed (`up -d --build`), and restarts `web` when the `Caddyfile` changed;
+3. waits until the API answers its health check (the API applies new database migrations when it starts);
+4. loads any new showcase data (`python -m app.seed --showcase`, which adds only what is missing);
+5. removes the images the rebuild replaced.
+
+A change that does not touch the site, such as the documents (`docs/`, Markdown files) or the GitHub workflows, is only pulled. One run at a time: a run that finds the previous one still building stops at once. Each update writes a few lines to `deploy/backups/update.log`; a run with nothing new writes nothing.
+
+- **On a server set up before the script existed,** run `git pull` once, then add the `auto_update.sh` line to `crontab -e`. Within 5 minutes the first run rebuilds the site and loads the showcase data.
+- **Is the site on the latest commit?** `cat deploy/backups/deployed-commit` shows the commit that went live; compare it with the latest commit on GitHub. `tail deploy/backups/update.log` shows the last updates.
+- **If a build fails,** the site keeps running the previous version, the log says why, and the commit is noted in `deploy/backups/failed-commit` and not tried again. The next commit on `main` is tried as usual. To try the same commit again, delete that file.
+- **If a file was changed on the server,** the pull stops and the log says "cannot fast-forward". Undo the change (`git status`, then `git checkout -- <file>`), or commit it to GitHub instead.
+- **To pause the updates,** put `#` before the `auto_update.sh` line in `crontab -e`.
+
+**By hand,** the same as one run of the script:
+
 ```bash
 git pull
 docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build
-```
-
-The API applies new database migrations when its container starts.
-
-**Showcase data (CR-15), once after the update that brings it:** the companies, vacancies, and pictures that the landing page shows, and photos for the demo accounts. The command adds only what is missing, so it can run again safely. Its Company Admins get no password, so nobody can sign in with them. The pictures are stored with the other uploaded files, so the nightly backup keeps them.
-
-```bash
 docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env exec api python -m app.seed --showcase
 ```
+
+The last command loads the showcase data (CR-15): the companies, vacancies, and pictures that the landing page shows, and photos for the demo accounts. It adds only what is missing, so it can run again safely. Its Company Admins get no password, so nobody can sign in with them. The pictures are stored with the other uploaded files, so the nightly backup keeps them.
 
 ## Quick Demo Sign-In
 
