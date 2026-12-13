@@ -61,7 +61,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 
 rmSync(PNG, { recursive: true, force: true });
 mkdirSync(PNG, { recursive: true });
-const page_file = join(HERE, "deck.html");
+const page_file = join(PNG, "deck.html");  // kept with the pictures, outside git
 writeFileSync(page_file, html);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
@@ -77,5 +77,4 @@ for (const [i, section] of sections.entries()) {
 writeFileSync(join(PNG, "notes.json"), JSON.stringify(notes, null, 2));
 await page.pdf({ path: OUT, width: "1920px", height: "1080px", printBackground: true });
 await browser.close();
-rmSync(page_file);
 console.log(`${sections.length} slides -> ${OUT}`);
