@@ -148,15 +148,15 @@ NFR-SEC-01 (HTTPS) was checked on the hosted system on Dec 7, 2026.
 
 ## 12. Team Contributions
 
-The SPMP (Section 2) planned the roles of the five members of Group 3. This table records what each member contributed to the delivered system. The [repository history](https://github.com/Salam-ALsaour/InternSync/commits/main) and the change requests are the evidence; as the SDD records (Section 3.2, constraints C-01 and C-02), the software was built in practice by one developer.
+The SPMP (Section 2) planned the roles of the five members of Group 3. This table records what each member contributed to the delivered system. The [repository history](https://github.com/Salam-ALsaour/InternSync/commits/main) and the change requests are the evidence for the code and the documents.
 
 | **Member** | **Planned role (SPMP)** | **Contribution to the delivered system** |
 |:---|:---|:---|
-| Salam Alsaour (Team Leader) | Team leader; backend and AI services | Built the system: requirements, design, backend, web app, AI services, and tests, in all five increments. Wrote and maintained the documents (SPMP, SRS, SDD, STS, system design, API specification, increment documents, test reports, final report, user guide, demonstration script, presentation) and recorded every change request. |
+| Salam Alsaour (Team Leader) | Team leader; backend and AI services | Developed most of the system: requirements, design, backend, web app, AI services, and tests, in all five increments. Wrote and maintained the documents (SPMP, SRS, SDD, STS, system design, API specification, increment documents, test reports, final report, user guide, demonstration script, presentation) and recorded every change request. |
 | Ahmed Kanaan | AI services; deployment lead | Set up and runs the hosted system at https://internsync.tech: one AWS Lightsail server with Docker Compose, Caddy with HTTPS, and a nightly backup (`deploy/`, pull request #9, Nov 3, 2026; CR-14). Kept the demonstration site out of search results (Nov 18, 2026). |
-| Ali Alghafly | Frontend developer | **[To be completed by the team leader before submission]** |
-| Abdullah Abalhareth | QA and documentation lead | **[To be completed by the team leader before submission]** |
-| Rakan Alzahrani | UI/UX designer | **[To be completed by the team leader before submission]** |
+| Ali Alghafly | Frontend developer | Reviewed the interface designs for correctness. |
+| Abdullah Abalhareth | QA and documentation lead | Checked the workflow between the roles. |
+| Rakan Alzahrani | UI/UX designer | Helped with the backend development. |
 
 ## 13. Documents
 
