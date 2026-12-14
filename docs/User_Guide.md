@@ -1,6 +1,6 @@
 # InternSync – User Guide
 
-**Version 1.2 · Dec 14, 2026 · for the system as delivered in Increment 4, with the changes of CR-15 and CR-18**
+**Version 1.3 · Dec 14, 2026 · for the system as delivered in Increment 4, with the changes of CR-15, CR-18, and CR-19**
 
 This guide shows how each of the five roles uses InternSync. The screenshots come from the demo data in English. They are taken again by `npx playwright test -c playwright.guide.config.ts` in `frontend/` after any change. Every screen also exists in Arabic, right to left.
 
@@ -12,7 +12,7 @@ This guide shows how each of the five roles uses InternSync. The screenshots com
    - The hosted system is at https://internsync.tech; in the local demo it is at http://localhost:5173.
    - The first page presents InternSync: the training companies with their open opportunities, and the universities. "Sign in" and "Join now" are at the top.
    - On a phone, open the address and choose "Add to Home Screen" to install InternSync as an app.
-   - In the demonstration, "Quick demo sign-in" under the form signs you in as any demo account with one click. Choose a group (Students, Companies, University, or Platform), then a person; each card shows the person's organization and role, and students are listed by their stage.
+   - In a local demonstration copy (not on the hosted site, CR-19), "Quick demo sign-in" under the form signs you in as any demo account with one click. Choose a group (Students, Companies, University, or Platform), then a person; each card shows the person's organization and role, and students are listed by their stage.
 2. **Choose your language** with the button at the top: العربية or English. The choice is saved with your account.
 3. **Sign in** with your email and password. A new account first shows the privacy notice, which you accept once.
 4. **New accounts:**

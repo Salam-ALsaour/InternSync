@@ -1,35 +1,10 @@
-/** Quick demo sign-in (CR-13, CR-18): every demo account on the login page, grouped by who the person is.
+/** Quick demo sign-in (CR-13, CR-18, CR-19): every demo account on the login page, grouped by who the person is.
  *
- *  In development every demo account of `python -m app.seed --demo` has the password DEMO_PASSWORD. The hosted
- *  site (https://internsync.tech) has the same accounts with their own passwords, listed in HOSTED_PASSWORDS and in
- *  the README: this is a course project with synthetic data only, so the owner made them public (CR-13). A
- *  production build shows the card unless it is built with VITE_DEMO_LOGIN=0, and offers only the accounts whose
- *  password it knows. VITE_DEMO_PASSWORDS (a JSON object of email to password) overrides HOSTED_PASSWORDS, for a
- *  server whose passwords were changed or whose showcase Company Admins were given one. */
+ *  Only on the local copy: the development server (`npm run dev`, as in `docker compose up`) offers every demo
+ *  account of `python -m app.seed --demo` with the shared password DEMO_PASSWORD. A production build, such as the
+ *  hosted site https://internsync.tech, has no quick sign-in; its users sign in with their email and password (CR-19). */
 
 export const DEMO_PASSWORD = "Demo-2026-pass";
-
-/** The demo accounts' passwords on https://internsync.tech (public by the owner's decision, CR-13). */
-export const HOSTED_PASSWORDS: Record<string, string> = {
-  "coordinator@iau.edu.sa": "O3geI2lpH7xrAX",
-  "f.alharbi@iau.edu.sa": "otpXqpi6kHeiQX",
-  "n.aldossary@iau.edu.sa": "p7JIjnPZQwE8rk",
-  "sara@nakheel.example": "S9WXgiTiBd0axw",
-  "omar@nakheel.example": "NBJ7CMBF0n3FQu",
-  "majed@gulf-logistics.example": "FulI2Y2iTC4iOU",
-  "s0@iau.edu.sa": "fvE3tlNhwjGNtM",
-  "s1@iau.edu.sa": "Y12lynZxCihsaW",
-  "s2@iau.edu.sa": "yvYAct6G2aUSfx",
-  "s3@iau.edu.sa": "EkVffZC7p8wWyw",
-  "s10@iau.edu.sa": "jnmtrXZSTcH69I",
-  "s11@iau.edu.sa": "7MDjWELaJyC3Qf",
-  "s12@iau.edu.sa": "dcfojY18uSpSg2",
-  "s13@iau.edu.sa": "x81HEcGwRyeL8s",
-  "s14@iau.edu.sa": "BjllQie3kRPK0x",
-  "s15@iau.edu.sa": "zHHL1QTKDvLjS8",
-  "s16@iau.edu.sa": "fmGjEI9dJnkcE5",
-  "s17@iau.edu.sa": "fCZPDojIQGJ8LQ",
-};
 
 export type Text = { en: string; ar: string };
 export type DemoRole = "platform_admin" | "coordinator" | "academic_supervisor" | "company_admin"
@@ -178,22 +153,7 @@ export function sections<T extends DemoAccount>(accounts: T[], group: DemoGroup)
   return orgs.map((org) => ({ key: org, org, accounts: mine.filter((a) => a.org === org) }));
 }
 
-type Env = { DEV?: boolean; VITE_DEMO_LOGIN?: string; VITE_DEMO_PASSWORDS?: string };
-
-function passwords(raw: string | undefined): Record<string, string> {
-  if (!raw) return {};
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? (parsed as Record<string, string>) : {};
-  } catch {
-    return {};
-  }
-}
-
-/** The accounts to offer, each with its password; empty when quick sign-in is off. */
-export function demoAccounts(env: Env = import.meta.env): (DemoAccount & { password: string })[] {
-  if (env.DEV) return DEMO_ACCOUNTS.map((a) => ({ ...a, password: DEMO_PASSWORD }));
-  if (env.VITE_DEMO_LOGIN === "0") return [];
-  const known = { ...HOSTED_PASSWORDS, ...passwords(env.VITE_DEMO_PASSWORDS) };
-  return DEMO_ACCOUNTS.filter((a) => known[a.email]).map((a) => ({ ...a, password: known[a.email] }));
+/** The accounts to offer, each with its password: all of them in development, none in a production build (CR-19). */
+export function demoAccounts(env: { DEV?: boolean } = import.meta.env): (DemoAccount & { password: string })[] {
+  return env.DEV ? DEMO_ACCOUNTS.map((a) => ({ ...a, password: DEMO_PASSWORD })) : [];
 }

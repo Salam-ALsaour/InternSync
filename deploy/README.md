@@ -68,18 +68,16 @@ The last command loads the showcase data (CR-15): the companies, vacancies, and 
 
 ## Quick Demo Sign-In
 
-The login page lists the demo accounts in four groups (students, companies, university, platform), each with its organization and role, so each role signs in with one click (CR-13, CR-18). It is on by default: the hosted passwords are in `frontend/src/lib/demo.ts` (`HOSTED_PASSWORDS`) and in the README, public by the owner's decision (a course project with synthetic data). An account without a known password, such as the Platform Admin, is not listed.
+The hosted site has no quick demo sign-in (CR-19): it is on the local copy only, where the development server lists every demo account with one-click buttons (CR-13, CR-18). On https://internsync.tech every user types the email and the password; the demo accounts' passwords are in the README, public by the owner's decision (a course project with synthetic data), except the Platform Admin's, which stays with the team. A production build carries no password.
 
-- **To list the manager of every company (once, CR-18):** the Company Admins of the showcase companies have no password at first. This command gives each of them a random one and prints them as one line:
+- **To sign in as the manager of every showcase company (once, CR-18):** the Company Admins of the showcase companies have no password at first. This command gives each of them a random one and prints them as one line of JSON:
 
   ```bash
   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env exec api python -m app.seed --showcase-logins
   ```
 
-  Put the printed line in `deploy/.env` as `DEMO_PASSWORDS='<the line>'` (keep any passwords already there in the same JSON object), then rebuild the web container (below). Run it once: a Company Admin that already has a password is left alone, so a second run prints nothing new. The passwords stay in `deploy/.env` on the server; add them to the README only if the owner wants them public like the others.
-- **To hide it:** set `DEMO_LOGIN=0` in `deploy/.env`.
-- **If a demo password changes, or to add the Platform Admin:** set `DEMO_PASSWORDS` in `deploy/.env`, as JSON on one line in single quotes, for example `DEMO_PASSWORDS='{"admin@internsync.example":"..."}'`, or change `HOSTED_PASSWORDS` and the README together.
-- After any of these changes, rebuild the web container: `docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build web`.
+  Keep the printed passwords with the team, and add them to the README only if the owner wants them public like the others. Run it once: a Company Admin that already has a password is left alone, so a second run prints nothing new.
+- `DEMO_LOGIN` and `DEMO_PASSWORDS` in an older `deploy/.env` are no longer read; they can be deleted.
 
 ## Restore
 

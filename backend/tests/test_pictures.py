@@ -205,7 +205,7 @@ def test_showcase_seed_is_safe_in_production_and_runs_again(client, db):
 
 
 def test_showcase_logins_give_each_company_admin_a_password_once(client, db):
-    """CR-18: the hosted quick sign-in can offer every company's manager once the operator runs --showcase-logins."""
+    """CR-18, CR-19: --showcase-logins lets the team sign in as every company's manager on the hosted site."""
     seed_reference(db)
     seed_showcase(db)
     db.commit()

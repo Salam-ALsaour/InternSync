@@ -5,8 +5,8 @@
     python -m app.seed --demo       runs this too, with the demo password and five more students who applied.
     python -m app.seed --showcase-logins
                                     gives each showcase Company Admin without a password a new random one and
-                                    prints them as JSON for DEMO_PASSWORDS, so the hosted quick sign-in can offer
-                                    every company's manager (CR-18). An account that has a password is left alone.
+                                    prints them as JSON, so the team can sign in as every company's manager on the
+                                    hosted site (CR-18, CR-19). An account that has a password is left alone.
 
 Rows are matched by commercial registration number, email, or company and title, and left alone when they exist;
 a picture is added only where there is none, so the command can run again safely. The pictures are in
@@ -192,7 +192,7 @@ def seed_showcase(db: Session, password: str | None = None, students: bool = Fal
 
 
 def showcase_logins(db: Session) -> dict[str, str]:
-    """A password for each showcase Company Admin that has none (CR-18), as email to password."""
+    """A password for each showcase Company Admin that has none (CR-18, CR-19), as email to password."""
     out: dict[str, str] = {}
     data = json.loads((DATA / "showcase.json").read_text(encoding="utf-8"))
     for c in data["companies"]:

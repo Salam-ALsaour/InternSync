@@ -13,6 +13,7 @@ CSC 305 – Software Engineering, Imam Abdulrahman Bin Faisal University, Semest
 - **Increment 5** prepares the final delivery: the [final report](docs/Final_Report.md), the [requirements status](docs/Requirements_Status.md), the [user guide](docs/User_Guide.md), the [demonstration script](docs/Demo_Script.md), the [presentation](docs/Presentation/README.md), and the submission files in `docs/Final_Submission/`, listed item by item in the [final package](docs/Final_Package.md). On phones the menu now folds behind a button.
 - **Interface refresh (CR-15):** a public landing page with the training companies, their open opportunities, and the universities; photos of people, and logos and cover pictures of companies and universities; a company profile page; every page restyled for phones and for large screens up to 2K.
 - **A clearer site (CR-18):** the student's home page and menu follow the training journey (verified, applying, accepted, in training, completed), and a student who finished sees the certificate first; a student holds one acceptance at a time, so an acceptance withdraws the other applications and closes applying; students see the anonymous ratings of each company by earlier trainees; registration says who approves the account; the user's photo and name sit in the header and open the user's own page; the quick demo sign-in groups every account by organization and role.
+- **Quick sign-in on the local copy only (CR-19):** the login page of the hosted site has no quick demo sign-in; its demo accounts sign in with the email and password listed below.
 - **Results:** every measured result of the project is in [docs/Key_Results.md](docs/Key_Results.md).
 - **Deployment:** the system is live at https://internsync.tech, on one self-hosted server (AWS Lightsail) with HTTPS ([deploy/README.md](deploy/README.md), CR-14). It updates itself within 5 minutes of a merge to `main` (CR-17). The zero-cost reference deployment stays prepared as the alternative ([docs/Deployment.md](docs/Deployment.md)).
 
@@ -50,15 +51,15 @@ The demo command adds one account per role, all with the password `Demo-2026-pas
 | Former student of the closed summer 2025 cycle, Final grade, no certificate or answers yet | `s10@iau.edu.sa` |
 | Students who have applied to the showcase companies | `s4@iau.edu.sa` to `s8@iau.edu.sa` |
 | More former students of the summer 2025 cycle | `s11@iau.edu.sa` (certificate issued) to `s17@iau.edu.sa` |
-| Company Admins of the eight showcase companies, one each | for example `rana@qimam.example`; all are in the quick demo sign-in |
+| Company Admins of the eight showcase companies, one each | for example `rana@qimam.example`; all are in the local quick demo sign-in |
 
 The summer 2025 cycle (closed 13 months ago) holds eight former students with Final grades, one certificate, answers to the evaluation of the company and the survey, and five generous final evaluations at one company. Its statistics page shows the leniency alert and the job-offer rate, and its retention period has ended, so the coordinator can show the anonymization. The certificate can be checked at http://localhost:5173/verify.
 
 The demo command also loads the showcase (CR-15): eight more verified companies with 20 open vacancies, each company with a logo, a cover picture, and a description, and photos for the demo accounts and pictures for the two universities. The web app opens on the landing page, which shows them; "Sign in" is at the top. Every picture was made for the project at no cost: the logos are drawn as SVG, and the photos and campus pictures are illustrations of people and places that do not exist. `python -m app.seed --showcase` loads the same companies, vacancies, and pictures without the demo accounts and is allowed in production; its Company Admins get no password, so nobody can sign in with them, until `python -m app.seed --showcase-logins` gives each of them a random one (CR-18, [deploy/README.md](deploy/README.md)).
 
-The login page also has a **Quick demo sign-in** card: one click signs in as any demo account (CR-13). The accounts are grouped in four tabs: Students (by stage: in training, accepted, applied, not applied, finished), Companies (the manager and the supervisors of each company), University (the college's coordinator and academic supervisors), and Platform. Each card shows the person's organization and role (CR-18). Locally it uses the password above; on the hosted site it uses the hosted passwords below.
+The login page also has a **Quick demo sign-in** card: one click signs in as any demo account (CR-13). The accounts are grouped in four tabs: Students (by stage: in training, accepted, applied, not applied, finished), Companies (the manager and the supervisors of each company), University (the college's coordinator and academic supervisors), and Platform. Each card shows the person's organization and role (CR-18). The card is on the local copy only, the development server of `docker compose up`, and uses the password above; the hosted site has none (CR-19).
 
-The hosted site, https://internsync.tech, has the same demo accounts with their own passwords. They are public on purpose: this is a course project with synthetic data and no real users (CR-13). The quick demo sign-in on the hosted login page uses them.
+The hosted site, https://internsync.tech, has the same demo accounts with their own passwords. They are public on purpose: this is a course project with synthetic data and no real users (CR-13). Type the email and the password on the hosted login page, which has no quick sign-in (CR-19).
 
 | **Role** | **Email** | **Password on internsync.tech** |
 |:---|:---|:---|
@@ -81,7 +82,7 @@ The hosted site, https://internsync.tech, has the same demo accounts with their 
 | Former student, summer 2025 (Saud Al-Zahrani) | `s16@iau.edu.sa` | `fmGjEI9dJnkcE5` |
 | Former student, summer 2025 (Amal Al-Ghamdi) | `s17@iau.edu.sa` | `fCZPDojIQGJ8LQ` |
 
-The hosted Platform Admin's password is not listed; it stays with the team. The managers of the eight showcase companies join the hosted quick sign-in once the server's operator has run `--showcase-logins` and set `DEMO_PASSWORDS` ([deploy/README.md](deploy/README.md), Quick Demo Sign-In).
+The hosted Platform Admin's password is not listed; it stays with the team. The managers of the eight showcase companies have no password there until the server's operator runs `--showcase-logins`, which gives each a random one for the team ([deploy/README.md](deploy/README.md), Quick Demo Sign-In).
 
 In development the sidebar shows a demo clock that moves the server's time forward by a day or a week, to show late and missing reports.
 

@@ -1,6 +1,6 @@
 # InternSync – Key Results
 
-**Updated Dec 14, 2026 (CR-18); first written at the end of Increment 4** · Author: Salam Alsaour
+**Updated Dec 14, 2026 (CR-19); first written at the end of Increment 4** · Author: Salam Alsaour
 
 Every measured result of the project in one place, for the final presentation. Each number is copied from a test report or a run of a script in the repository, with its target and the way to repeat it. Numbers measured on the local Docker stack (a laptop) say so; they are to be repeated on the hosted system at https://internsync.tech, live since Nov 3, 2026 ([Deployment](Deployment.md)).
 
@@ -8,7 +8,7 @@ Every measured result of the project in one place, for the final presentation. E
 
 | **What** | **Result** | **Target** |
 |:---|:---|:---|
-| Automated tests | **224 backend tests**, **27 frontend unit tests**, **34 browser tests** on four browser engines and sizes, all passing | All pass |
+| Automated tests | **224 backend tests**, **25 frontend unit tests**, **34 browser tests** on four browser engines and sizes, all passing | All pass |
 | Code covered by the backend tests | **96%** | 70% |
 | Permission checks | **864** calls by users who must be refused, over **175** endpoints: **0** got through | 0 (O1) |
 | Matching: a relevant vacancy in the top 5 | **100%** of profiles on the tuning set and **100%** on the held-out set (a random order: 80% and 36%) | 80% (O2) |
@@ -119,3 +119,4 @@ backend/.venv/Scripts/python ai-eval/evaluate.py --heldout   # held-out sets
 | Dec 7, 2026 | CR-15 (pictures, company profile, landing page): 214 backend tests, 24 frontend unit tests, 175 endpoints and 864 refused calls in the permission matrix, 1,016 texts per language |
 | Dec 13, 2026 | Section 1 gives the 1,016 texts per language of Section 6 |
 | Dec 14, 2026 | CR-18 (the student's journey, one acceptance at a time, company ratings): 224 backend tests with 96% coverage, 27 frontend unit tests, 1,081 texts per language; the endpoints and the permission matrix unchanged (175 and 864) |
+| Dec 14, 2026 | CR-19 (quick demo sign-in on the local copy only): 25 frontend unit tests, two of them replaced by checks that a production build offers no account and holds no password |
