@@ -443,7 +443,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--showcase", action="store_true",
                         help="also add the showcase companies, vacancies, and pictures (allowed in production)")
     parser.add_argument("--showcase-logins", action="store_true",
-                        help="give the showcase Company Admins without a password one, printed as JSON (CR-18)")
+                        help="give the showcase Company Admins without a password one, printed as JSON (CR-18, CR-19)")
     args = parser.parse_args(argv)
     if args.demo and get_settings().env == "production":
         print("Demo accounts are not allowed when ENV=production.", file=sys.stderr)
@@ -463,7 +463,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.showcase_logins:
             logins = showcase_logins(db)
             if logins:
-                print("DEMO_PASSWORDS for deploy/.env (in single quotes):")
+                print("passwords of the showcase Company Admins (keep them with the team):")
                 print(json.dumps(logins, separators=(",", ":")))
             else:
                 print("every showcase Company Admin already has a password")

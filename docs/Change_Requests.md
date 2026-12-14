@@ -22,6 +22,7 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 | CR-16 | Dec 7, 2026 | Team of five: Khalid Alajmi left the team; his tasks and test cases moved to Salam Alsaour and Ali Alghafly | Approved |
 | CR-17 | Dec 13, 2026 | The hosted server updates itself from `main` within 5 minutes of a merge | Approved |
 | CR-18 | Dec 14, 2026 | A clearer site: the student's journey by stage, one acceptance at a time, company ratings for students, who approves an account, the user in the header, and a grouped demo sign-in | Approved |
+| CR-19 | Dec 14, 2026 | The quick demo sign-in on the local copy only: the hosted site's login page has none, and its web app carries no password | Approved |
 
 ## CR-01 – Zero-cost reference deployment
 
@@ -372,3 +373,21 @@ Change log required by SRS Section 10.6 and SPMP Section 8. Each approved change
 - **Hosted site:** the change reaches https://internsync.tech with the server's automatic update (CR-17); the API applies migration 0008 when it starts. To list every company's manager in the quick sign-in there, run `--showcase-logins` once, put its line in `DEMO_PASSWORDS` in `deploy/.env`, and rebuild the web container ([deploy/README.md](../deploy/README.md), Quick Demo Sign-In).
 - **Effect on schedule:** none.
 - **Decision:** approved. SRS 1.8, design 1.12, API specification 1.8.
+
+## CR-19 – Quick demo sign-in on the local copy only
+
+- **Requested by:** Salam Alsaour, Dec 14, 2026, before the final presentation: the hosted site should look like the real product, so its login page should not list demo accounts.
+- **Change:** this reverses the part of CR-13 that put the quick demo sign-in on the hosted site; no requirement is added or removed.
+  - The quick demo sign-in card is shown only by the development server (`npm run dev`, as in `docker compose up`), with every demo account and the shared demo password. A production build, such as https://internsync.tech, has no card, so its users type their email and password.
+  - The hosted passwords are no longer in the web app (`HOSTED_PASSWORDS` is removed from `frontend/src/lib/demo.ts`), and the build settings `DEMO_LOGIN` and `DEMO_PASSWORDS` are removed from `deploy/web.Dockerfile`, `deploy/docker-compose.prod.yml`, and `deploy/.env.example`. An older `deploy/.env` that still sets them does no harm.
+  - The hosted demo accounts and their passwords stay as they are and stay listed in the README, by the owner's decision of CR-13. `python -m app.seed --showcase-logins` still gives the showcase Company Admins a password; it now prints them for the team instead of for `DEMO_PASSWORDS`.
+  - Code: `frontend/src/lib/demo.ts` (`demoAccounts` offers the accounts only in development), `vite-env.d.ts`, `Login.tsx` (comment), and the wording of `seed.py` and `seed_showcase.py`. Tests: `frontend/src/lib/demo.test.ts` now checks that a production build offers no account and that the web app holds no hosted password (6 tests, 25 frontend unit tests in all).
+- **Reason:** the owner's decision. The demonstration runs on the local copy, where the quick sign-in stays; the hosted site is the product as a real user would see it.
+- **Cost:** none.
+- **Affected:**
+  - [README](../README.md) (the hosted demo accounts), [deploy/README.md](../deploy/README.md), Quick Demo Sign-In, and `deploy/.env.example`.
+  - [Demonstration script](Demo_Script.md) (version 1.6), [User guide](User_Guide.md) (version 1.3), [Final report](Final_Report.md) (version 1.6), [Final package](Final_Package.md), and [Key results](Key_Results.md).
+  - Not changed: the SRS, the design documents, and the API specification, which do not describe the quick sign-in, and the submitted course documents (SDD 1.1, STS 1.1, Mid Status Report 1.1).
+- **Hosted site:** the change reaches https://internsync.tech with the server's automatic update (CR-17), which rebuilds the web app without the card. Nothing has to be run by hand.
+- **Effect on schedule:** none.
+- **Decision:** approved.

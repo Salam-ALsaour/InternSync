@@ -1,5 +1,6 @@
 /** Login (wireframe `Login`, FR-AUT-01), in the sign-in frame of CR-15, with the quick demo sign-in (CR-13): every
- *  demo account, grouped by who the person is, each with the organization and the role (CR-18). */
+ *  demo account, grouped by who the person is, each with the organization and the role (CR-18), on the local copy only
+ *  (CR-19). */
 import { useMutation } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";

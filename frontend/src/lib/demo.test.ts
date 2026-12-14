@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { DEMO_ACCOUNTS, DEMO_ORGS, DEMO_PASSWORD, HOSTED_PASSWORDS, demoAccounts, groupOf, sections } from "./demo";
+import { DEMO_ACCOUNTS, DEMO_ORGS, DEMO_PASSWORD, demoAccounts, groupOf, sections } from "./demo";
 
 const BACKEND = join(__dirname, "..", "..", "..", "backend", "app");
 
@@ -16,7 +16,7 @@ function seededEmails(): Set<string> {
   return emails;
 }
 
-describe("quick demo sign-in (CR-13, CR-18)", () => {
+describe("quick demo sign-in (CR-13, CR-18, CR-19)", () => {
   it("lists every account of the demo seed, and only those", () => {
     const listed = DEMO_ACCOUNTS.map((a) => a.email);
     expect(new Set(listed).size).toBe(listed.length);
@@ -48,30 +48,15 @@ describe("quick demo sign-in (CR-13, CR-18)", () => {
     expect(list.every((a) => a.password === DEMO_PASSWORD)).toBe(true);
   });
 
-  it("is on in a production build, with the hosted passwords, for the accounts it knows", () => {
-    const list = demoAccounts({ DEV: false });
-    expect(list.length).toBeGreaterThan(0);
-    expect(list.every((a) => a.password === HOSTED_PASSWORDS[a.email])).toBe(true);
-    expect(list.find((a) => a.email === "s1@iau.edu.sa")?.password).toBe(HOSTED_PASSWORDS["s1@iau.edu.sa"]);
-    // no hosted password is known for the Platform Admin or the showcase Company Admins, so no button that would fail
-    expect(list.some((a) => a.email === "admin@internsync.example")).toBe(false);
-    expect(list.some((a) => a.email === "rana@qimam.example")).toBe(false);
+  it("is not in a production build, such as the hosted site (CR-19)", () => {
+    expect(demoAccounts({ DEV: false })).toEqual([]);
+    expect(demoAccounts({})).toEqual([]);
   });
 
-  it("can be switched off in a production build", () => {
-    expect(demoAccounts({ DEV: false, VITE_DEMO_LOGIN: "0" })).toEqual([]);
-  });
-
-  it("takes passwords given at build time over the hosted ones", () => {
-    const list = demoAccounts({ DEV: false,
-      VITE_DEMO_PASSWORDS: JSON.stringify({ "s1@iau.edu.sa": "Other-pass-1", "admin@internsync.example": "Admin-pass-1" }) });
-    expect(list.find((a) => a.email === "s1@iau.edu.sa")?.password).toBe("Other-pass-1");
-    expect(list.find((a) => a.email === "admin@internsync.example")?.password).toBe("Admin-pass-1");
-    expect(list.find((a) => a.email === "s2@iau.edu.sa")?.password).toBe(HOSTED_PASSWORDS["s2@iau.edu.sa"]);
-  });
-
-  it("ignores passwords that are not valid JSON", () => {
-    const list = demoAccounts({ DEV: false, VITE_DEMO_PASSWORDS: "{not json" });
-    expect(list.every((a) => a.password === HOSTED_PASSWORDS[a.email])).toBe(true);
+  it("puts no hosted password in the web app (CR-19)", () => {
+    const source = readFileSync(join(__dirname, "demo.ts"), "utf8");
+    expect(source).not.toMatch(/HOSTED_PASSWORDS|VITE_DEMO_PASSWORDS/);
+    // the only password in the file is the local demo password
+    expect([...source.matchAll(/"([^"\s]*-pass[^"\s]*|[A-Za-z0-9]{12,16})"/g)].map((m) => m[1])).toEqual([DEMO_PASSWORD]);
   });
 });

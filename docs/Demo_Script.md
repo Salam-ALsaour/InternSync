@@ -1,6 +1,6 @@
 # InternSync – Final Demonstration Script
 
-**Version 1.5 · Dec 14, 2026 · Milestone M7 (Dec 15, 2026)**
+**Version 1.6 · Dec 14, 2026 · Milestone M7 (Dec 15, 2026)**
 
 A 15-minute demonstration that shows one function of each increment, on the local Docker stack with fresh demo data. All demo accounts use the password `Demo-2026-pass`.
 
@@ -21,7 +21,7 @@ A 15-minute demonstration that shows one function of each increment, on the loca
    - private windows for the academic supervisor and the coordinator;
    - a second browser for the company.
 
-   Set each to the language of the audience. If a window signs out, the **Quick demo sign-in** card on the login page signs in again with one click (CR-13), without typing a password; its tabs group the accounts into students, companies, university, and platform, each with its organization and role (CR-18). The same card is on https://internsync.tech, with the hosted accounts of the README, if the demonstration runs on the hosted site.
+   Set each to the language of the audience. If a window signs out, the **Quick demo sign-in** card on the login page signs in again with one click (CR-13), without typing a password; its tabs group the accounts into students, companies, university, and platform, each with its organization and role (CR-18). The card is on the local copy only (CR-19): if the demonstration runs on https://internsync.tech, sign in by typing the hosted accounts of the README.
 4. **A phone** on the same Wi-Fi network, to scan the certificate's QR code. Find the laptop's address with `ipconfig`; the phone opens `http://<address>:5173`.
 5. **Copy to the clipboard** the former student's paragraph (README, "To show a similarity flag").
 6. **Open beside the demo:**
@@ -63,7 +63,7 @@ A 15-minute demonstration that shows one function of each increment, on the loca
 | What does the similarity check miss? | Reworded copies: Key Results, Section 3; [Increment 4 test report](Increments/Increment_4/04_Test_Report.md), Section 5 |
 | How is access controlled? | Design 7.2 and the permission matrix (175 endpoints × every role) |
 | What does it cost to run? | Nothing: [Deployment](Deployment.md), Section 7 |
-| What changed from the plan? | [Change requests](Change_Requests.md) CR-01 to CR-18; [Final report](Final_Report.md), Section 5 |
+| What changed from the plan? | [Change requests](Change_Requests.md) CR-01 to CR-19; [Final report](Final_Report.md), Section 5 |
 | Who approves a new account? | A student: the coordinator of the student's college; a coordinator or a company: the Platform Admin. The registration form and "My verification" say so (CR-18) |
 | Can an accepted student apply elsewhere? | No: one acceptance at a time; the acceptance withdraws the other applications, and the coordinator may later cancel a placement with a reason (CR-18) |
 | Which requirements are tested? | [Requirements status](Requirements_Status.md) |
@@ -87,3 +87,4 @@ If a video of the demonstration is asked for, record Section 2 from 2:00 to 12:3
 | 1.3 | Dec 13, 2026 | The slides from `Final_Submission/`; Section 5, recording the demonstration video |
 | 1.4 | Dec 13, 2026 | Change requests up to CR-17 in the questions table |
 | 1.5 | Dec 14, 2026 | CR-18: the Recommended tab shown by a student who is still applying (`s8`), the student's journey, one acceptance at a time, and the companies' ratings; two questions added |
+| 1.6 | Dec 14, 2026 | CR-19: the quick demo sign-in is on the local copy only |
