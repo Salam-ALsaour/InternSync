@@ -83,7 +83,8 @@ class Application(Base):
         UniqueConstraint("vacancy_id", "student_id"),
         CheckConstraint("status IN ('submitted','accepted','declined','withdrawn','placed','placement_cancelled')",
                         name="status"),
-        CheckConstraint("withdraw_reason IS NULL OR withdraw_reason IN ('student','placed_elsewhere','vacancy_closed')",
+        CheckConstraint("withdraw_reason IS NULL OR withdraw_reason IN ('student','placed_elsewhere','vacancy_closed',"
+                        "'accepted_elsewhere')",
                         name="withdraw_reason"),
         CheckConstraint("match_mode IS NULL OR match_mode IN ('semantic','basic')", name="match_mode"),
         Index("ix_applications_student_status", "student_id", "status"),

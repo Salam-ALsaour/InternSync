@@ -10,8 +10,8 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | Project title | InternSync – Cooperative Training Coordination and Tracking System |
 | Team name | Group 3 (Section 5MA1) |
 | Advisor | Dr. Sultan Al-Enezi |
-| Version | 1.7 |
-| Date | 07-12-2026 |
+| Version | 1.8 |
+| Date | 14-12-2026 |
 
 > This Markdown file is the maintained version of the SRS. `InternSync_SRS_v1.3.docx` and `.pdf` in this folder are generated from it on the course template (v1.3 submitted on Oct 23, 2026); `old/InternSync_SRS.docx` and `old/InternSync_SRS.pdf` are the earlier v1.0 draft. Changes are listed in the revision history and in [Change_Requests.md](../Change_Requests.md).
 
@@ -37,6 +37,7 @@ CSC 305 – Software Engineering \| Semester 1 – 2026/2027 \| Section 5MA1 \| 
 | 1.5 | Oct 26, 2026 | CR-08: the file storage interface (4.3) streams downloads through the API after the permission check instead of issuing signed links. No requirement changed. | Salam Alsaour |
 | 1.6 | Oct 28, 2026 | CR-10: offline mode (FR-PWA-03): pages opened earlier stay readable offline, and drafts typed offline are saved when the connection returns. | Salam Alsaour |
 | 1.7 | Dec 7, 2026 | CR-15: a public landing page shows a summary of the open vacancies that have no target universities (FR-VAC-02); anonymization also removes profile photos (NFR-PRV-04); pictures of people and organizations in the interface (4.1); Tables 2.3 and 4.1 updated. No requirement added or removed. CR-16: team of five members (team table, Tables 2.1, 2.4, and 6.5). | Salam Alsaour |
+| 1.8 | Dec 14, 2026 | CR-18: a student holds one acceptance at a time: an acceptance withdraws the student's other applications and closes applying (FR-VAC-04, FR-VAC-06); students see the anonymous averages of a company's evaluations once 3 students (default) have answered (FR-EVL-05); the student's dashboard and menu follow the stage of the training journey, and a student who finished sees the certificate first (FR-DSH-01); registration and the verification status name who reviews the account (FR-ORG-02); the user's photo and name in the header open the user's own page (4.1, Tables 2.3 and 4.1); Figure 6.2 redrawn. No requirement added or removed. | Salam Alsaour |
 
 ## Table of Contents
 
@@ -323,6 +324,7 @@ Table 2.3 defines which role may perform each action. “Own” means the user�
 | Approve, return, or reopen a grade | — | — | — | College | — | — |
 | View a final grade | Own | — | Assigned | College | — | — |
 | Evaluate the training entity | Own | — | — | View (college) | — | — |
+| View the anonymous averages of a company's evaluations, from 3 answers (default), without comments (CR-18) | Yes | — | — | Yes | — | — |
 | Export grade sheets and reports | — | — | Assigned (records) | College | — | — |
 | Issue or revoke a certificate | — | — | — | College | — | — |
 | Verify a certificate | — | — | — | — | — | Yes |
@@ -433,7 +435,7 @@ The platform serves many organizations, arranged as follows: a university has co
 | **ID** | **Requirement** | **Priority** | **Acceptance criterion** |
 |:---|:---|:--:|:---|
 | **FR-ORG-01** | The Platform Admin shall maintain the list of universities (Arabic and English names, email domains, GPA scale) and their colleges. A registration can choose only a listed, active college. | Must | A college added to a university appears in the registration form; a deactivated college does not. |
-| **FR-ORG-02** | Anyone shall be able to register as a Student, a Coordinator, or a company representative with name, email, password, and the data of FR-ORG-03 – 05. After the email is confirmed (FR-AUT-02) the account can log in, but it cannot act in its role until it is verified; meanwhile it sees its verification status, and a student may also complete the profile and browse vacancies. | Must | An unverified student cannot apply; an unverified coordinator sees no student; an unverified company cannot create vacancies. |
+| **FR-ORG-02** | Anyone shall be able to register as a Student, a Coordinator, or a company representative with name, email, password, and the data of FR-ORG-03 – 05. After the email is confirmed (FR-AUT-02) the account can log in, but it cannot act in its role until it is verified; meanwhile it sees its verification status, and a student may also complete the profile and browse vacancies. The registration form and the verification status name who reviews the request: the Coordinator of the student's college (by name once logged in), or the Platform Admin for coordinators and companies; the form warns a student whose college has no verified Coordinator yet (CR-18). | Must | An unverified student cannot apply; an unverified coordinator sees no student; an unverified company cannot create vacancies; a student who chooses a college without a Coordinator is warned before registering. |
 | **FR-ORG-03** | A Coordinator shall register for one college and upload an official appointment document; the Platform Admin shall approve or reject the request, giving a reason when rejecting. A college shall have at most one active Coordinator. | Must | A registration for a college that already has a Coordinator is refused with a message; a rejection without a reason is refused. |
 | **FR-ORG-04** | A company representative shall register the company (name, commercial registration number, city) and upload the commercial registration and a letter of authorization; the Platform Admin shall approve or reject the request, giving a reason when rejecting. On approval the company is verified and the representative becomes its Company Admin. | Must | A second company with the same commercial registration number is refused; before approval the representative cannot create vacancies or invite supervisors. |
 | **FR-ORG-05** | A student shall register for one college with student number, major, GPA, level, and a document proving registration in the co-op course; the college's Coordinator shall approve the request by enrolling the student in an open cycle of the college, or reject it, giving a reason. | Must | After approval the student is enrolled in the chosen cycle and can apply; a rejection without a reason is refused; a Coordinator of another college cannot see the request. |
@@ -475,9 +477,9 @@ The platform serves many organizations, arranged as follows: a university has co
 | **FR-VAC-01** | A Company Supervisor of a verified company shall create a vacancy with title, city, description, required skills, preferred skills, eligible majors, optional minimum GPA, number of seats, application deadline, training type (Co-op or Summer), training start and end dates, and optional target universities. | Must | A vacancy missing a required field cannot be saved; a saved vacancy shows all fields; a company that is not verified cannot create one. |
 | **FR-VAC-02** | A vacancy has one of the statuses Draft, Published, or Closed. The company publishes it directly, without review by a coordinator, and may close it. A published vacancy is visible to verified students of every university, or only of its target universities when any are set. The public landing page also shows a summary (title, company, city, training type, deadline, and seats) of the open vacancies that have no target universities (CR-15). | Must | Students cannot see a Draft vacancy; a vacancy targeted at university A is visible to students of A and not to students of B, and is not shown or counted on the landing page. |
 | **FR-VAC-03** | Students shall browse the published vacancies open to their university, search by keyword, and filter by city, company, eligible major, skill, and training type. | Must | Each filter returns only vacancies that satisfy it (checked on seeded data). |
-| **FR-VAC-04** | A verified student enrolled in a cycle shall apply to an open vacancy for which they are eligible, before its deadline; the vacancy's training type (Co-op or Summer) must equal the type of the student's cycle. The system shall prevent duplicate applications and limit active applications to 5 per student (default). | Must | A second application to the same vacancy, an application after the deadline, an application by a Summer-cycle student to a Co-op vacancy, and a sixth active application are each refused with a message. |
+| **FR-VAC-04** | A verified student enrolled in a cycle shall apply to an open vacancy for which they are eligible, before its deadline; the vacancy's training type (Co-op or Summer) must equal the type of the student's cycle. The system shall prevent duplicate applications and limit active applications to 5 per student (default). A student whom a company has accepted, or who has a placement in the cycle, cannot apply to further vacancies (CR-18). | Must | A second application to the same vacancy, an application after the deadline, an application by a Summer-cycle student to a Co-op vacancy, a sixth active application, and an application by an accepted or placed student are each refused with a message. |
 | **FR-VAC-05** | A student shall be able to withdraw an application until a decision has been made on it. | Should | The withdrawn application leaves the applicant list and frees an application slot. |
-| **FR-VAC-06** | A Company Supervisor shall view the applicants to their own vacancies, and the Company Admin those of all the company's vacancies (profile, confirmed skills, CV), and mark each applicant Accepted or Declined. | Must | A supervisor sees applicants of own vacancies only and the Company Admin those of the whole company; the decision is visible to the student and the Coordinator. |
+| **FR-VAC-06** | A Company Supervisor shall view the applicants to their own vacancies, and the Company Admin those of all the company's vacancies (profile, confirmed skills, CV), and mark each applicant Accepted or Declined. A student holds one acceptance at a time: accepting an applicant withdraws the student's other active applications at once and tells the student why, and an applicant whom another company has accepted cannot be accepted (CR-18). | Must | A supervisor sees applicants of own vacancies only and the Company Admin those of the whole company; the decision is visible to the student and the Coordinator; after an acceptance the student's other applications are Withdrawn. |
 | **FR-VAC-07** | The Coordinator of the student's college shall confirm the placement of an accepted applicant by assigning the student to the vacancy, a Company Supervisor of the company, and an Academic Supervisor of the college, within the student's cycle. A student shall have at most one confirmed placement per cycle; confirming it withdraws the student’s other active applications, and a vacancy closes automatically when its seats are filled. | Must | A second placement for the same student is refused; filling the last seat changes the vacancy to Closed. |
 | **FR-VAC-08** | The Coordinator shall be able to change a student’s Academic Supervisor or cancel a placement, giving a mandatory reason. | Should | The action without a reason is refused; the change appears in the audit log. |
 
@@ -530,7 +532,7 @@ The platform serves many organizations, arranged as follows: a university has co
 | **FR-EVL-02** | All evaluations in a cycle shall use the same rubric version; the system shall not allow company-specific criteria. | Must | 100% of the evaluations in a test cycle reference one rubric version (O4). |
 | **FR-EVL-03** | A periodic evaluation shall be visible to the student and the Academic Supervisor as soon as it is submitted; a final evaluation becomes visible to the student when the grade is Final. | Must | The student sees the periodic evaluation immediately and the final evaluation only after the grade is Final. |
 | **FR-EVL-04** | A submitted evaluation shall be read-only. At the Company Supervisor’s request, the Coordinator may reopen it once with a written reason. | Should | Editing a submitted evaluation is refused; the reopening is in the audit log. |
-| **FR-EVL-05** | At the end of the placement, the student shall be able to evaluate the training entity (learning opportunities, supervision quality, work environment, relevance to the major, and whether they would recommend it). Responses are visible to the Coordinator only, never to the Company Supervisor. | Could | A Company Supervisor account cannot access any student evaluation of a company (permission test). |
+| **FR-EVL-05** | At the end of the placement, the student shall be able to evaluate the training entity (learning opportunities, supervision quality, work environment, relevance to the major, and whether they would recommend it). Each response, with its comment, is visible to the Coordinator only, never to the Company Supervisor. Students who browse vacancies see the anonymous averages of each company's evaluations, with the share of students who would recommend it, once at least 3 students (default) have answered; never a comment or a name (CR-18). | Could | A Company Supervisor account cannot access any student evaluation of a company (permission test); with 2 answers students see only their number, with 3 the averages. |
 
 #### 3.1.10 Approval Workflow and Grades
 
@@ -585,7 +587,7 @@ Reports and grades are controlled by explicit state machines. Figure 3.1 shows t
 
 | **ID** | **Requirement** | **Priority** | **Acceptance criterion** |
 |:---|:---|:--:|:---|
-| **FR-DSH-01** | Each role shall have a home dashboard listing its pending actions with counts and direct links — ST: verification status, reports due, revisions requested, application status; CS: applicants to review, attendance to record, evaluations due; AS: reports to review, open similarity flags, grades to submit; CO: students to verify, placements to confirm, grades to approve, escalations; PA: coordinators and companies to verify. | Must | For a seeded scenario, every count equals the number of pending items in the database. |
+| **FR-DSH-01** | Each role shall have a home dashboard listing its pending actions with counts and direct links — ST: the stage of the training journey (verification, applying, accepted, in training, completed) with who acts next, and the counts of that stage (applications, reports due, revisions requested); a student who finished sees the certificate first, and menu items of a stage that is over are hidden (CR-18); CS: applicants to review, attendance to record, evaluations due; AS: reports to review, open similarity flags, grades to submit; CO: students to verify, placements to confirm, grades to approve, escalations; PA: coordinators and companies to verify. | Must | For a seeded scenario, every count equals the number of pending items in the database. |
 | **FR-DSH-02** | The Coordinator dashboard shall show the status of the college's cycle: students placed and not placed, report submission and late rates, attendance rate, and evaluation completion, overall and per company. | Must | Every figure equals the value computed directly from seeded data. |
 | **FR-DSH-03** | At the end of a cycle, the system shall offer students a short survey (job offer from the training company: Yes, No, or Pending), and the Coordinator dashboard shall show the placement-to-job-offer rate per cycle and per company. | Could | The rate equals Yes answers divided by survey answers for seeded data (O10). |
 | **FR-DSH-04** | For each company with at least 5 final evaluations, the system shall alert the Coordinator when the company’s mean rubric score is at least 0.8 points above the cycle mean (default). The alert is informational only. | Could | A seeded company with 5 evaluations averaging 4.8 against a cycle mean of 3.6 raises the alert; a company with 4 evaluations does not. |
@@ -716,8 +718,8 @@ Figure 3.3 shows the actors and the 20 use cases; Table 3.1 links each use case 
 |:---|:---|
 | Actors | Student |
 | Related requirements | FR-VAC-03 – 05, FR-MAT-01 – 07, NFR-PER-02 |
-| Preconditions | The student is verified, enrolled in an open cycle, and has confirmed skills. |
-| Main flow | 1. The student opens Vacancies and chooses Best for me.<br>2. The system ranks the eligible vacancies open to the student's university by fit score and shows matched and missing skills, labelled advisory.<br>3. The student opens a vacancy and, if wanted, its development plan.<br>4. The student applies.<br>5. The system checks eligibility, the deadline, duplicates, and the limit of 5 active applications, and records the application. |
+| Preconditions | The student is verified, enrolled in an open cycle, has confirmed skills, and no company has accepted the student yet. |
+| Main flow | 1. The student opens Vacancies and chooses Best for me.<br>2. The system ranks the eligible vacancies open to the student's university by fit score and shows matched and missing skills, labelled advisory, with the anonymous rating of each company by former trainees once enough of them answered (CR-18).<br>3. The student opens a vacancy and, if wanted, its development plan.<br>4. The student applies.<br>5. The system checks eligibility, the deadline, duplicates, the limit of 5 active applications, and that the student is not accepted or placed, and records the application. |
 | Alternative flows | 1a. Browse all: the student searches and filters; vacancies the student is not eligible for show the reason.<br>2a. The embedding model is unavailable: the ranking uses the rule-based score and is labelled Basic matching.<br>5a. A check fails: the application is refused with the reason.<br>5b. The student withdraws an application that has no decision yet. |
 | Postconditions | The application is Submitted and the company supervisor is notified. |
 
@@ -728,8 +730,8 @@ Figure 3.3 shows the actors and the 20 use cases; Table 3.1 links each use case 
 | Actors | Company Supervisor; Coordinator of the student's college |
 | Related requirements | FR-VAC-06 – 08 |
 | Preconditions | The vacancy has submitted applications. |
-| Main flow | 1. The supervisor opens the applicants of own vacancies (the Company Admin: of all the company's vacancies).<br>2. The supervisor reviews profile, confirmed skills, and CV, and marks each applicant Accepted or Declined.<br>3. The system notifies the student and, for accepted applicants, the student's Coordinator.<br>4. The Coordinator confirms the placement, choosing the company supervisor and an academic supervisor of the college.<br>5. The system creates the placement, the report slots, and the draft grade, withdraws the student's other active applications, and closes the vacancy if its last seat is filled. |
-| Alternative flows | 4a. The student already has a placement in the cycle, or no seat is left: the confirmation is refused.<br>4b. Later, the Coordinator changes the academic supervisor or cancels the placement, giving a mandatory reason. |
+| Main flow | 1. The supervisor opens the applicants of own vacancies (the Company Admin: of all the company's vacancies).<br>2. The supervisor reviews profile, confirmed skills, and CV, and marks each applicant Accepted or Declined.<br>3. The system notifies the student and, for accepted applicants, the student's Coordinator; an acceptance withdraws the student's other active applications and tells the student why (CR-18).<br>4. The Coordinator confirms the placement, choosing the company supervisor and an academic supervisor of the college.<br>5. The system creates the placement, the report slots, and the draft grade, withdraws the student's other active applications, and closes the vacancy if its last seat is filled. |
+| Alternative flows | 2a. Another company has already accepted the applicant: the acceptance is refused.<br>4a. The student already has a placement in the cycle, or no seat is left: the confirmation is refused.<br>4b. Later, the Coordinator changes the academic supervisor or cancels the placement, giving a mandatory reason. |
 | Postconditions | The student is placed; the student, the company supervisor, and the academic supervisor are notified. |
 
 **Table 3.8 – UC-07 Submit a weekly or final report**
@@ -818,7 +820,7 @@ Figure 3.3 shows the actors and the 20 use cases; Table 3.1 links each use case 
 | Preconditions | The student's placement has ended. |
 | Main flow | 1. The student opens the evaluation of the training entity.<br>2. The student rates learning opportunities, supervision quality, work environment, relevance to the major, and whether they would recommend it.<br>3. The student answers the survey question on a job offer (Yes, No, or Pending).<br>4. The system stores the answers. |
 | Alternative flows | 3a. The student skips the survey: the student is not counted in the job-offer rate. |
-| Postconditions | The responses are visible to the Coordinator only, never to the company; the dashboard shows the job-offer rate. |
+| Postconditions | Each response and its comment are visible to the Coordinator only, never to the company; students see only the anonymous averages of the company once 3 students (default) have answered (CR-18); the dashboard shows the job-offer rate. |
 
 **Table 3.16 – UC-15 Send reminders, late flags, and escalations**
 
@@ -892,7 +894,7 @@ Figure 3.3 shows the actors and the 20 use cases; Table 3.1 links each use case 
 
 - Before login, a public landing page presents InternSync with live figures, the verified companies, the universities, and the latest open vacancies, and leads to sign-in and registration (CR-15). After login, each role lands on its dashboard (FR-DSH-01); navigation shows only the functions of that role.
 
-- Every screen has a header with the language switch (العربية / English), the notification list, and the user menu.
+- Every screen has a header with the language switch (العربية / English), the notification list, and the user's photo and name, which open the user's own page: the profile and CV for a student, the account page with the photo for the other roles (CR-18).
 
 - Arabic mode mirrors the whole layout (navigation, tables, directional icons) and uses an Arabic web font.
 
@@ -914,7 +916,8 @@ Figure 3.3 shows the actors and the 20 use cases; Table 3.1 links each use case 
 |:---|:--:|:---|
 | Registration, login, email confirmation, password reset | All | Access the system (FR-AUT-02 – 04, FR-ORG-02) |
 | Verification status and documents | ST, CO, CS | Upload documents, see the decision, resubmit (FR-ORG-03 – 05, FR-ORG-09) |
-| Dashboard | All | Pending actions and status (FR-DSH-01 – 04) |
+| Dashboard | All | Pending actions and status; for a student, the stage of the training journey (FR-DSH-01 – 04, CR-18) |
+| My account | CS, AS, CO, PA | Photo, name, role, organization, and verification status, opened from the header (CR-18) |
 | Profile and CV | ST | Profile, CV upload, skill confirmation (FR-PRF-02 – 05) |
 | Vacancies (browse and ranked) | ST | Browse, filter, ranked list with explanation, apply (FR-VAC-03 – 05, FR-MAT-01 – 07) |
 | Vacancy editor and applicants | CS | Create and publish vacancies, review applicants (FR-VAC-01, FR-VAC-02, FR-VAC-06) |

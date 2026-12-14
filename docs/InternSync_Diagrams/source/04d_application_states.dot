@@ -9,13 +9,12 @@ digraph A {
   DE [label="Declined", fillcolor="#F2F2F2", color="#7F7F7F"];
   W  [label="Withdrawn", fillcolor="#F2F2F2", color="#7F7F7F"];
   CA [label="Placement\nCancelled", fillcolor="#FBE5D6", color="#C55A11"];
-  start -> S [label=" ST: apply\n [eligible, before deadline,\n < 5 active applications]"];
-  S -> AC [label=" CS: accept"];
+  start -> S [label=" ST: apply\n [eligible, before deadline,\n < 5 active applications,\n not accepted elsewhere]"];
+  S -> AC [label=" CS: accept\n [student not accepted elsewhere]"];
   S -> DE [label=" CS: decline"];
   S -> W  [label=" ST: withdraw\n (before decision)"];
   AC -> PL [label=" CO: confirm placement\n (assign academic supervisor)"];
-  AC -> W [label=" auto: another placement\n confirmed for the student", style=dashed];
-  S -> W  [label=" auto: another placement\n confirmed", style=dashed, constraint=false];
+  S -> W  [label=" auto: another company\n accepted the student", style=dashed, constraint=false];
   PL -> CA [label=" CO: cancel\n (reason required)"];
   { rank=same; AC; DE; }
 }

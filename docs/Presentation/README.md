@@ -9,7 +9,7 @@
 | The slides (edit these) | `slides/<id>.html`, one file per slide; the order, sections, and typefaces in `deck.json`; the two screenshots in `images/` |
 | The deck in Claude | https://claude.ai/artifact/3KnHXL8q7QgWXN1xwaynKp, private to its owner: the same slides, shown and edited in the browser, with its own PowerPoint and PDF download |
 
-The slide files are copies of the Claude deck (Dec 13, 2026). A change is made in both, or made in the deck and copied here.
+The slide files are copies of the Claude deck (Dec 14, 2026). A change is made in both, or made in the deck and copied here.
 
 ## Build
 

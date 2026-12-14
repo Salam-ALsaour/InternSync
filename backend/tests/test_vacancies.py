@@ -202,13 +202,16 @@ def test_at_vac_06_applicants_and_decisions(client, w, f, db):
 # ---------------------------------------------------------------- AT-VAC-07
 def test_at_vac_07_placement_rules(client, w, f, db):
     second_vac = f.vacancy(w.ca2, [w.cs_major, w.cis_major], seats=1)
-    a1 = f.application(w.stA, w.vac, accept_by=w.cs1)
-    a2 = f.application(w.stA, second_vac, accept_by=w.ca2)
+    a2 = f.application(w.stA, second_vac)
+    a1 = f.application(w.stA, w.vac, accept_by=w.cs1)  # CR-18: the acceptance withdraws a2 at once
     b = f.application(w.stA2, second_vac, accept_by=w.ca2)
     f.commit()
+    db.expire_all()
+    assert (db.get(Application, a2.id).status, db.get(Application, a2.id).withdraw_reason) \
+        == ("withdrawn", "accepted_elsewhere")
     co = f.headers(w.coA1)
     candidates = client.get(f"{API}/placements/candidates", headers=co).json()
-    assert {c["application_id"] for c in candidates} == {str(a1.id), str(a2.id), str(b.id)}
+    assert {c["application_id"] for c in candidates} == {str(a1.id), str(b.id)}
     r = client.post(f"{API}/placements", headers=co, json={"application_id": str(a1.id),
                                                            "academic_supervisor_id": str(w.asA2.id)})
     assert r.json()["code"] == "ACADEMIC_SUPERVISOR_INVALID"
@@ -217,9 +220,6 @@ def test_at_vac_07_placement_rules(client, w, f, db):
     assert r.status_code == 201, r.text
     p = r.json()
     assert p["company_supervisor"]["id"] == str(w.cs1.id)  # RQ-5: defaults to the vacancy owner
-    db.expire_all()
-    assert db.get(Application, a2.id).status == "withdrawn" and db.get(Application, a2.id).withdraw_reason \
-        == "placed_elsewhere"
     r = client.post(f"{API}/placements", headers=co, json={"application_id": str(a2.id),
                                                            "academic_supervisor_id": str(w.asA1.id)})
     assert r.status_code == 409

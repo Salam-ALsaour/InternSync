@@ -2929,6 +2929,11 @@ export interface components {
             name_ar: string;
             /** Is Active */
             is_active: boolean;
+            /**
+             * Has Coordinator
+             * @default false
+             */
+            has_coordinator: boolean;
         };
         /** CollegePatch */
         CollegePatch: {
@@ -3131,6 +3136,31 @@ export interface components {
             industry?: ("technology" | "data_ai" | "cybersecurity" | "telecom" | "energy" | "manufacturing" | "logistics" | "healthcare" | "finance" | "consulting" | "retail" | "government" | "education" | "construction") | null;
             /** About */
             about?: string | null;
+        };
+        /**
+         * CompanyRating
+         * @description CR-18: the anonymous averages (1 – 5) of the students' evaluations of the company; only the count below
+         *     `min_answers` answers.
+         */
+        CompanyRating: {
+            /** Answers */
+            answers: number;
+            /** Min Answers */
+            min_answers: number;
+            /** Shown */
+            shown: boolean;
+            /** Overall */
+            overall?: string | null;
+            /** Learning Opportunities */
+            learning_opportunities?: string | null;
+            /** Supervision Quality */
+            supervision_quality?: string | null;
+            /** Work Environment */
+            work_environment?: string | null;
+            /** Relevance To Major */
+            relevance_to_major?: string | null;
+            /** Recommend Rate */
+            recommend_rate?: number | null;
         };
         /** CompanyRatingFigures */
         CompanyRatingFigures: {
@@ -3526,6 +3556,7 @@ export interface components {
             role: string;
             /** Items */
             items: components["schemas"]["DashboardItem"][];
+            journey?: components["schemas"]["Journey"] | null;
         };
         /** DashboardItem */
         DashboardItem: {
@@ -3912,6 +3943,131 @@ export interface components {
             /** Name Ar */
             name_ar: string;
         };
+        /**
+         * Journey
+         * @description CR-18: the student's stage and what the home page shows for it.
+         */
+        Journey: {
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "pending" | "rejected" | "not_enrolled" | "searching" | "accepted" | "in_training" | "completed";
+            /** College En */
+            college_en: string;
+            /** College Ar */
+            college_ar: string;
+            /** University En */
+            university_en: string;
+            /** University Ar */
+            university_ar: string;
+            coordinator?: components["schemas"]["Ref"] | null;
+            cycle?: components["schemas"]["JourneyCycle"] | null;
+            /** Submitted At */
+            submitted_at?: string | null;
+            /**
+             * No Open Cycle
+             * @default false
+             */
+            no_open_cycle: boolean;
+            accepted?: components["schemas"]["JourneyAccepted"] | null;
+            placement?: components["schemas"]["JourneyPlacement"] | null;
+            certificate?: components["schemas"]["JourneyCertificate"] | null;
+        };
+        /** JourneyAccepted */
+        JourneyAccepted: {
+            /**
+             * Application Id
+             * Format: uuid
+             */
+            application_id: string;
+            /**
+             * Vacancy Id
+             * Format: uuid
+             */
+            vacancy_id: string;
+            /** Vacancy Title */
+            vacancy_title: string;
+            /** Company Name */
+            company_name: string;
+            /** Company Logo Url */
+            company_logo_url?: string | null;
+            /** Decided At */
+            decided_at?: string | null;
+        };
+        /** JourneyCertificate */
+        JourneyCertificate: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            /** Status */
+            status: string;
+            /**
+             * Issued At
+             * Format: date-time
+             */
+            issued_at: string;
+            /**
+             * File Id
+             * Format: uuid
+             */
+            file_id: string;
+        };
+        /** JourneyCycle */
+        JourneyCycle: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Type */
+            type: string;
+        };
+        /** JourneyPlacement */
+        JourneyPlacement: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Status */
+            status: string;
+            /** Vacancy Title */
+            vacancy_title: string;
+            /** Company Name */
+            company_name: string;
+            /** Company Logo Url */
+            company_logo_url?: string | null;
+            /** Cycle Name */
+            cycle_name: string;
+            /**
+             * Training Start
+             * Format: date
+             */
+            training_start: string;
+            /**
+             * Training End
+             * Format: date
+             */
+            training_end: string;
+            /**
+             * Training Over
+             * @default false
+             */
+            training_over: boolean;
+            company_supervisor?: components["schemas"]["Ref"] | null;
+            academic_supervisor?: components["schemas"]["Ref"] | null;
+            /** Grade Status */
+            grade_status?: string | null;
+            /** Grade Total */
+            grade_total?: string | null;
+        };
         /** Leniency */
         Leniency: {
             /**
@@ -4052,6 +4208,8 @@ export interface components {
             organization: components["schemas"]["OrganizationOut"];
             /** Photo Url */
             photo_url?: string | null;
+            /** Student Stage */
+            student_stage?: string | null;
         };
         /** MePatch */
         MePatch: {
@@ -5253,6 +5411,7 @@ export interface components {
             company_logo_url?: string | null;
             /** Company Industry */
             company_industry?: string | null;
+            company_rating?: components["schemas"]["CompanyRating"] | null;
         };
         /** VacancyIn */
         VacancyIn: {
@@ -5376,6 +5535,7 @@ export interface components {
             ineligible_reason?: string | null;
             /** Already Applied */
             already_applied?: boolean | null;
+            company_rating?: components["schemas"]["CompanyRating"] | null;
         };
         /** VacancyPatch */
         VacancyPatch: {

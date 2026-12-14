@@ -37,6 +37,7 @@ SPECS: dict[str, tuple[Number, Number, Number]] = {
     "notifications.escalation_days": (3, 1, 30),
     "dashboard.leniency_min_evaluations": (5, 1, 50),
     "dashboard.leniency_delta": (0.8, 0.1, 4.0),
+    "feedback.public_min_answers": (3, 1, 50),  # CR-18: students see a company's averages from this many answers
 }
 
 

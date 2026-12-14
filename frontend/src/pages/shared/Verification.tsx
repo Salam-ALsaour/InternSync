@@ -1,12 +1,13 @@
 /** Own verification status, documents, the rejection reason, and resubmission (wireframe `Verification_Pending`,
- *  FR-ORG-02, FR-ORG-09). */
+ *  FR-ORG-02, FR-ORG-09). CR-18: it names who reviews the request: the student's college coordinator, or the platform
+ *  administration for coordinators and companies. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, type S, sendForm, unwrap } from "../../api/client";
 import { Button, Card, DefList, Empty, ErrorBox, Input, Loading, Notice, PageHeader, StatusChip } from "../../components/ui";
 import { useAuth } from "../../lib/auth";
-import { formatDateTime } from "../../lib/format";
+import { formatDateTime, nameOf } from "../../lib/format";
 import { DOCUMENTS } from "../public/Register";
 
 type Kind = keyof typeof DOCUMENTS;
@@ -57,6 +58,24 @@ function Resubmit({ kind, onDone }: { kind: Kind; onDone: () => void }) {
   );
 }
 
+/** Who reviews a student's request, by name: the training coordinator of the student's college (CR-18). */
+function Reviewer() {
+  const { t, i18n } = useTranslation();
+  const dashboard = useQuery({ queryKey: ["dashboard"], queryFn: () => unwrap(api.GET("/api/v1/dashboard")) });
+  const j = dashboard.data?.journey;
+  if (!j) return null;
+  const en = i18n.language === "en";
+  const college = en ? j.college_en : j.college_ar;
+  const university = en ? j.university_en : j.university_ar;
+  return (
+    <Notice tone={j.coordinator ? "info" : "warning"}>
+      {j.coordinator
+        ? t("journey.who.coordinator", { name: nameOf(j.coordinator, i18n.language), college, university })
+        : t("journey.who.no_coordinator", { college, university })}
+    </Notice>
+  );
+}
+
 export default function Verification() {
   const { t, i18n } = useTranslation();
   const { refresh } = useAuth();
@@ -77,6 +96,7 @@ export default function Verification() {
       {latest && (
         <div className="flex flex-col gap-4">
           {latest.status === "pending" && <Notice tone="warning">{t(`verification.pending_${latest.kind}`)}</Notice>}
+          {latest.status !== "approved" && latest.kind === "student" && <Reviewer />}
           {latest.status === "approved" && <Notice tone="success">{t("verification.approved")}</Notice>}
           {requests.map((r) => (
             <Card key={r.id} title={formatDateTime(r.submitted_at)} actions={<StatusChip status={r.status} />}>

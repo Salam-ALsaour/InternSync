@@ -22,7 +22,7 @@ test("offline: saved copy, not-saved notice, draft saved on reconnect, nothing l
     await navTo(page, "/student/reports");
     await expect(page.locator("main table").first()).toBeVisible();
     await expect(page.getByRole("status")).toContainText(/نسخة محفوظة|Saved copy/);
-    await navTo(page, "/student/profile");
+    await page.locator('header a[href="/student/profile"]').click();  // the photo in the top bar (CR-18)
     await expect(page.getByRole("status")).toContainText(/غير محفوظ على هذا الجهاز|not saved on this device/);
 
     await page.goBack();

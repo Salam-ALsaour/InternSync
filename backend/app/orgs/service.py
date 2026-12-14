@@ -30,8 +30,11 @@ def university_out(db: Session, uni: University, active_colleges_only: bool) -> 
     stmt = select(College).where(College.university_id == uni.id).order_by(College.name_en)
     if active_colleges_only:
         stmt = stmt.where(College.is_active)
-    colleges = [{"id": c.id, "name_en": c.name_en, "name_ar": c.name_ar, "is_active": c.is_active}
-                for c in db.scalars(stmt)]
+    # CR-18: whether a verified coordinator can verify the college's students, so the registration form can say so
+    staffed = set(db.scalars(select(User.college_id).where(User.role == "coordinator", User.is_active,
+                                                           User.verification_status == "verified")))
+    colleges = [{"id": c.id, "name_en": c.name_en, "name_ar": c.name_ar, "is_active": c.is_active,
+                 "has_coordinator": c.id in staffed} for c in db.scalars(stmt)]
     return {"id": uni.id, "name_en": uni.name_en, "name_ar": uni.name_ar, "email_domains": uni.email_domains,
             "gpa_scale": uni.gpa_scale, "is_active": uni.is_active, "colleges": colleges,
             "logo_url": images.url(uni.logo_file_id), "cover_url": images.url(uni.cover_file_id)}

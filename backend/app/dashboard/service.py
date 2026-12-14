@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.attendance.service import overdue_weeks
 from app.core import clock, settings
 from app.core.deps import Actor
+from app.dashboard import journey
 from app.evaluations import feedback
 from app.evaluations.service import TYPES, due_at
 from app.grades import service as grades
@@ -146,7 +147,10 @@ def _platform(db: Session) -> list[dict]:
 def dashboard(db: Session, actor: Actor) -> dict:
     handlers = {"st": _student, "cs": _company, "as": _academic, "co": _coordinator}
     items = _platform(db) if actor.code == "pa" else handlers[actor.code](db, actor)
-    return {"role": actor.user.role, "items": items}
+    out = {"role": actor.user.role, "items": items}
+    if actor.code == "st":  # CR-18: the home page follows the student's stage
+        out["journey"] = journey.journey(db, actor.user)
+    return out
 
 
 # ---------------------------------------------------------------- coordinator cycle statistics (FR-DSH-02)

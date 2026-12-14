@@ -12,6 +12,7 @@ from app.core.deps import Actor, auth
 from app.core.errors import forbidden
 from app.matching import service
 from app.models import Vacancy
+from app.vacancies.schemas import CompanyRating
 from app.vacancies.service import can_view
 
 router = APIRouter(tags=["matching"])
@@ -33,6 +34,7 @@ class VacancyBrief(BaseModel):
     seats: int
     company_logo_url: str | None = None  # CR-15
     company_industry: str | None = None
+    company_rating: CompanyRating | None = None  # CR-18
 
 
 class Parts(BaseModel):

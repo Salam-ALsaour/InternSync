@@ -56,7 +56,7 @@ from app.models import (
     Vacancy,
 )
 from app.privacy.service import add_months
-from app.seed_showcase import seed_showcase
+from app.seed_showcase import seed_showcase, showcase_logins
 from app.similarity import service as similarity
 from app.vacancies import service as vacancies
 
@@ -442,6 +442,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--demo", action="store_true", help="also create demo accounts (local use only)")
     parser.add_argument("--showcase", action="store_true",
                         help="also add the showcase companies, vacancies, and pictures (allowed in production)")
+    parser.add_argument("--showcase-logins", action="store_true",
+                        help="give the showcase Company Admins without a password one, printed as JSON (CR-18)")
     args = parser.parse_args(argv)
     if args.demo and get_settings().env == "production":
         print("Demo accounts are not allowed when ENV=production.", file=sys.stderr)
@@ -458,6 +460,13 @@ def main(argv: list[str] | None = None) -> int:
         elif args.showcase:
             shown = seed_showcase(db)
             print("showcase:", ", ".join(f"{k} +{v}" for k, v in shown.items()))
+        if args.showcase_logins:
+            logins = showcase_logins(db)
+            if logins:
+                print("DEMO_PASSWORDS for deploy/.env (in single quotes):")
+                print(json.dumps(logins, separators=(",", ":")))
+            else:
+                print("every showcase Company Admin already has a password")
         db.commit()
     return 0
 

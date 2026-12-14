@@ -12,6 +12,7 @@ from app.ai.embeddings import PASSAGE, QUERY, get_embedder
 from app.core import clock, images, settings
 from app.core.errors import ApiError, conflict
 from app.cycles.service import student_open_enrollment
+from app.evaluations import feedback
 from app.matching.scoring import Fit, Weights, score
 from app.models import (
     Application,
@@ -110,9 +111,11 @@ def _ref(k) -> dict:
 
 
 def _require_ready(db: Session, student: User):
-    cycle = student_open_enrollment(db, student.id)
-    if student.verification_status != "verified" or cycle is None:
+    if student.verification_status != "verified":
         raise ApiError(403, "VERIFICATION_REQUIRED")
+    cycle = student_open_enrollment(db, student.id)
+    if cycle is None:  # verified, but not in an open cycle (CR-18: not "not verified")
+        raise ApiError(403, "NOT_ENROLLED")
     profile = db.get(StudentProfile, student.id)
     if profile.skills_confirmed_at is None:
         raise conflict("SKILLS_NOT_CONFIRMED")
@@ -176,11 +179,13 @@ def _items(db: Session, student_id: uuid.UUID, scored: list[tuple[Vacancy, Fit]]
         Company.id.in_({v.company_id for v, _ in scored})))}
     applied = set(db.scalars(select(Application.vacancy_id).where(
         Application.student_id == student_id, Application.vacancy_id.in_([v.id for v, _ in scored]))))
+    ratings = {cid: feedback.company_rating(db, cid) for cid in companies}
     return [{
         "vacancy": {"id": v.id, "title": v.title, "company": companies[v.company_id].name, "city": v.city,
                     "training_type": v.training_type, "application_deadline": v.application_deadline,
                     "seats": v.seats, "company_logo_url": images.url(companies[v.company_id].logo_file_id),
-                    "company_industry": companies[v.company_id].industry},
+                    "company_industry": companies[v.company_id].industry,
+                    "company_rating": ratings[v.company_id]},
         "fit_score": f.score, "mode": f.mode,
         "parts": {"semantic": f.semantic, "required": f.required, "preferred": f.preferred},
         "matched_skills": [_ref(skills[s]) for s in f.matched], "missing_skills": [_ref(skills[s]) for s in f.missing],

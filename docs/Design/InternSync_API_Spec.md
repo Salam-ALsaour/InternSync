@@ -1,7 +1,7 @@
 # InternSync – API Specification
 
 CSC 305 – Software Engineering · Semester 1 – 2026/2027 · Section 5MA1 · Group 3  
-Task T2 (System design) · Milestone M2 · Version 1.7 · December 7, 2026
+Task T2 (System design) · Milestone M2 · Version 1.8 · December 14, 2026
 
 | **Version** | **Date** | **Description** | **Author** |
 |:--:|:--:|:---|:--:|
@@ -13,10 +13,11 @@ Task T2 (System design) · Milestone M2 · Version 1.7 · December 7, 2026
 | 1.5 | Oct 28, 2026 | CR-11 (Increment 4 implementation): retention and anonymization endpoints; `GET /placements/{id}/feedback` and `/certificate`; the evaluation of the company, survey, outcomes, and leniency answers as built; the public certificate answer with university, college, and `name_removed`; `idle_timeout_minutes` on `/me`; seven new error codes. Sections 3.1, 3.3, 3.12, 3.14, 3.16, 4.11, and 5 updated. | Salam Alsaour |
 | 1.6 | Nov 14, 2026 | CR-12: Section 1 says that downloads are streamed by the API (as decided in CR-08) and no longer lists the `302` status. | Salam Alsaour |
 | 1.7 | Dec 7, 2026 | CR-15: pictures (Section 3.21) and the public showcase of the landing page (Section 3.22); `PATCH /companies/{id}` also takes the industry and the description; the addresses of pictures in the answers that show a person or an organization; Section 1 says how pictures are served. | Salam Alsaour |
+| 1.8 | Dec 14, 2026 | CR-18: `student_stage` on `/me`; the student's `journey` on `/dashboard` (Section 4.10); `company_rating` on vacancies and ranked vacancies for students and coordinators; `has_coordinator` on the colleges of `/universities`; an acceptance withdraws the student's other applications; error codes `ALREADY_ACCEPTED`, `STUDENT_ALREADY_ACCEPTED`, and `NOT_ENROLLED`, and the reasons `already_accepted` and `already_placed`. Sections 3.1, 3.2, 3.6 – 3.8, 3.14, 4.10, and 5 updated. | Salam Alsaour |
 
 This document is the API contract agreed before implementation (SPMP risk "integration problems"). During development, FastAPI generates the OpenAPI 3.1 document from the code at `/api/v1/openapi.json` (NFR-MNT-02), and the frontend client is generated from it. The generated document must match this specification; any difference is either a bug or a change that is recorded here first.
 
-Related: [System Design Document](InternSync_Design.md) (data model, state machines, security) and [SRS 1.7](../Project_4_SRS/InternSync_SRS.md).
+Related: [System Design Document](InternSync_Design.md) (data model, state machines, security) and [SRS 1.8](../Project_4_SRS/InternSync_SRS.md).
 
 ## Table of Contents
 
@@ -94,7 +95,7 @@ A request for a record outside the caller's scope returns `403 FORBIDDEN`. An ac
 | POST | `/auth/invitations/accept` | Public | `{token, password}`: set the password of an invited account | FR-ORG-06 |
 | POST | `/auth/password/forgot` | Public | `{email}`: always `202`; sends a reset link if the account exists | FR-AUT-04 |
 | POST | `/auth/password/reset` | Public | `{token, password}`: set a new password and end all sessions | FR-AUT-04 |
-| GET | `/me` | Any (unverified) | The current user, role, organization, language, `verification_status`, `is_company_admin`, `consent_required`, and `idle_timeout_minutes` (the app applies the same idle limit on the device, CR-11) | FR-AUT-01, FR-AUT-03, FR-ORG-02 |
+| GET | `/me` | Any (unverified) | The current user, role, organization, language, `verification_status`, `is_company_admin`, `consent_required`, `idle_timeout_minutes` (the app applies the same idle limit on the device, CR-11), and for a student `student_stage`, which sets the menu (CR-18) | FR-AUT-01, FR-AUT-03, FR-ORG-02 |
 | PATCH | `/me` | Any (unverified) | `{language}` | FR-LOC-01 |
 | POST | `/me/consent` | Any (unverified) | Acknowledge the privacy notice | NFR-PRV-01 |
 | GET | `/me/verification` | Any (unverified) | The caller's verification requests with status, reason, and documents | FR-ORG-02, FR-ORG-09 |
@@ -106,7 +107,7 @@ Before the privacy notice is acknowledged, only `GET /me`, `PATCH /me` (so the n
 
 | **Method** | **Path** | **Roles** | **Purpose** | **SRS** |
 |:--|:---|:---|:---|:---|
-| GET | `/universities` | Public | Active universities with their active colleges (registration form) | FR-ORG-01 |
+| GET | `/universities` | Public | Active universities with their active colleges (registration form); each college says with `has_coordinator` whether a verified Coordinator can verify its students (CR-18) | FR-ORG-01, FR-ORG-02 |
 | GET | `/admin/universities` | PA | Every university with every college, active or not (administration page) | FR-ORG-01 |
 | POST | `/universities` | PA | Add a university: names, email domains, GPA scale | FR-ORG-01 |
 | PATCH | `/universities/{id}` | PA | Edit or deactivate | FR-ORG-01 |
@@ -187,7 +188,7 @@ Before the privacy notice is acknowledged, only `GET /me`, `PATCH /me` (so the n
 
 | **Method** | **Path** | **Roles** | **Purpose** | **SRS** |
 |:--|:---|:---|:---|:---|
-| GET | `/vacancies` | ST (unverified; published and open to the student's university), CS (own company), CO (published, read-only), PA (all, read-only) | Browse: `?q&city&company_id&major_id&skill_id&training_type&status`. For ST each item carries `eligible` and `ineligible_reason` | FR-VAC-03, FR-MAT-03 |
+| GET | `/vacancies` | ST (unverified; published and open to the student's university), CS (own company), CO (published, read-only), PA (all, read-only) | Browse: `?q&city&company_id&major_id&skill_id&training_type&status`. For ST each item carries `eligible` and `ineligible_reason` (also `already_accepted` or `already_placed`, CR-18). For ST and CO each item carries `company_rating`: `answers`, `min_answers`, `shown`, and, once `shown`, the means of the four ratings, `overall`, and `recommend_rate` (percent); never a comment, and never for a company (CR-18) | FR-VAC-03, FR-MAT-03, FR-EVL-05 |
 | POST | `/vacancies` | CS of a verified company | Create a vacancy as `draft`, or published at once with `publish: true`; `target_university_ids` optional | FR-VAC-01, FR-VAC-02 |
 | GET | `/vacancies/{id}` | Same as list | Details with required and preferred skills, eligible majors, and target universities | FR-VAC-01 |
 | PATCH | `/vacancies/{id}` | CS (own vacancy), CA | Edit; a published vacancy is embedded again; seats cannot drop below the confirmed placements | FR-VAC-01 |
@@ -198,12 +199,12 @@ Before the privacy notice is acknowledged, only `GET /me`, `PATCH /me` (so the n
 
 | **Method** | **Path** | **Roles** | **Purpose** | **SRS** |
 |:--|:---|:---|:---|:---|
-| POST | `/vacancies/{id}/applications` | ST | Apply; stores the fit-score snapshot | FR-VAC-04 |
+| POST | `/vacancies/{id}/applications` | ST | Apply; stores the fit-score snapshot. Refused while the student is accepted (`409 ALREADY_ACCEPTED`) or placed in the cycle (`409 ALREADY_PLACED`), and for a verified student not enrolled in an open cycle (`403 NOT_ENROLLED`) (CR-18) | FR-VAC-04 |
 | GET | `/vacancies/{id}/applications` | CS (own vacancy), CA | Applicants with university, college, profile summary, confirmed skills, fit snapshot (`fit_score`, `match_mode`) | FR-VAC-06 |
 | GET | `/applications` | ST (own), CO (students of the college) | `?status&cycle_id&placed=false` (CO: accepted applicants waiting for a placement) | FR-VAC-04, FR-VAC-07 |
 | GET | `/applications/{id}` | ST (own), CS (own vacancy), CA, CO | One application | FR-VAC-06 |
 | POST | `/applications/{id}/withdraw` | ST (own) | `submitted` → `withdrawn` | FR-VAC-05 |
-| POST | `/applications/{id}/accept` | CS (own vacancy), CA | `submitted` → `accepted`; notifies the student's Coordinator | FR-VAC-06 |
+| POST | `/applications/{id}/accept` | CS (own vacancy), CA | `submitted` → `accepted`; notifies the student's Coordinator. The student's other `submitted` applications become `withdrawn` with reason `accepted_elsewhere`, and the student is told why; refused if another company already accepted the student (`409 STUDENT_ALREADY_ACCEPTED`) (CR-18) | FR-VAC-06 |
 | POST | `/applications/{id}/decline` | CS (own vacancy), CA | `submitted` → `declined` | FR-VAC-06 |
 | GET | `/placements/candidates` | CO | Accepted applicants of the college waiting for a placement, each with the vacancy's supervisor (the default company supervisor) and the company's other supervisors | FR-VAC-07 |
 | POST | `/placements` | CO (the student's college) | `{application_id, academic_supervisor_id, company_supervisor_id?}`: confirm in the student's cycle; creates report slots and the draft grade | FR-VAC-07, FR-REP-01 |
@@ -216,7 +217,7 @@ Before the privacy notice is acknowledged, only `GET /me`, `PATCH /me` (so the n
 
 | **Method** | **Path** | **Roles** | **Purpose** | **SRS** |
 |:--|:---|:---|:---|:---|
-| GET | `/students/me/matches` | ST | Ranked eligible vacancies: `?limit`. Needs a verified, enrolled student (`403 VERIFICATION_REQUIRED`) and confirmed skills (`409 SKILLS_NOT_CONFIRMED`) | FR-MAT-01 – 05, FR-MAT-07, NFR-PER-02 |
+| GET | `/students/me/matches` | ST | Ranked eligible vacancies: `?limit`. Needs a verified student (`403 VERIFICATION_REQUIRED`) enrolled in an open cycle (`403 NOT_ENROLLED`, CR-18) and confirmed skills (`409 SKILLS_NOT_CONFIRMED`); each item carries `company_rating` as in Section 3.6 | FR-MAT-01 – 05, FR-MAT-07, NFR-PER-02 |
 | GET | `/students/me/matches/{vacancy_id}` | ST | One vacancy's fit with its explanation | FR-MAT-05 |
 | GET | `/students/me/matches/{vacancy_id}/plan` | ST | Development plan for the missing skills | FR-MAT-06 |
 
@@ -286,7 +287,7 @@ Before the privacy notice is acknowledged, only `GET /me`, `PATCH /me` (so the n
 
 | **Method** | **Path** | **Roles** | **Purpose** | **SRS** |
 |:--|:---|:---|:---|:---|
-| GET | `/dashboard` | Any | Pending actions of the caller's role with counts and links | FR-DSH-01 |
+| GET | `/dashboard` | Any | Pending actions of the caller's role with counts and links; for a student also `journey` (Section 4.10, CR-18) | FR-DSH-01 |
 | GET | `/cycles/{id}/stats` | CO | Cycle status overall and per company: `?company_id` | FR-DSH-02 |
 | GET | `/cycles/{id}/outcomes` | CO | Placement-to-job-offer rate per cycle and per company: `answers`, `yes`, `no`, `pending`, `job_offer_rate` (Yes ÷ answers) | FR-DSH-03 |
 | GET | `/cycles/{id}/leniency-alerts` | CO | `cycle_mean`, and per company its final evaluations, `mean`, `difference`, and `alert` (at least `dashboard.leniency_min_evaluations` and a difference of at least `dashboard.leniency_delta`) | FR-DSH-04 |
@@ -603,6 +604,24 @@ For the coordinator of the source author's college, `author` is `{"id": "…", "
 
 The item types of each role are listed in the [Increment 2 design, Section 8](../Increments/Increment_2/02_Design.md); later increments add theirs (for example `open_similarity_flags` with similarity detection). An item may carry extra fields: `status` on the student's `verification` item, `oldest_days` on the Platform Admin's `verifications_pending`.
 
+For a student the answer also carries `journey` (CR-18), the stage and what the home page shows for it (shortened):
+
+```json
+"journey": {
+  "stage": "completed",
+  "college_en": "College of Computer Science and IT", "university_en": "Imam Abdulrahman Bin Faisal University",
+  "coordinator": { "id": "…", "name_en": "Dr. Huda Al-Qahtani", "name_ar": "د. هدى القحطاني" },
+  "cycle": null, "no_open_cycle": false, "accepted": null,
+  "placement": { "vacancy_title": "Backend Developer Trainee", "company_name": "Nakheel Tech",
+                 "training_start": "2026-06-08", "training_end": "2026-08-13", "training_over": true,
+                 "company_supervisor": { "…": "…" }, "academic_supervisor": { "…": "…" },
+                 "grade_status": "final", "grade_total": "92.50" },
+  "certificate": { "code": "…", "status": "issued", "issued_at": "2026-09-01T09:00:00Z", "file_id": "…" }
+}
+```
+
+`stage` is `pending`, `rejected`, `not_enrolled`, `searching`, `accepted`, `in_training`, or `completed` ([design 4.4](InternSync_Design.md#44-derived-values-not-stored)); `grade_total` is given only once the grade is Final.
+
 ### 4.11 Public Certificate Verification
 
 `GET /public/certificates/7K2M9QX4…` → `200 OK`
@@ -635,7 +654,7 @@ An unknown or altered code returns `200` with `{"status": "not_found"}` and the 
 | `ACCOUNT_LOCKED` | 423 | 5 failed logins; includes `locked_until` | NFR-SEC-03 |
 | `ACCOUNT_INACTIVE` | 403 | Deactivated account | FR-AUT-06 |
 | `EMAIL_NOT_CONFIRMED` | 403 | Login before the email address is confirmed | FR-AUT-02 |
-| `VERIFICATION_REQUIRED` | 403 | The account's verification is pending or rejected, or the student is not enrolled | FR-ORG-02 |
+| `VERIFICATION_REQUIRED` | 403 | The account's verification is pending or rejected (a verified student who is not enrolled gets `NOT_ENROLLED`, CR-18) | FR-ORG-02 |
 | `EMAIL_TAKEN` | 409 | Registration or invitation with an email already in use | FR-ORG-02 |
 | `STUDENT_NUMBER_TAKEN` | 409 | Student number already used at the same university | FR-ORG-05 |
 | `DUPLICATE_NAME` | 409 | A university, college, skill, major, or cycle with the same name already exists | FR-ORG-01, FR-CYC-01, FR-CYC-04 |
@@ -665,7 +684,10 @@ An unknown or altered code returns `200` with `{"status": "not_found"}` and the 
 | `DEADLINE_PASSED` | 409 | Application after the vacancy deadline | FR-VAC-04 |
 | `DUPLICATE_APPLICATION` | 409 | Second application to the same vacancy | FR-VAC-04 |
 | `APPLICATION_LIMIT_REACHED` | 409 | Already 5 active applications | FR-VAC-04 |
-| `ALREADY_PLACED` | 409 | Student already has a placement in the cycle | FR-VAC-07 |
+| `ALREADY_PLACED` | 409 | Student already has a placement in the cycle; also refuses an application (CR-18) | FR-VAC-04, FR-VAC-07 |
+| `ALREADY_ACCEPTED` | 409 | Application by a student whom a company has already accepted (CR-18) | FR-VAC-04 |
+| `STUDENT_ALREADY_ACCEPTED` | 409 | Acceptance of an applicant whom another company has already accepted (CR-18) | FR-VAC-06 |
+| `NOT_ENROLLED` | 403 | Application or ranked vacancies by a verified student who is not enrolled in an open cycle (CR-18) | FR-VAC-04, FR-MAT-01 |
 | `NO_SEATS` | 409 | Vacancy has no free seat | FR-VAC-07 |
 | `SEATS_BELOW_PLACEMENTS` | 422 | Seats reduced below the confirmed placements | FR-VAC-01 |
 | `ACADEMIC_SUPERVISOR_INVALID` | 422 | Chosen academic supervisor is not an active supervisor of the student's college | FR-VAC-07, FR-VAC-08 |

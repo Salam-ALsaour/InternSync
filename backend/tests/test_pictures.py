@@ -15,7 +15,7 @@ from app.core import clock, files, images
 from app.core.errors import ApiError
 from app.models import AuditEntry, Company, University, User
 from app.seed import seed_reference
-from app.seed_showcase import load, seed_showcase
+from app.seed_showcase import load, seed_showcase, showcase_logins
 from tests.factories import pdf
 
 API = "/api/v1"
@@ -202,6 +202,19 @@ def test_showcase_seed_is_safe_in_production_and_runs_again(client, db):
     assert shown["totals"]["open_vacancies"] == added["vacancies"]
     assert all(c["logo_url"] and c["cover_url"] for c in shown["companies"])
     assert len(json.dumps(shown)) < 50_000
+
+
+def test_showcase_logins_give_each_company_admin_a_password_once(client, db):
+    """CR-18: the hosted quick sign-in can offer every company's manager once the operator runs --showcase-logins."""
+    seed_reference(db)
+    seed_showcase(db)
+    db.commit()
+    logins = showcase_logins(db)
+    db.commit()
+    assert set(logins) == {c["admin"]["email"] for c in load()["companies"] if "admin" in c}
+    email, password = next(iter(logins.items()))
+    assert ok(client.post(f"{API}/auth/login", json={"email": email, "password": password}))
+    assert showcase_logins(db) == {}  # an account that has a password is left alone
 
 
 def test_showcase_media_files_are_all_there():

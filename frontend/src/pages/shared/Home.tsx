@@ -1,7 +1,8 @@
 /** Role home page: the dashboard of pending actions with live counts and links (FR-DSH-01; wireframes
  *  `ST_Dashboard`, `CS_Dashboard`, `AS_Dashboard`, `CO_Dashboard`, `PA_Dashboard`), the platform figures for the
  *  Platform Admin (FR-DSH-05), then the role's menu as shortcuts. Refreshed by CR-15 with a greeting banner,
- *  pictures, and icons. */
+ *  pictures, and icons. CR-18: a student's home follows the stage of the training journey, and a student who
+ *  finished sees the certificate first. */
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -9,9 +10,10 @@ import { api, unwrap } from "../../api/client";
 import { Icon, type IconName } from "../../components/icons";
 import { menuFor, menuIcon } from "../../components/Layout";
 import { Avatar, OrgLogo } from "../../components/media";
-import { ErrorBox, IconTile, Notice, Skeleton, StatCard } from "../../components/ui";
+import { ErrorBox, IconTile, Skeleton, StatCard } from "../../components/ui";
 import { useMe } from "../../lib/auth";
 import { nameOf } from "../../lib/format";
+import { STAGE_ACTION, STAGE_ITEMS, StudentJourney } from "../student/Journey";
 
 const ITEM_ICONS: Record<string, IconName> = {
   applicants_to_review: "users", applications_accepted: "checkCircle", applications_submitted: "send",
@@ -71,13 +73,22 @@ export default function Home() {
   const verified = !["pending", "rejected"].includes(me.verification_status);
   const dashboard = useQuery({ queryKey: ["dashboard"], queryFn: () => unwrap(api.GET("/api/v1/dashboard")),
     refetchOnWindowFocus: true });
-  const items = menuFor(me.role, me.is_company_admin, verified).filter((m) => m.key !== "home");
+  const journey = dashboard.data?.journey ?? null;
+  const stage = journey?.stage ?? me.student_stage ?? null;
+  const items = menuFor(me.role, me.is_company_admin, verified, me.student_stage).filter((m) => m.key !== "home");
+  // the profile is not in a student's menu (the photo in the top bar opens it), so it is a shortcut before training
+  if (me.role === "student" && ["pending", "rejected", "not_enrolled", "searching"].includes(stage ?? "")) {
+    items.unshift({ to: "/student/profile", key: "profile" });
+  }
   const org = me.organization;
   const orgName = org.company ?? (i18n.language === "en" ? org.college_en : org.college_ar) ?? t("portal.platform_admin");
   const name = nameOf(me, i18n.language);
-  const action = ROLE_ACTION[me.role];
-  const cards = (dashboard.data?.items ?? []).filter((i) => i.type !== "verification");
+  const action = me.role === "student" && stage ? STAGE_ACTION[stage as keyof typeof STAGE_ACTION] : ROLE_ACTION[me.role];
+  const shown = me.role === "student" && stage ? STAGE_ITEMS[stage as keyof typeof STAGE_ITEMS] : null;
+  const cards = (dashboard.data?.items ?? []).filter((i) => i.type !== "verification" && (!shown || shown.includes(i.type))
+    && !(i.type === "feedback_due" && i.count === 0 && me.role === "student"));
   const waiting = cards.reduce((n, i) => n + i.count, 0);
+  const feedbackDue = dashboard.data?.items.find((i) => i.type === "feedback_due")?.count ?? 0;
   return (
     <>
       <section className="relative mb-8 overflow-hidden rounded-card bg-primary-800 p-6 text-white shadow-glow sm:p-8">
@@ -98,7 +109,7 @@ export default function Home() {
           <div className="flex flex-col items-start gap-3 sm:items-end">
             {dashboard.data && (
               <p className="text-sm text-white/80">
-                {waiting > 0 ? t("home.waiting", { n: waiting }) : t("home.all_clear")}
+                {waiting > 0 ? t("home.waiting", { n: waiting, count: waiting }) : t("home.all_clear")}
               </p>
             )}
             {action && (verified || me.role === "student") && (
@@ -110,15 +121,9 @@ export default function Home() {
         </div>
       </section>
 
-      {me.role === "student" && !verified && (
-        <div className="mb-8">
-          <Notice tone="warning">
-            {t(me.verification_status === "rejected" ? "home.student_rejected" : "home.student_pending")}{" "}
-            <Link to="/verification" className="font-semibold">{t("menu.verification")}</Link>
-          </Notice>
-        </div>
-      )}
+      {me.role === "student" && journey && <StudentJourney journey={journey} feedbackDue={feedbackDue} />}
 
+      {(me.role !== "student" || cards.length > 0 || dashboard.isLoading || dashboard.error) && (
       <section className="mb-10">
         <h2 className="mb-4 text-lg font-bold text-ink">{t("dashboard.pending")}</h2>
         <ErrorBox error={dashboard.error} />
@@ -137,6 +142,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      )}
 
       {me.role === "platform_admin" && <PlatformFigures />}
 

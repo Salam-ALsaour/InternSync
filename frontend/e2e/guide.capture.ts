@@ -5,6 +5,10 @@ import { ACCOUNTS, apiGet, navTo, PASSWORD, type Who } from "./helpers";
 
 const OUT = "../docs/User_Guide";
 const FORMER = "s10@iau.edu.sa";
+// A student still applying (the ranked list) and one whose certificate is issued (CR-18: the menu and the home page
+// follow the stage of the training journey, so the student in training no longer sees the vacancies to apply to).
+const APPLYING = "s5@iau.edu.sa";
+const FINISHED = "s11@iau.edu.sa";
 // The opening of the former student's accepted report (seed data): copying it shows a similarity flag.
 const COPIED = "This week I worked on the order service of the e-commerce platform. I wrote a new endpoint that " +
   "returns the order history of a customer with pagination and filters by date and status. To make the query fast " +
@@ -41,7 +45,7 @@ async function shot(page: Page, name: string, wait?: string | RegExp, top?: stri
 test("user guide screenshots", async ({ page, request, browser }) => {
   const token = Object.fromEntries(await Promise.all((Object.keys(ACCOUNTS) as Who[])
     .map(async (who) => [who, await bearer(request, ACCOUNTS[who])])));
-  await bearer(request, FORMER);
+  await Promise.all([FORMER, APPLYING, FINISHED].map((email) => bearer(request, email)));
   const student = token.student;
   const placement = (await apiGet<{ items: { id: string; status: string }[] }>(request, "/placements", student))
     .items.find((p) => p.status === "active")!;
@@ -65,15 +69,18 @@ test("user guide screenshots", async ({ page, request, browser }) => {
   await shot(page, "01-sign-in", "Log in");
 
   // Student
-  await signIn(page, ACCOUNTS.student);
-  await shot(page, "02-student-home");
+  await signIn(page, APPLYING);
   await page.goto("/student/vacancies");
   await shot(page, "03-student-recommended", /Advisory/i);
+  await signIn(page, ACCOUNTS.student);
+  await shot(page, "02-student-home", /My training journey/);
   await page.goto(`/reports/${writingSlot.id}`);
   await shot(page, "04-student-report", /Save draft/);
   await signIn(page, FORMER);
   await page.goto("/student/feedback");
   await shot(page, "05-student-feedback", /Evaluation of the training company/);
+  await signIn(page, FINISHED);
+  await shot(page, "17-student-certificate-first", /Certificate of completion/);
 
   // Company supervisor (the Company Admin of the demo company)
   await signIn(page, ACCOUNTS.company);

@@ -3,12 +3,17 @@
     python -m app.seed --showcase   allowed in production: the companies, their vacancies, and the pictures. The
                                     new Company Admins get no password, so nobody can sign in with them.
     python -m app.seed --demo       runs this too, with the demo password and five more students who applied.
+    python -m app.seed --showcase-logins
+                                    gives each showcase Company Admin without a password a new random one and
+                                    prints them as JSON for DEMO_PASSWORDS, so the hosted quick sign-in can offer
+                                    every company's manager (CR-18). An account that has a password is left alone.
 
 Rows are matched by commercial registration number, email, or company and title, and left alone when they exist;
 a picture is added only where there is none, so the command can run again safely. The pictures are in
 seed_data/media and were all drawn for this project: the logos are SVG, the photos and covers are illustrations of
 people and places that do not exist, saved as WebP."""
 import json
+import secrets
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -184,3 +189,23 @@ def seed_showcase(db: Session, password: str | None = None, students: bool = Fal
             added["pictures"] += _picture(db, user, "photo_file_id", "photo", relative)
     db.flush()
     return added
+
+
+def showcase_logins(db: Session) -> dict[str, str]:
+    """A password for each showcase Company Admin that has none (CR-18), as email to password."""
+    out: dict[str, str] = {}
+    data = json.loads((DATA / "showcase.json").read_text(encoding="utf-8"))
+    for c in data["companies"]:
+        if "admin" not in c:
+            continue
+        user = db.scalar(select(User).where(func.lower(User.email) == c["admin"]["email"].lower()))
+        if user is None or user.password_hash is not None:
+            continue
+        password = secrets.token_urlsafe(10)
+        now = clock.now()
+        user.password_hash = hash_password(password)
+        user.email_confirmed_at = user.email_confirmed_at or now
+        user.consent_at = user.consent_at or now
+        out[user.email] = password
+    db.flush()
+    return out
